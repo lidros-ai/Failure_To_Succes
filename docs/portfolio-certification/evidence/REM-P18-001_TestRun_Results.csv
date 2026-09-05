@@ -1,0 +1,11 @@
+2026.07.31 23:57:59;FTS_Test_Portfolio_REM_P18_001_PeakPersistence;ASSERTION;set_peak_state_rejected_before_initialize;PASS;;10;0;10
+2026.07.31 23:57:59;FTS_Test_Portfolio_REM_P18_001_PeakPersistence;ASSERTION;set_peak_state_rejects_zero_peak_balance;PASS;;10;0;10
+2026.07.31 23:57:59;FTS_Test_Portfolio_REM_P18_001_PeakPersistence;ASSERTION;set_peak_state_rejects_negative_peak_equity;PASS;;10;0;10
+2026.07.31 23:57:59;FTS_Test_Portfolio_REM_P18_001_PeakPersistence;ASSERTION;set_account_peak_state_restores_persisted_peak;PASS;;10;0;10
+2026.07.31 23:57:59;FTS_Test_Portfolio_REM_P18_001_PeakPersistence;ASSERTION;refresh_after_peak_restoration_succeeds;PASS;;10;0;10
+2026.07.31 23:57:59;FTS_Test_Portfolio_REM_P18_001_PeakPersistence;ASSERTION;restored_peak_equity_is_true_historical_high;PASS;;10;0;10
+2026.07.31 23:57:59;FTS_Test_Portfolio_REM_P18_001_PeakPersistence;ASSERTION;restored_peak_produces_correct_12_percent_drawdown;PASS;;10;0;10
+2026.07.31 23:57:59;FTS_Test_Portfolio_REM_P18_001_PeakPersistence;ASSERTION;restored_peak_drawdown_veto_fires_correctly;PASS;;10;0;10
+2026.07.31 23:57:59;FTS_Test_Portfolio_REM_P18_001_PeakPersistence;ASSERTION;restored_peak_capital_safety_veto_fires;PASS;;10;0;10
+2026.07.31 23:57:59;FTS_Test_Portfolio_REM_P18_001_PeakPersistence;ASSERTION;no_restoration_call_still_seeds_from_first_reading;PASS;;10;0;10
+2026.07.31 23:57:59;FTS_Test_Portfolio_REM_P18_001_PeakPersistence;SUMMARY;FTS_Test_Portfolio_REM_P18_001_PeakPersistence;PASS;pass=10 fail=0 total=10;10;0;10

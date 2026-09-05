@@ -1,0 +1,35 @@
+timestamp;test_name;record_type;assertion_name;result;detail;pass_count;fail_count;total_count
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;symbol_point_positive;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;builder_initialize_succeeds;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_a_refresh_succeeds;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_a_stays_active;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_a_not_expired;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_b_refresh_succeeds;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_b_becomes_expired;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_b_state_is_expired;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_b_reason_is_age_bars;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_b_active_cleared;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_b_rejected_stays_false;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_c_refresh_succeeds;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_c_reason_unchanged;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_c_state_unchanged;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_d_refresh_succeeds;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_d_rejected_overwritten_by_expired;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_d_rejected_flag_cleared;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_e_refresh_succeeds;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_e_reason_is_confirmation_changed;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_e_state_is_expired;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_f_refresh_succeeds;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_f_reason_is_order_block_invalidated;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_f_state_is_expired;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_g_refresh_succeeds;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_g_reason_is_context_changed;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_g_state_is_expired;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_h_refresh_succeeds;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_h_reason_is_price_moved_away;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_h_state_is_expired;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_i_reason_not_manual;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_i_state_not_validated;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_i_state_not_cancelled;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;ASSERTION;scenario_i_state_not_archived;PASS;;33;0;33
+2026.07.24 23:57:59;FTS_Test_Entry_StateTransitionMatrix_Phase02;SUMMARY;FTS_Test_Entry_StateTransitionMatrix_Phase02;PASS;pass=33 fail=0 total=33;33;0;33

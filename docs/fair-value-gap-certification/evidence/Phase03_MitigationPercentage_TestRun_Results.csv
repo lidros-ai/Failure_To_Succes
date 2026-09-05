@@ -1,0 +1,19 @@
+2026.07.24 23:57:59;FTS_Test_FairValueGap_MitigationPercentage_Phase03;ASSERTION;copy_rates_succeeds;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_MitigationPercentage_Phase03;ASSERTION;closed_bar_time_valid;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_MitigationPercentage_Phase03;ASSERTION;by_wick_configures;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_MitigationPercentage_Phase03;ASSERTION;by_wick_bind_succeeds;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_MitigationPercentage_Phase03;ASSERTION;by_wick_warmup_succeeds;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_MitigationPercentage_Phase03;ASSERTION;by_wick_zones_created_nonvacuous;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_MitigationPercentage_Phase03;ASSERTION;by_wick_last_processed_bar_located;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_MitigationPercentage_Phase03;ASSERTION;by_wick_all_zones_match_hand_replay;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_MitigationPercentage_Phase03;ASSERTION;by_wick_at_least_one_zone_checked;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_MitigationPercentage_Phase03;ASSERTION;by_wick_saw_partial_or_full_fill;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_MitigationPercentage_Phase03;ASSERTION;by_close_configures;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_MitigationPercentage_Phase03;ASSERTION;by_close_bind_succeeds;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_MitigationPercentage_Phase03;ASSERTION;by_close_warmup_succeeds;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_MitigationPercentage_Phase03;ASSERTION;by_close_zones_created_nonvacuous;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_MitigationPercentage_Phase03;ASSERTION;by_close_last_processed_bar_located;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_MitigationPercentage_Phase03;ASSERTION;by_close_all_zones_match_hand_replay;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_MitigationPercentage_Phase03;ASSERTION;by_close_at_least_one_zone_checked;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_MitigationPercentage_Phase03;ASSERTION;by_close_saw_partial_or_full_fill;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_MitigationPercentage_Phase03;SUMMARY;FTS_Test_FairValueGap_MitigationPercentage_Phase03;PASS;pass=18 fail=0 total=18;18;0;18

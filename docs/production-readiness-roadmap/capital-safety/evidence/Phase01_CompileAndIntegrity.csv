@@ -1,0 +1,8 @@
+subject,item,target,result,errors,warnings,elapsed_ms_ms,date,evidence_log
+FTS_COMPILE_TEST,root_ea_include_copy,Include/Failure_To_Success/Failure_To_Success.mq5,PASS,0,0,58538,2026-08-24,Failure_To_Success.log
+FTS_COMPILE_TEST,root_ea_experts_copy,/Experts/Failure_To_Success/Failure_To_Success.mq5,PASS,0,0,78494,2026-08-24,Failure_To_Success.log
+FTS_COMPILE_TEST,phase01_unit_test,Tests/Unit/CapitalState/FTS_Test_CapitalState_Phase01.mq5,PASS,0,0,3105,2026-08-24,FTS_Test_CapitalState_Phase01.log
+FILE_INTEGRITY,ea_copy_byte_identity,SHA256(Include)==SHA256(Experts),MATCH,,,,"D9D218939868EC16F76BD90B3DC0B5F59ED8209CD7FB2CAF9C3D68A3D9903763",2026-08-24
+PENDING_RUNTIME,unit_test_execution,operator_chart_attach_of_FTS_Test_CapitalState_Phase01,NOT_RUN,,,,2026-08-24,
+PENDING_RUNTIME,restart_mid_drawdown_scenario,per_PGM-26_phase_table_phase_01_acceptance,NOT_RUN,,,,2026-08-24,
+PENDING_RUNTIME,certified_window_regression,trade_plan_byte_compare_vs_pre_fix_baseline,NOT_RUN,,,,2026-08-24,

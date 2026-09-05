@@ -1,0 +1,22 @@
+2026.07.31 23:57:59;FTS_Test_GateCommitCoordinators_Phase02;ASSERTION;portfolio_configures;PASS;;21;0;21
+2026.07.31 23:57:59;FTS_Test_GateCommitCoordinators_Phase02;ASSERTION;portfolio_begin_blocked_without_recovery_commit;PASS;;21;0;21
+2026.07.31 23:57:59;FTS_Test_GateCommitCoordinators_Phase02;ASSERTION;portfolio_begin_succeeds_with_open_recovery;PASS;;21;0;21
+2026.07.31 23:57:59;FTS_Test_GateCommitCoordinators_Phase02;ASSERTION;portfolio_gate_not_open_immediately_after_begin;PASS;;21;0;21
+2026.07.31 23:57:59;FTS_Test_GateCommitCoordinators_Phase02;ASSERTION;portfolio_commit_rejected_on_risk_limit_violation;PASS;;21;0;21
+2026.07.31 23:57:59;FTS_Test_GateCommitCoordinators_Phase02;ASSERTION;portfolio_gate_still_closed_after_rejected_commit;PASS;;21;0;21
+2026.07.31 23:57:59;FTS_Test_GateCommitCoordinators_Phase02;ASSERTION;portfolio_commit_succeeds_when_fully_compliant;PASS;;21;0;21
+2026.07.31 23:57:59;FTS_Test_GateCommitCoordinators_Phase02;ASSERTION;portfolio_gate_open_after_compliant_commit;PASS;;21;0;21
+2026.07.31 23:57:59;FTS_Test_GateCommitCoordinators_Phase02;ASSERTION;portfolio_duplicate_commit_rejected;PASS;;21;0;21
+2026.07.31 23:57:59;FTS_Test_GateCommitCoordinators_Phase02;ASSERTION;portfolio_gate_closes_on_any_rejection_including_duplicate;PASS;;21;0;21
+2026.07.31 23:57:59;FTS_Test_GateCommitCoordinators_Phase02;ASSERTION;portfolio_invalidate_succeeds;PASS;;21;0;21
+2026.07.31 23:57:59;FTS_Test_GateCommitCoordinators_Phase02;ASSERTION;portfolio_gate_closed_after_invalidation;PASS;;21;0;21
+2026.07.31 23:57:59;FTS_Test_GateCommitCoordinators_Phase02;ASSERTION;lifecycle_configures;PASS;;21;0;21
+2026.07.31 23:57:59;FTS_Test_GateCommitCoordinators_Phase02;ASSERTION;lifecycle_commit_blocked_without_begin_cycle;PASS;;21;0;21
+2026.07.31 23:57:59;FTS_Test_GateCommitCoordinators_Phase02;ASSERTION;lifecycle_gate_not_open_without_begin_or_commit;PASS;;21;0;21
+2026.07.31 23:57:59;FTS_Test_GateCommitCoordinators_Phase02;ASSERTION;runtime_health_configures;PASS;;21;0;21
+2026.07.31 23:57:59;FTS_Test_GateCommitCoordinators_Phase02;ASSERTION;runtime_health_commit_blocked_without_begin_cycle;PASS;;21;0;21
+2026.07.31 23:57:59;FTS_Test_GateCommitCoordinators_Phase02;ASSERTION;runtime_health_gate_not_open_without_begin_or_commit;PASS;;21;0;21
+2026.07.31 23:57:59;FTS_Test_GateCommitCoordinators_Phase02;ASSERTION;trading_authority_configures;PASS;;21;0;21
+2026.07.31 23:57:59;FTS_Test_GateCommitCoordinators_Phase02;ASSERTION;trading_authority_commit_blocked_without_begin_cycle;PASS;;21;0;21
+2026.07.31 23:57:59;FTS_Test_GateCommitCoordinators_Phase02;ASSERTION;trading_authority_gate_not_open_without_begin_or_commit;PASS;;21;0;21
+2026.07.31 23:57:59;FTS_Test_GateCommitCoordinators_Phase02;SUMMARY;FTS_Test_GateCommitCoordinators_Phase02;PASS;pass=21 fail=0 total=21;21;0;21

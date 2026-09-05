@@ -1,0 +1,24 @@
+2026.07.24 21:01:24;FTS_Test_Risk_ProhibitedPatterns_Phase04;ASSERTION;equity_percent_budget_a_valid;PASS;;23;0;23
+2026.07.24 21:01:24;FTS_Test_Risk_ProhibitedPatterns_Phase04;ASSERTION;equity_percent_budget_a_equals_one_percent_of_10000;PASS;;23;0;23
+2026.07.24 21:01:24;FTS_Test_Risk_ProhibitedPatterns_Phase04;ASSERTION;equity_percent_budget_b_valid;PASS;;23;0;23
+2026.07.24 21:01:24;FTS_Test_Risk_ProhibitedPatterns_Phase04;ASSERTION;equity_percent_budget_b_equals_one_percent_of_9000;PASS;;23;0;23
+2026.07.24 21:01:24;FTS_Test_Risk_ProhibitedPatterns_Phase04;ASSERTION;equity_percent_budget_c_valid;PASS;;23;0;23
+2026.07.24 21:01:24;FTS_Test_Risk_ProhibitedPatterns_Phase04;ASSERTION;equity_percent_budget_c_equals_one_percent_of_1000;PASS;;23;0;23
+2026.07.24 21:01:24;FTS_Test_Risk_ProhibitedPatterns_Phase04;ASSERTION;equity_percent_budget_strictly_decreases_after_simulated_losses;PASS;;23;0;23
+2026.07.24 21:01:24;FTS_Test_Risk_ProhibitedPatterns_Phase04;ASSERTION;fixed_monetary_budget_uncapped_valid;PASS;;23;0;23
+2026.07.24 21:01:24;FTS_Test_Risk_ProhibitedPatterns_Phase04;ASSERTION;fixed_monetary_budget_uncapped_equals_fixed_target;PASS;;23;0;23
+2026.07.24 21:01:24;FTS_Test_Risk_ProhibitedPatterns_Phase04;ASSERTION;fixed_monetary_budget_uncapped_not_capped;PASS;;23;0;23
+2026.07.24 21:01:24;FTS_Test_Risk_ProhibitedPatterns_Phase04;ASSERTION;fixed_monetary_budget_severe_loss_valid;PASS;;23;0;23
+2026.07.24 21:01:24;FTS_Test_Risk_ProhibitedPatterns_Phase04;ASSERTION;fixed_monetary_budget_severe_loss_is_capped;PASS;;23;0;23
+2026.07.24 21:01:24;FTS_Test_Risk_ProhibitedPatterns_Phase04;ASSERTION;fixed_monetary_budget_severe_loss_reduced_not_escalated;PASS;;23;0;23
+2026.07.24 21:01:24;FTS_Test_Risk_ProhibitedPatterns_Phase04;ASSERTION;fixed_lot_generous_budget_calculate_succeeds;PASS;;23;0;23
+2026.07.24 21:01:24;FTS_Test_Risk_ProhibitedPatterns_Phase04;ASSERTION;fixed_lot_threadbare_budget_calculate_succeeds;PASS;;23;0;23
+2026.07.24 21:01:24;FTS_Test_Risk_ProhibitedPatterns_Phase04;ASSERTION;fixed_lot_requested_volume_equals_config_regardless_of_budget_generous;PASS;;23;0;23
+2026.07.24 21:01:24;FTS_Test_Risk_ProhibitedPatterns_Phase04;ASSERTION;fixed_lot_requested_volume_equals_config_regardless_of_budget_threadbare;PASS;;23;0;23
+2026.07.24 21:01:24;FTS_Test_Risk_ProhibitedPatterns_Phase04;ASSERTION;fixed_lot_volume_identical_across_wildly_different_budgets;PASS;;23;0;23
+2026.07.24 21:01:24;FTS_Test_Risk_ProhibitedPatterns_Phase04;ASSERTION;grid_default_config_second_same_symbol_position_rejected;PASS;;23;0;23
+2026.07.24 21:01:24;FTS_Test_Risk_ProhibitedPatterns_Phase04;ASSERTION;grid_default_config_rejection_reason_correct;PASS;;23;0;23
+2026.07.24 21:01:24;FTS_Test_Risk_ProhibitedPatterns_Phase04;ASSERTION;grid_relaxed_config_second_same_symbol_position_permitted;PASS;;23;0;23
+2026.07.24 21:01:24;FTS_Test_Risk_ProhibitedPatterns_Phase04;ASSERTION;grid_relaxed_config_still_enforces_its_own_configured_limit;PASS;;23;0;23
+2026.07.24 21:01:24;FTS_Test_Risk_ProhibitedPatterns_Phase04;ASSERTION;grid_relaxed_config_rejection_reason_correct;PASS;;23;0;23
+2026.07.24 21:01:24;FTS_Test_Risk_ProhibitedPatterns_Phase04;SUMMARY;FTS_Test_Risk_ProhibitedPatterns_Phase04;PASS;pass=23 fail=0 total=23;23;0;23

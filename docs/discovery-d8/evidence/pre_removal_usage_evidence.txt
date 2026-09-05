@@ -1,0 +1,126 @@
+=== D8 pre-removal usage evidence, generated Thu Jul 23 14:56:46 SAST 2026 ===
+
+--- 1. Type name usage: ENUM_FTS_STRUCTURE_EVENT (word-boundary) ---
+./Domain/FTS_Domain.mqh:47:enum ENUM_FTS_STRUCTURE_EVENT
+
+--- 2. Type name usage: ENUM_FTS_LIQUIDITY_TYPE (word-boundary) ---
+./Domain/FTS_Domain.mqh:63:enum ENUM_FTS_LIQUIDITY_TYPE
+
+--- 3. Every ENUM_FTS_STRUCTURE_EVENT member, all files ---
+./Confirmation/FTS_ConfirmationEngine.mqh:342:         FTS_STRUCTURE_NONE;
+./Domain/FTS_Domain.mqh:49:   FTS_STRUCTURE_NONE          = 0,
+./Domain/FTS_Domain.mqh:50:   FTS_STRUCTURE_BULLISH_BOS   = 1,
+./Domain/FTS_Domain.mqh:51:   FTS_STRUCTURE_BEARISH_BOS   = 2,
+./Domain/FTS_Domain.mqh:52:   FTS_STRUCTURE_BULLISH_CHOCH = 3,
+./Domain/FTS_Domain.mqh:53:   FTS_STRUCTURE_BEARISH_CHOCH = 4,
+./Domain/FTS_Domain.mqh:54:   FTS_STRUCTURE_HIGHER_HIGH   = 5,
+./Domain/FTS_Domain.mqh:55:   FTS_STRUCTURE_HIGHER_LOW    = 6,
+./Domain/FTS_Domain.mqh:56:   FTS_STRUCTURE_LOWER_HIGH    = 7,
+./Domain/FTS_Domain.mqh:57:   FTS_STRUCTURE_LOWER_LOW     = 8
+./Liquidity/FTS_LiquidityEngine.mqh:184:         FTS_STRUCTURE_NONE;
+./MarketStructure/FTS_MarketStructureEngine.mqh:35:   FTS_STRUCTURE_NONE = 0,
+./MarketStructure/FTS_MarketStructureEngine.mqh:126:      type=FTS_STRUCTURE_NONE;
+./MarketStructure/FTS_MarketStructureEngine.mqh:473:      case FTS_STRUCTURE_NONE:
+./OrderBlock/FTS_OrderBlockEngine.mqh:252:         FTS_STRUCTURE_NONE;
+
+--- 4. Every ENUM_FTS_LIQUIDITY_TYPE member, all files ---
+./Confirmation/FTS_ConfirmationEngine.mqh:671:   if(evidence.side!=FTS_LIQUIDITY_BUY_SIDE &&
+./Confirmation/FTS_ConfirmationEngine.mqh:672:      evidence.side!=FTS_LIQUIDITY_SELL_SIDE)
+./Confirmation/FTS_ConfirmationEngine.mqh:2975:         FTS_LIQUIDITY_BUY_SIDE &&
+./Confirmation/FTS_ConfirmationEngine.mqh:2977:         FTS_LIQUIDITY_SELL_SIDE)
+./Confirmation/FTS_ConfirmationEngine.mqh:5122:            FTS_LIQUIDITY_SELL_SIDE)
+./Confirmation/FTS_ConfirmationEngine.mqh:5127:            FTS_LIQUIDITY_BUY_SIDE)
+./Confirmation/FTS_ConfirmationEngine.mqh:5136:               FTS_LIQUIDITY_BUY_SIDE &&
+./Confirmation/FTS_ConfirmationEngine.mqh:5143:               FTS_LIQUIDITY_SELL_SIDE &&
+./Confirmation/FTS_ConfirmationEngine.mqh:5169:            FTS_LIQUIDITY_SELL_SIDE)
+./Confirmation/FTS_ConfirmationEngine.mqh:5173:            FTS_LIQUIDITY_BUY_SIDE)
+./Confirmation/FTS_ConfirmationEngine.mqh:5181:            FTS_LIQUIDITY_BUY_SIDE)
+./Confirmation/FTS_ConfirmationEngine.mqh:5185:            FTS_LIQUIDITY_SELL_SIDE)
+./Confirmation/FTS_ConfirmationEngine.mqh:5440:         committed_event.side==FTS_LIQUIDITY_BUY_SIDE ?
+./Domain/FTS_Domain.mqh:65:   FTS_LIQUIDITY_NONE            = 0,
+./Domain/FTS_Domain.mqh:66:   FTS_LIQUIDITY_BUY_SIDE        = 1,
+./Domain/FTS_Domain.mqh:67:   FTS_LIQUIDITY_SELL_SIDE       = 2,
+./Domain/FTS_Domain.mqh:68:   FTS_LIQUIDITY_EQUAL_HIGHS     = 3,
+./Domain/FTS_Domain.mqh:69:   FTS_LIQUIDITY_EQUAL_LOWS      = 4,
+./Domain/FTS_Domain.mqh:70:   FTS_LIQUIDITY_SESSION_HIGH    = 5,
+./Domain/FTS_Domain.mqh:71:   FTS_LIQUIDITY_SESSION_LOW     = 6,
+./Domain/FTS_Domain.mqh:72:   FTS_LIQUIDITY_PREVIOUS_HIGH   = 7,
+./Domain/FTS_Domain.mqh:73:   FTS_LIQUIDITY_PREVIOUS_LOW    = 8,
+./Domain/FTS_Domain.mqh:74:   FTS_LIQUIDITY_INTERNAL_HIGH   = 9,
+./Domain/FTS_Domain.mqh:75:   FTS_LIQUIDITY_INTERNAL_LOW    = 10,
+./Domain/FTS_Domain.mqh:76:   FTS_LIQUIDITY_EXTERNAL_HIGH   = 11,
+./Domain/FTS_Domain.mqh:77:   FTS_LIQUIDITY_EXTERNAL_LOW    = 12
+./Integration/FTS_SystemIntegrationEngine.mqh:16316:   if(pool.side==FTS_LIQUIDITY_BUY_SIDE)
+./Integration/FTS_SystemIntegrationEngine.mqh:16319:   if(pool.side==FTS_LIQUIDITY_SELL_SIDE)
+./Integration/FTS_SystemIntegrationEngine.mqh:16720:            pool.side==FTS_LIQUIDITY_BUY_SIDE ?
+./Integration/FTS_SystemIntegrationEngine.mqh:16725:            pool.side==FTS_LIQUIDITY_BUY_SIDE ?
+./Liquidity/FTS_LiquidityEngine.mqh:48:   FTS_LIQUIDITY_BUY_SIDE,
+./Liquidity/FTS_LiquidityEngine.mqh:49:   FTS_LIQUIDITY_SELL_SIDE
+./Liquidity/FTS_LiquidityEngine.mqh:1440:      case FTS_LIQUIDITY_BUY_SIDE:
+./Liquidity/FTS_LiquidityEngine.mqh:1443:      case FTS_LIQUIDITY_SELL_SIDE:
+./Liquidity/FTS_LiquidityEngine.mqh:1783:   if(pool.side != FTS_LIQUIDITY_BUY_SIDE &&
+./Liquidity/FTS_LiquidityEngine.mqh:1784:      pool.side != FTS_LIQUIDITY_SELL_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:2040:         FTS_LIQUIDITY_BUY_SIDE &&
+./Liquidity/FTS_LiquidityEngine.mqh:2042:         FTS_LIQUIDITY_SELL_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:2278:            FTS_LIQUIDITY_BUY_SIDE &&
+./Liquidity/FTS_LiquidityEngine.mqh:2289:            FTS_LIQUIDITY_SELL_SIDE &&
+./Liquidity/FTS_LiquidityEngine.mqh:3060:            FTS_LIQUIDITY_BUY_SIDE);
+./Liquidity/FTS_LiquidityEngine.mqh:3065:            FTS_LIQUIDITY_SELL_SIDE);
+./Liquidity/FTS_LiquidityEngine.mqh:3549:         FTS_LIQUIDITY_BUY_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:3552:              FTS_LIQUIDITY_SELL_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:4455:         FTS_LIQUIDITY_BUY_SIDE &&
+./Liquidity/FTS_LiquidityEngine.mqh:4457:         FTS_LIQUIDITY_SELL_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:5000:            FTS_LIQUIDITY_BUY_SIDE);
+./Liquidity/FTS_LiquidityEngine.mqh:5005:            FTS_LIQUIDITY_SELL_SIDE);
+./Liquidity/FTS_LiquidityEngine.mqh:5018:         FTS_LIQUIDITY_BUY_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:5023:         FTS_LIQUIDITY_SELL_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:5526:            FTS_LIQUIDITY_BUY_SIDE ?
+./Liquidity/FTS_LiquidityEngine.mqh:6329:            FTS_LIQUIDITY_BUY_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:7538:         FTS_LIQUIDITY_BUY_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:7547:         FTS_LIQUIDITY_SELL_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:7566:         FTS_LIQUIDITY_BUY_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:7575:         FTS_LIQUIDITY_SELL_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:7594:         FTS_LIQUIDITY_BUY_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:7603:         FTS_LIQUIDITY_SELL_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:7622:         FTS_LIQUIDITY_BUY_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:7636:         FTS_LIQUIDITY_BUY_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:7656:         FTS_LIQUIDITY_BUY_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:7679:         FTS_LIQUIDITY_BUY_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:7684:         FTS_LIQUIDITY_SELL_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:7699:         FTS_LIQUIDITY_BUY_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:7704:         FTS_LIQUIDITY_SELL_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:10392:            FTS_LIQUIDITY_BUY_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:10402:            FTS_LIQUIDITY_SELL_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:11240:            FTS_LIQUIDITY_BUY_SIDE &&
+./Liquidity/FTS_LiquidityEngine.mqh:11242:            FTS_LIQUIDITY_SELL_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:12306:            FTS_LIQUIDITY_BUY_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:12655:            FTS_LIQUIDITY_BUY_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:12658:                 FTS_LIQUIDITY_SELL_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:12686:            FTS_LIQUIDITY_BUY_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:12716:                 FTS_LIQUIDITY_SELL_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:14078:            FTS_LIQUIDITY_BUY_SIDE &&
+./Liquidity/FTS_LiquidityEngine.mqh:14080:            FTS_LIQUIDITY_SELL_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:14157:            FTS_LIQUIDITY_BUY_SIDE &&
+./Liquidity/FTS_LiquidityEngine.mqh:14159:            FTS_LIQUIDITY_SELL_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:16266:            FTS_LIQUIDITY_BUY_SIDE,
+./Liquidity/FTS_LiquidityEngine.mqh:16275:            FTS_LIQUIDITY_SELL_SIDE,
+./Liquidity/FTS_LiquidityEngine.mqh:16305:               FTS_LIQUIDITY_BUY_SIDE,
+./Liquidity/FTS_LiquidityEngine.mqh:16315:               FTS_LIQUIDITY_SELL_SIDE,
+./Liquidity/FTS_LiquidityEngine.mqh:16563:            FTS_LIQUIDITY_BUY_SIDE)
+./Liquidity/FTS_LiquidityEngine.mqh:16566:                 FTS_LIQUIDITY_SELL_SIDE)
+./OrderBlock/FTS_OrderBlockEngine.mqh:373:            FTS_LIQUIDITY_BUY_SIDE &&
+./OrderBlock/FTS_OrderBlockEngine.mqh:375:            FTS_LIQUIDITY_SELL_SIDE)
+./OrderBlock/FTS_OrderBlockEngine.mqh:2632:         FTS_LIQUIDITY_BUY_SIDE &&
+./OrderBlock/FTS_OrderBlockEngine.mqh:2634:         FTS_LIQUIDITY_SELL_SIDE)
+./OrderBlock/FTS_OrderBlockEngine.mqh:8343:               FTS_LIQUIDITY_SELL_SIDE)
+./OrderBlock/FTS_OrderBlockEngine.mqh:8349:               FTS_LIQUIDITY_BUY_SIDE)
+./OrderBlock/FTS_OrderBlockEngine.mqh:8361:               FTS_LIQUIDITY_BUY_SIDE &&
+./OrderBlock/FTS_OrderBlockEngine.mqh:8369:               FTS_LIQUIDITY_SELL_SIDE &&
+./Tests/Unit/Liquidity/FTS_Test_Liquidity_Validation.mq5:23:   pool.side=FTS_LIQUIDITY_BUY_SIDE;
+./Tests/Unit/Liquidity/FTS_Test_Liquidity_Validation.mq5:51:   sweep.swept_side=FTS_LIQUIDITY_BUY_SIDE;
+
+--- 5. Struct field declarations of either type (grep for 'ENUM_FTS_STRUCTURE_EVENT ' / 'ENUM_FTS_LIQUIDITY_TYPE ' as a field type token) ---
+
+--- 6. EnumToString/serialization usage of either type name ---
+
+=== end of evidence capture ===

@@ -1,0 +1,15 @@
+﻿2026.07.24 23:57:59;FTS_Scenario_ConflictingH4H1Bias;ASSERTION;bias_engine_initializes;PASS;;14;0;14
+2026.07.24 23:57:59;FTS_Scenario_ConflictingH4H1Bias;ASSERTION;conflicting_bias_build_succeeds;PASS;;14;0;14
+2026.07.24 23:57:59;FTS_Scenario_ConflictingH4H1Bias;ASSERTION;conflicting_bias_weights_exactly_tied;PASS;;14;0;14
+2026.07.24 23:57:59;FTS_Scenario_ConflictingH4H1Bias;ASSERTION;conflicting_bias_dominant_direction_is_contradictory;PASS;;14;0;14
+2026.07.24 23:57:59;FTS_Scenario_ConflictingH4H1Bias;ASSERTION;conflicting_bias_alignment_class_is_contradictory;PASS;;14;0;14
+2026.07.24 23:57:59;FTS_Scenario_ConflictingH4H1Bias;ASSERTION;conflicting_bias_score_is_zero;PASS;;14;0;14
+2026.07.24 23:57:59;FTS_Scenario_ConflictingH4H1Bias;ASSERTION;conflicting_bias_not_bullish;PASS;;14;0;14
+2026.07.24 23:57:59;FTS_Scenario_ConflictingH4H1Bias;ASSERTION;conflicting_bias_not_bearish;PASS;;14;0;14
+2026.07.24 23:57:59;FTS_Scenario_ConflictingH4H1Bias;ASSERTION;scoring_engine_initializes;PASS;;14;0;14
+2026.07.24 23:57:59;FTS_Scenario_ConflictingH4H1Bias;ASSERTION;conflicting_bias_evaluate_succeeds;PASS;;14;0;14
+2026.07.24 23:57:59;FTS_Scenario_ConflictingH4H1Bias;ASSERTION;conflicting_bias_breakdown_contradictory;PASS;;14;0;14
+2026.07.24 23:57:59;FTS_Scenario_ConflictingH4H1Bias;ASSERTION;conflicting_bias_breakdown_hard_veto;PASS;;14;0;14
+2026.07.24 23:57:59;FTS_Scenario_ConflictingH4H1Bias;ASSERTION;conflicting_bias_setup_rejected;PASS;;14;0;14
+2026.07.24 23:57:59;FTS_Scenario_ConflictingH4H1Bias;ASSERTION;conflicting_bias_setup_not_confirmed;PASS;;14;0;14
+2026.07.24 23:57:59;FTS_Scenario_ConflictingH4H1Bias;SUMMARY;FTS_Scenario_ConflictingH4H1Bias;PASS;pass=14 fail=0 total=14;14;0;14

@@ -1,0 +1,56 @@
+timestamp;test;kind;name;result;detail;pass_count;fail_count;total_count
+2026.08.02 23:18:16;FTS_Test_Assert_Smoke;ASSERTION;true_is_true;PASS;;4;1;5
+2026.08.02 23:18:16;FTS_Test_Assert_Smoke;ASSERTION;two_plus_two;PASS;;4;1;5
+2026.08.02 23:18:16;FTS_Test_Assert_Smoke;ASSERTION;half_plus_half;PASS;;4;1;5
+2026.08.02 23:18:16;FTS_Test_Assert_Smoke;ASSERTION;string_concat;PASS;;4;1;5
+2026.08.02 23:18:16;FTS_Test_Assert_Smoke;ASSERTION;deliberate_failure_demonstration;FAIL;expected 1 but was 2. ;4;1;5
+2026.08.02 23:18:16;FTS_Test_Assert_Smoke;SUMMARY;FTS_Test_Assert_Smoke;FAIL;pass=4 fail=1 total=5;4;1;5
+2026.08.02 23:31:09;FTS_Test_EngineIsolated_Pattern;ASSERTION;configure_succeeds;PASS;;7;0;7
+2026.08.02 23:31:09;FTS_Test_EngineIsolated_Pattern;ASSERTION;initialize_succeeds;PASS;;7;0;7
+2026.08.02 23:31:09;FTS_Test_EngineIsolated_Pattern;ASSERTION;start_succeeds;PASS;;7;0;7
+2026.08.02 23:31:09;FTS_Test_EngineIsolated_Pattern;ASSERTION;engine_reports_running;PASS;;7;0;7
+2026.08.02 23:31:09;FTS_Test_EngineIsolated_Pattern;ASSERTION;cycle_provenance_binds;PASS;;7;0;7
+2026.08.02 23:31:09;FTS_Test_EngineIsolated_Pattern;ASSERTION;refresh_succeeds_against_real_terminal_history;PASS;;7;0;7
+2026.08.02 23:31:09;FTS_Test_EngineIsolated_Pattern;ASSERTION;zone_count_is_non_negative;PASS;;7;0;7
+2026.08.02 23:31:09;FTS_Test_EngineIsolated_Pattern;SUMMARY;FTS_Test_EngineIsolated_Pattern;PASS;pass=7 fail=0 total=7;7;0;7
+2026.08.02 23:31:09;FTS_Test_FVG_EventBus_Integration;ASSERTION;event_bus_initializes;PASS;;12;0;12
+2026.08.02 23:31:09;FTS_Test_FVG_EventBus_Integration;ASSERTION;subscriber_registers;PASS;;12;0;12
+2026.08.02 23:31:09;FTS_Test_FVG_EventBus_Integration;ASSERTION;subscriber_subscribes_to_fvg_committed;PASS;;12;0;12
+2026.08.02 23:31:09;FTS_Test_FVG_EventBus_Integration;ASSERTION;subscriber_subscribes_to_fvg_filled;PASS;;12;0;12
+2026.08.02 23:31:09;FTS_Test_FVG_EventBus_Integration;ASSERTION;subscriber_subscribes_to_fvg_invalidated;PASS;;12;0;12
+2026.08.02 23:31:09;FTS_Test_FVG_EventBus_Integration;ASSERTION;fvg_engine_configures_with_real_event_bus;PASS;;12;0;12
+2026.08.02 23:31:09;FTS_Test_FVG_EventBus_Integration;ASSERTION;fvg_engine_initializes;PASS;;12;0;12
+2026.08.02 23:31:09;FTS_Test_FVG_EventBus_Integration;ASSERTION;fvg_engine_starts;PASS;;12;0;12
+2026.08.02 23:31:09;FTS_Test_FVG_EventBus_Integration;ASSERTION;cycle_provenance_binds;PASS;;12;0;12
+2026.08.02 23:31:09;FTS_Test_FVG_EventBus_Integration;ASSERTION;fvg_engine_refreshes_against_real_terminal_history;PASS;;12;0;12
+2026.08.02 23:31:09;FTS_Test_FVG_EventBus_Integration;ASSERTION;subscriber_statistics_are_readable;PASS;;12;0;12
+2026.08.02 23:31:09;FTS_Test_FVG_EventBus_Integration;ASSERTION;subscriber_received_count_matches_bus_statistics;PASS;;12;0;12
+2026.08.02 23:31:09;FTS_Test_FVG_EventBus_Integration;SUMMARY;FTS_Test_FVG_EventBus_Integration;PASS;pass=12 fail=0 total=12;12;0;12
+2026.08.02 23:19:18;FTS_Test_Fixtures_Smoke;ASSERTION;reference_window_start_before_end;PASS;;5;0;5
+2026.08.02 23:19:18;FTS_Test_Fixtures_Smoke;ASSERTION;reference_window_symbol_matches_chart;PASS;;5;0;5
+2026.08.02 23:19:18;FTS_Test_Fixtures_Smoke;ASSERTION;fixture_fvg_config_is_valid;PASS;;5;0;5
+2026.08.02 23:19:18;FTS_Test_Fixtures_Smoke;ASSERTION;fixture_fvg_config_reproducible_history_bars;PASS;;5;0;5
+2026.08.02 23:19:18;FTS_Test_Fixtures_Smoke;ASSERTION;fixture_fvg_config_reproducible_min_quality_score;PASS;;5;0;5
+2026.08.02 23:19:18;FTS_Test_Fixtures_Smoke;SUMMARY;FTS_Test_Fixtures_Smoke;PASS;pass=5 fail=0 total=5;5;0;5
+2026.08.02 23:20:10;FTS_Test_MockBrokerAdapter_Smoke;ASSERTION;demo_order_accepted_by_default_canned_result;PASS;;8;0;8
+2026.08.02 23:20:10;FTS_Test_MockBrokerAdapter_Smoke;ASSERTION;one_call_recorded;PASS;;8;0;8
+2026.08.02 23:20:10;FTS_Test_MockBrokerAdapter_Smoke;ASSERTION;call_record_is_readable;PASS;;8;0;8
+2026.08.02 23:20:10;FTS_Test_MockBrokerAdapter_Smoke;ASSERTION;recorded_call_type_is_order_send;PASS;;8;0;8
+2026.08.02 23:20:10;FTS_Test_MockBrokerAdapter_Smoke;ASSERTION;recorded_symbol_matches_request;PASS;;8;0;8
+2026.08.02 23:20:10;FTS_Test_MockBrokerAdapter_Smoke;ASSERTION;recorded_volume_matches_request;PASS;;8;0;8
+2026.08.02 23:20:10;FTS_Test_MockBrokerAdapter_Smoke;ASSERTION;demo_order_rejected_when_mock_configured_to_reject;PASS;;8;0;8
+2026.08.02 23:20:10;FTS_Test_MockBrokerAdapter_Smoke;ASSERTION;two_calls_recorded_total;PASS;;8;0;8
+2026.08.02 23:20:10;FTS_Test_MockBrokerAdapter_Smoke;SUMMARY;FTS_Test_MockBrokerAdapter_Smoke;PASS;pass=8 fail=0 total=8;8;0;8
+2026.08.02 23:20:10;FTS_Scenario_Runner_Template;ASSERTION;true_is_true;PASS;;4;0;4
+2026.08.02 23:20:10;FTS_Scenario_Runner_Template;ASSERTION;two_plus_two;PASS;;4;0;4
+2026.08.02 23:20:10;FTS_Scenario_Runner_Template;ASSERTION;half_plus_half;PASS;;4;0;4
+2026.08.02 23:20:10;FTS_Scenario_Runner_Template;ASSERTION;string_concat;PASS;;4;0;4
+2026.08.02 23:20:10;FTS_Scenario_Runner_Template;SUMMARY;FTS_Scenario_Runner_Template;PASS;pass=4 fail=0 total=4;4;0;4
+2026.08.02 23:31:09;FTS_Test_Regression_EventBusDedupByFingerprintOnly;ASSERTION;event_bus_initializes;PASS;;7;0;7
+2026.08.02 23:31:09;FTS_Test_Regression_EventBusDedupByFingerprintOnly;ASSERTION;first_publish_with_bare_fingerprint_succeeds;PASS;;7;0;7
+2026.08.02 23:31:09;FTS_Test_Regression_EventBusDedupByFingerprintOnly;ASSERTION;first_publish_with_bare_fingerprint_not_flagged_duplicate;PASS;;7;0;7
+2026.08.02 23:31:09;FTS_Test_Regression_EventBusDedupByFingerprintOnly;ASSERTION;second_publish_with_same_bare_fingerprint_still_returns_true;PASS;;7;0;7
+2026.08.02 23:31:09;FTS_Test_Regression_EventBusDedupByFingerprintOnly;ASSERTION;raw_eventbus_still_dedups_by_fingerprint_only_confirming_why_the_workaround_is_needed;PASS;;7;0;7
+2026.08.02 23:31:09;FTS_Test_Regression_EventBusDedupByFingerprintOnly;ASSERTION;composite_key_publish_succeeds;PASS;;7;0;7
+2026.08.02 23:31:09;FTS_Test_Regression_EventBusDedupByFingerprintOnly;ASSERTION;composite_key_pattern_avoids_the_false_duplicate;PASS;;7;0;7
+2026.08.02 23:31:09;FTS_Test_Regression_EventBusDedupByFingerprintOnly;SUMMARY;FTS_Test_Regression_EventBusDedupByFingerprintOnly;PASS;pass=7 fail=0 total=7;7;0;7

@@ -1,0 +1,8 @@
+*.ex5
+*.log
+*.pdf
+/.claude/scheduled_tasks.lock
+
+# MetaTrader generated files
+*.opt
+*.ini

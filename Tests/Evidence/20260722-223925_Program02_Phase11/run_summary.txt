@@ -1,0 +1,35 @@
+FTS_TEST_RUN_DISCOVERY categories=Unit,Integration,Scenario,Regression discovered=9
+FTS_COMPILE_TEST target=C:\Users\ATAS\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Include\Failure_To_Success\Tests\Unit\Program02\FTS_EngineIsolatedPattern\FTS_Test_EngineIsolated_Pattern.mq5 result=PASS errors=0 warnings=0 elapsed_ms=3036 log=C:\Users\ATAS\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Include\Failure_To_Success\Tests\Unit\Program02\FTS_EngineIsolatedPattern\FTS_Test_EngineIsolated_Pattern.log
+--- result line ---
+Result: 0 errors, 0 warnings, 2329 ms elapsed, cpu='X64 Regular'
+FTS_COMPILE_TEST target=C:\Users\ATAS\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Include\Failure_To_Success\Tests\Unit\Program02\FTS_MockBrokerAdapter\FTS_Test_MockBrokerAdapter_Smoke.mq5 result=PASS errors=0 warnings=0 elapsed_ms=1009 log=C:\Users\ATAS\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Include\Failure_To_Success\Tests\Unit\Program02\FTS_MockBrokerAdapter\FTS_Test_MockBrokerAdapter_Smoke.log
+--- result line ---
+Result: 0 errors, 0 warnings, 562 ms elapsed, cpu='X64 Regular'
+FTS_COMPILE_TEST target=C:\Users\ATAS\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Include\Failure_To_Success\Tests\Unit\Program02\FTS_TestAssert\FTS_Test_Assert_Smoke.mq5 result=PASS errors=0 warnings=0 elapsed_ms=1010 log=C:\Users\ATAS\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Include\Failure_To_Success\Tests\Unit\Program02\FTS_TestAssert\FTS_Test_Assert_Smoke.log
+--- result line ---
+Result: 0 errors, 0 warnings, 520 ms elapsed, cpu='X64 Regular'
+FTS_COMPILE_TEST target=C:\Users\ATAS\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Include\Failure_To_Success\Tests\Unit\Program02\FTS_TestFixtures\FTS_Test_Fixtures_Smoke.mq5 result=PASS errors=0 warnings=0 elapsed_ms=2033 log=C:\Users\ATAS\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Include\Failure_To_Success\Tests\Unit\Program02\FTS_TestFixtures\FTS_Test_Fixtures_Smoke.log
+--- result line ---
+Result: 0 errors, 0 warnings, 671 ms elapsed, cpu='X64 Regular'
+FTS_COMPILE_TEST target=C:\Users\ATAS\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Include\Failure_To_Success\Tests\Integration\Program02_FVG_EventBus\FTS_Test_FVG_EventBus_Integration.mq5 result=PASS errors=0 warnings=0 elapsed_ms=4076 log=C:\Users\ATAS\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Include\Failure_To_Success\Tests\Integration\Program02_FVG_EventBus\FTS_Test_FVG_EventBus_Integration.log
+--- result line ---
+Result: 0 errors, 0 warnings, 2779 ms elapsed, cpu='X64 Regular'
+FTS_COMPILE_TEST target=C:\Users\ATAS\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Include\Failure_To_Success\Tests\Scenario\Program02\FTS_Scenario_Runner_Template.mq5 result=PASS errors=0 warnings=0 elapsed_ms=2046 log=C:\Users\ATAS\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Include\Failure_To_Success\Tests\Scenario\Program02\FTS_Scenario_Runner_Template.log
+--- result line ---
+Result: 0 errors, 0 warnings, 626 ms elapsed, cpu='X64 Regular'
+FTS_COMPILE_TEST target=C:\Users\ATAS\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Include\Failure_To_Success\Tests\Regression\FTS_Test_Regression_EventBusDedupByFingerprintOnly.mq5 result=PASS errors=0 warnings=0 elapsed_ms=2043 log=C:\Users\ATAS\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Include\Failure_To_Success\Tests\Regression\FTS_Test_Regression_EventBusDedupByFingerprintOnly.log
+--- result line ---
+Result: 0 errors, 0 warnings, 1350 ms elapsed, cpu='X64 Regular'
+FTS_COMPILE_TEST target=C:\Users\ATAS\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Include\Failure_To_Success\Tests\Regression\FTS_Test_Regression_LoggerWarnArity_ExpectFail.mq5 result=FAIL errors=1 warnings=0 elapsed_ms=1034 log=C:\Users\ATAS\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Include\Failure_To_Success\Tests\Regression\FTS_Test_Regression_LoggerWarnArity_ExpectFail.log
+--- errors ---
+C:\Users\ATAS\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Include\Failure_To_Success\Tests\Regression\FTS_Test_Regression_LoggerWarnArity_ExpectFail.mq5(20,11) : error 199: wrong parameters count, 4 passed, but 3 requires
+--- result line ---
+Result: 1 errors, 0 warnings
+FTS_COMPILE_TEST_EXPECTATION target=FTS_Test_Regression_LoggerWarnArity_ExpectFail.mq5 expect=FAIL actual=FAIL expectation_met=True
+FTS_COMPILE_TEST target=C:\Users\ATAS\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Include\Failure_To_Success\Tests\Regression\FTS_Test_Regression_WrongStructField_ExpectFail.mq5 result=FAIL errors=1 warnings=0 elapsed_ms=1030 log=C:\Users\ATAS\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Include\Failure_To_Success\Tests\Regression\FTS_Test_Regression_WrongStructField_ExpectFail.log
+--- errors ---
+C:\Users\ATAS\AppData\Roaming\MetaQuotes\Terminal\D0E8209F77C8CF37AD8BF550E51FF075\MQL5\Include\Failure_To_Success\Tests\Regression\FTS_Test_Regression_WrongStructField_ExpectFail.mq5(25,36) : error 256: undeclared identifier 'previous_levels'
+--- result line ---
+Result: 1 errors, 0 warnings
+FTS_COMPILE_TEST_EXPECTATION target=FTS_Test_Regression_WrongStructField_ExpectFail.mq5 expect=FAIL actual=FAIL expectation_met=True
+FTS_TEST_RUN_SUMMARY discovered=9 compiled_pass=9 compiled_fail=0

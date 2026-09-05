@@ -1,0 +1,15 @@
+2026.07.31 23:57:59;FTS_Scenario_RestartWithOpenPosition;ASSERTION;fixture_ticket_does_not_exist_on_this_account;PASS;;14;0;14
+2026.07.31 23:57:59;FTS_Scenario_RestartWithOpenPosition;ASSERTION;engine_configures;PASS;;14;0;14
+2026.07.31 23:57:59;FTS_Scenario_RestartWithOpenPosition;ASSERTION;engine_initializes;PASS;;14;0;14
+2026.07.31 23:57:59;FTS_Scenario_RestartWithOpenPosition;ASSERTION;engine_starts;PASS;;14;0;14
+2026.07.31 23:57:59;FTS_Scenario_RestartWithOpenPosition;ASSERTION;history_empty_before_first_attempt;PASS;;14;0;14
+2026.07.31 23:57:59;FTS_Scenario_RestartWithOpenPosition;ASSERTION;first_attempt_fails_position_not_found;PASS;;14;0;14
+2026.07.31 23:57:59;FTS_Scenario_RestartWithOpenPosition;ASSERTION;first_attempt_never_reached_order_check;PASS;;14;0;14
+2026.07.31 23:57:59;FTS_Scenario_RestartWithOpenPosition;ASSERTION;history_has_exactly_one_record_after_first_attempt;PASS;;14;0;14
+2026.07.31 23:57:59;FTS_Scenario_RestartWithOpenPosition;ASSERTION;replayed_action_is_rejected;PASS;;14;0;14
+2026.07.31 23:57:59;FTS_Scenario_RestartWithOpenPosition;ASSERTION;replayed_action_rejected_by_duplicate_guard_specifically;PASS;;14;0;14
+2026.07.31 23:57:59;FTS_Scenario_RestartWithOpenPosition;ASSERTION;history_still_has_exactly_one_record_after_replay;PASS;;14;0;14
+2026.07.31 23:57:59;FTS_Scenario_RestartWithOpenPosition;ASSERTION;distinct_action_id_not_blocked_by_duplicate_guard;PASS;;14;0;14
+2026.07.31 23:57:59;FTS_Scenario_RestartWithOpenPosition;ASSERTION;distinct_action_id_rejected_for_position_not_found_not_duplicate;PASS;;14;0;14
+2026.07.31 23:57:59;FTS_Scenario_RestartWithOpenPosition;ASSERTION;history_has_exactly_two_records_after_distinct_action_id;PASS;;14;0;14
+2026.07.31 23:57:59;FTS_Scenario_RestartWithOpenPosition;SUMMARY;FTS_Scenario_RestartWithOpenPosition;PASS;pass=14 fail=0 total=14;14;0;14

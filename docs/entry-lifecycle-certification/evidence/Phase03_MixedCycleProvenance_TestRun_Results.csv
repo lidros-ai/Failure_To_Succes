@@ -1,0 +1,8 @@
+timestamp;test_name;record_type;assertion_name;result;detail;pass_count;fail_count;total_count
+2026.07.24 23:57:59;FTS_Test_Entry_MixedCycleProvenanceValidation_Phase03;ASSERTION;scenario_a_matched_provenance_passes;PASS;;6;0;6
+2026.07.24 23:57:59;FTS_Test_Entry_MixedCycleProvenanceValidation_Phase03;ASSERTION;scenario_b_mismatched_analysis_cycle_rejected;PASS;;6;0;6
+2026.07.24 23:57:59;FTS_Test_Entry_MixedCycleProvenanceValidation_Phase03;ASSERTION;scenario_b_error_mentions_mixes;PASS;;6;0;6
+2026.07.24 23:57:59;FTS_Test_Entry_MixedCycleProvenanceValidation_Phase03;ASSERTION;scenario_c_mismatched_snapshot_generation_rejected;PASS;;6;0;6
+2026.07.24 23:57:59;FTS_Test_Entry_MixedCycleProvenanceValidation_Phase03;ASSERTION;scenario_c_error_mentions_mixes;PASS;;6;0;6
+2026.07.24 23:57:59;FTS_Test_Entry_MixedCycleProvenanceValidation_Phase03;ASSERTION;scenario_d_doubly_mismatched_rejected;PASS;;6;0;6
+2026.07.24 23:57:59;FTS_Test_Entry_MixedCycleProvenanceValidation_Phase03;SUMMARY;FTS_Test_Entry_MixedCycleProvenanceValidation_Phase03;PASS;pass=6 fail=0 total=6;6;0;6

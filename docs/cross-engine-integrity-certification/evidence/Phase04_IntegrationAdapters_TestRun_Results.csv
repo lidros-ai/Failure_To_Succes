@@ -1,0 +1,10 @@
+2026.07.31 23:57:59;FTS_Test_IntegrationAdapters_Phase04;ASSERTION;entry_risk_adapter_configures;PASS;;9;0;9
+2026.07.31 23:57:59;FTS_Test_IntegrationAdapters_Phase04;ASSERTION;entry_risk_begin_blocked_without_open_trading_authority;PASS;;9;0;9
+2026.07.31 23:57:59;FTS_Test_IntegrationAdapters_Phase04;ASSERTION;entry_risk_begin_cycle_succeeds_with_open_trading_authority;PASS;;9;0;9
+2026.07.31 23:57:59;FTS_Test_IntegrationAdapters_Phase04;ASSERTION;risk_plan_adapter_configures;PASS;;9;0;9
+2026.07.31 23:57:59;FTS_Test_IntegrationAdapters_Phase04;ASSERTION;risk_plan_adapter_begin_cycle_succeeds;PASS;;9;0;9
+2026.07.31 23:57:59;FTS_Test_IntegrationAdapters_Phase04;ASSERTION;risk_plan_adapter_begin_cycle_rejects_zero_cycle_id;PASS;;9;0;9
+2026.07.31 23:57:59;FTS_Test_IntegrationAdapters_Phase04;ASSERTION;ownership_coordinator_configures;PASS;;9;0;9
+2026.07.31 23:57:59;FTS_Test_IntegrationAdapters_Phase04;ASSERTION;ownership_coordinator_begin_cycle_succeeds;PASS;;9;0;9
+2026.07.31 23:57:59;FTS_Test_IntegrationAdapters_Phase04;ASSERTION;ownership_rollback_blocked_without_active_binding;PASS;;9;0;9
+2026.07.31 23:57:59;FTS_Test_IntegrationAdapters_Phase04;SUMMARY;FTS_Test_IntegrationAdapters_Phase04;PASS;pass=9 fail=0 total=9;9;0;9

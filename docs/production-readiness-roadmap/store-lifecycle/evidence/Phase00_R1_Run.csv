@@ -1,0 +1,14 @@
+subject,item,value,unit,date,evidence
+R1_RUN,config,EURUSD_M15_Model4_2026.02.02-05,window,2026-08-26,agent_journal_20260826.log
+R1_RUN,result,test_passed_in_4h02m46s_271580_ticks_288_forward_bars,PASS,2026-08-26,agent_journal_20260826.log
+R1_RUN,closed_bar_cycles_total,426,cycles_(incl._history_replay),2026-08-26,Liquidity/OB_commit_lines
+R1_DENSITY,dcapdens_samples,4318,lines_one_per_sim_minute,2026-08-26,D-CAPDENS_series
+R1_DENSITY,capacity_refusals_all_stores,0,counters_max_through_run,2026-08-26,D-CAPDENS_series
+R1_DENSITY,liquidity_active_pools_steady_state,10,pools,2026-08-26,LQ_commit_lines
+R1_DENSITY,liquidity_events_first_cycle_burst,35,events_then_sparse,2026-08-26,LQ_commit_line_cycle1
+R1_DENSITY,ob_blocks_final_active,6,blocks_(invalidated=4_consumed=4_terminal_recycled),2026-08-26,OB_commit_line_cycle426
+R1_FINDING,a22_cap_hit_NOT_reproduced,zero_refusals_through_Feb5_window,finding,2026-08-26,"A22 hit 5000 sweeps by 2026.02.05 19:35; current tree+defaults stay orders-of-magnitude below caps - consistent with D12-era duplicate-event emission defects having inflated event counts (since fixed); Blocker 6 reclassified latent-not-acute pending long-window proof"
+R1_BONUS,certified_trade_reproduced,sell_limit_1.51_at_1.19106_sl_1.19172_tp_1.19007,byte_match,2026-08-26,Trade_lines_sim_2026.02.02_16:15
+R1_BONUS,natural_expiry_cancel_fired,order_canceled_#2_sell_limit,Amendment40_path_OK,2026-08-26,Trade_lines_sim_16:30
+R1_BONUS,second_place_cancel_cycle,sell_limit_1.92_at_1.18463_placed_then_canceled,lifecycle_repeat_OK,2026-08-26,Trade_lines_sim_17:15-17:30
+R1_GAP,size_telemetry_not_instrumented,absolute_persistent_sizes_derived_via_commit_line_proxies_only,gap,2026-08-26,phase00_plan_note

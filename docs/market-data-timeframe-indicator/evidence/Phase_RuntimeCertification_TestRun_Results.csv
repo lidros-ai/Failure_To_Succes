@@ -1,0 +1,29 @@
+timestamp;test;kind;name;result;detail;pass_count;fail_count;total_count
+2026.08.02 23:21:13;FTS_Test_MarketDataEngine_Lifecycle;ASSERTION;configure_succeeds;PASS;;12;0;12
+2026.08.02 23:21:13;FTS_Test_MarketDataEngine_Lifecycle;ASSERTION;initialize_loads_full_history;PASS;;12;0;12
+2026.08.02 23:21:13;FTS_Test_MarketDataEngine_Lifecycle;ASSERTION;engine_reports_valid_after_initialize;PASS;;12;0;12
+2026.08.02 23:21:13;FTS_Test_MarketDataEngine_Lifecycle;ASSERTION;bar_count_meets_minimum;PASS;;12;0;12
+2026.08.02 23:21:13;FTS_Test_MarketDataEngine_Lifecycle;ASSERTION;start_succeeds;PASS;;12;0;12
+2026.08.02 23:21:13;FTS_Test_MarketDataEngine_Lifecycle;ASSERTION;engine_reports_running;PASS;;12;0;12
+2026.08.02 23:21:13;FTS_Test_MarketDataEngine_Lifecycle;ASSERTION;refresh_succeeds;PASS;;12;0;12
+2026.08.02 23:21:13;FTS_Test_MarketDataEngine_Lifecycle;ASSERTION;get_bar_zero_succeeds;PASS;;12;0;12
+2026.08.02 23:21:13;FTS_Test_MarketDataEngine_Lifecycle;ASSERTION;bar_zero_is_flagged_current;PASS;;12;0;12
+2026.08.02 23:21:13;FTS_Test_MarketDataEngine_Lifecycle;ASSERTION;snapshot_is_valid;PASS;;12;0;12
+2026.08.02 23:21:13;FTS_Test_MarketDataEngine_Lifecycle;ASSERTION;snapshot_symbol_matches_chart;PASS;;12;0;12
+2026.08.02 23:21:13;FTS_Test_MarketDataEngine_Lifecycle;ASSERTION;last_closed_bar_time_matches_terminal_iTime;PASS;;12;0;12
+2026.08.02 23:21:13;FTS_Test_MarketDataEngine_Lifecycle;SUMMARY;FTS_Test_MarketDataEngine_Lifecycle;PASS;pass=12 fail=0 total=12;12;0;12
+2026.08.02 23:21:13;FTS_Test_PreviousPeriodLevels_PartialAvailability;ASSERTION;initializes_with_require_all_periods_false;PASS;;6;0;6
+2026.08.02 23:21:13;FTS_Test_PreviousPeriodLevels_PartialAvailability;ASSERTION;valid_snapshot_passes_its_own_validate;PASS;;6;0;6
+2026.08.02 23:21:13;FTS_Test_PreviousPeriodLevels_PartialAvailability;ASSERTION;all_required_implies_daily_available;PASS;;6;0;6
+2026.08.02 23:21:13;FTS_Test_PreviousPeriodLevels_PartialAvailability;ASSERTION;all_required_implies_weekly_available;PASS;;6;0;6
+2026.08.02 23:21:13;FTS_Test_PreviousPeriodLevels_PartialAvailability;ASSERTION;all_required_implies_monthly_available;PASS;;6;0;6
+2026.08.02 23:21:13;FTS_Test_PreviousPeriodLevels_PartialAvailability;ASSERTION;available_daily_level_is_itself_valid;PASS;;6;0;6
+2026.08.02 23:21:13;FTS_Test_PreviousPeriodLevels_PartialAvailability;SUMMARY;FTS_Test_PreviousPeriodLevels_PartialAvailability;PASS;pass=6 fail=0 total=6;6;0;6
+2026.08.02 23:36:47;FTS_Test_MarketData_PreviousLevels_Consistency;ASSERTION;market_data_configures;PASS;;7;0;7
+2026.08.02 23:36:47;FTS_Test_MarketData_PreviousLevels_Consistency;ASSERTION;market_data_initializes;PASS;;7;0;7
+2026.08.02 23:36:47;FTS_Test_MarketData_PreviousLevels_Consistency;ASSERTION;market_data_starts;PASS;;7;0;7
+2026.08.02 23:36:47;FTS_Test_MarketData_PreviousLevels_Consistency;ASSERTION;market_data_refreshes;PASS;;7;0;7
+2026.08.02 23:36:47;FTS_Test_MarketData_PreviousLevels_Consistency;ASSERTION;previous_levels_initializes;PASS;;7;0;7
+2026.08.02 23:36:47;FTS_Test_MarketData_PreviousLevels_Consistency;ASSERTION;market_data_snapshot_valid;PASS;;7;0;7
+2026.08.02 23:36:47;FTS_Test_MarketData_PreviousLevels_Consistency;ASSERTION;previous_daily_period_closed_before_current_bar;PASS;;7;0;7
+2026.08.02 23:36:47;FTS_Test_MarketData_PreviousLevels_Consistency;SUMMARY;FTS_Test_MarketData_PreviousLevels_Consistency;PASS;pass=7 fail=0 total=7;7;0;7

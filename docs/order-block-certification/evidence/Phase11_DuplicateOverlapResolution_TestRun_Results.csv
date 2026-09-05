@@ -1,0 +1,27 @@
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;history_copied;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;atr_values_ready;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;scenario_a_breaks_built;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;scenario_a_run1_succeeds;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;scenario_a_run2_succeeds;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;scenario_a_run3_succeeds;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;scenario_a_run1_produced_candidates;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;scenario_a_run1_matches_run2;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;scenario_a_run1_matches_run3;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;scenario_b_setup_built;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;scenario_b_run1_succeeds;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;scenario_b_run2_succeeds;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;scenario_b_run3_succeeds;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;scenario_b_run1_collapses_to_one;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;scenario_b_run2_collapses_to_one;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;scenario_b_run3_collapses_to_one;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;scenario_b_run2_same_survivor_scope;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;scenario_b_run3_same_survivor_scope;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;scenario_b_run1_run2_identical_ids;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;scenario_b_run1_run3_identical_zone;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;scenario_b_survivor_is_first_listed_external;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;scenario_c_setup_built;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;scenario_c_process_succeeds;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;scenario_c_still_collapses_to_one;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;scenario_c_survivor_flips_to_second_break_scope;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;ASSERTION;scenario_c_survivor_differs_from_unswapped;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;SUMMARY;FTS_Test_OrderBlock_DuplicateOverlapResolution_Phase11;PASS;pass=26 fail=0 total=26;26;0;26

@@ -1,0 +1,42 @@
+; Program 2, Phase 09 — Strategy Tester invocation pattern (REFERENCE ONLY — NOT executed by any
+; automated agent in this repository's history; see docs/test-infrastructure/progress.md Phase 09).
+;
+; This file documents the reproducible invocation pattern a human operator can use to actually run
+; FTS_Scenario_Runner_Template.mq5 (or any later scenario test built the same way) through the
+; Strategy Tester, non-interactively:
+;
+;   terminal64.exe /config:FTS_Scenario_Runner_Template.tester.ini
+;
+; Rename this file to remove the ".example" suffix before use, and fill in real values for Login/
+; Server below (or omit [Common] entirely and rely on the terminal's already-saved session — the
+; Strategy Tester does not require re-authentication if the terminal is already logged in). NEVER
+; commit a filled-in copy of this file containing a real account login to version control.
+;
+; Strategy Tester cannot place trades on the live account under any Expert Advisor it runs — MT5
+; architecturally routes all Tester-side OrderSend/OrderCheck calls to the simulated tester account,
+; never to the real broker connection — but running it still requires the terminal to authenticate to
+; a real server for symbol/history synchronization, which is why this project treats invoking it as a
+; deliberate, confirm-first action rather than something to automate silently.
+
+[Common]
+Login=<your_account_login>
+Server=<your_broker_server>
+
+[Tester]
+; Path is relative to <data_folder>\MQL5\Experts\ once this file is compiled/placed there, or an
+; absolute path may be used.
+Expert=Failure_To_Success\Tests\Scenario\Program02\FTS_Scenario_Runner_Template
+Symbol=EURUSD
+Period=H1
+Model=1
+ExecutionMode=0
+Optimization=0
+FromDate=2020.01.01
+ToDate=2020.02.01
+ForwardMode=0
+Deposit=10000
+Currency=USD
+Leverage=100
+Report=Tests\Evidence\FTS_Scenario_Runner_Template_Report
+ReplaceReport=1
+ShutdownTerminal=1

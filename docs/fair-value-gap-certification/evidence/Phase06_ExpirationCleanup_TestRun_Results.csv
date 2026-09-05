@@ -1,0 +1,16 @@
+2026.07.24 23:57:59;FTS_Test_FairValueGap_ExpirationCleanup_Phase06;ASSERTION;copy_rates_succeeds;PASS;;15;0;15
+2026.07.24 23:57:59;FTS_Test_FairValueGap_ExpirationCleanup_Phase06;ASSERTION;closed_bar_time_valid;PASS;;15;0;15
+2026.07.24 23:57:59;FTS_Test_FairValueGap_ExpirationCleanup_Phase06;ASSERTION;bounded_configures;PASS;;15;0;15
+2026.07.24 23:57:59;FTS_Test_FairValueGap_ExpirationCleanup_Phase06;ASSERTION;bounded_bind_succeeds;PASS;;15;0;15
+2026.07.24 23:57:59;FTS_Test_FairValueGap_ExpirationCleanup_Phase06;ASSERTION;bounded_warmup_succeeds;PASS;;15;0;15
+2026.07.24 23:57:59;FTS_Test_FairValueGap_ExpirationCleanup_Phase06;ASSERTION;bounded_zone_count_far_below_history_length;PASS;;15;0;15
+2026.07.24 23:57:59;FTS_Test_FairValueGap_ExpirationCleanup_Phase06;ASSERTION;bounded_expirations_occurred_nonvacuous;PASS;;15;0;15
+2026.07.24 23:57:59;FTS_Test_FairValueGap_ExpirationCleanup_Phase06;ASSERTION;bounded_no_terminal_zones_persist;PASS;;15;0;15
+2026.07.24 23:57:59;FTS_Test_FairValueGap_ExpirationCleanup_Phase06;ASSERTION;bounded_all_remaining_zones_within_max_age;PASS;;15;0;15
+2026.07.24 23:57:59;FTS_Test_FairValueGap_ExpirationCleanup_Phase06;ASSERTION;maxzones_configures;PASS;;15;0;15
+2026.07.24 23:57:59;FTS_Test_FairValueGap_ExpirationCleanup_Phase06;ASSERTION;maxzones_bind_succeeds;PASS;;15;0;15
+2026.07.24 23:57:59;FTS_Test_FairValueGap_ExpirationCleanup_Phase06;ASSERTION;maxzones_warmup_succeeds;PASS;;15;0;15
+2026.07.24 23:57:59;FTS_Test_FairValueGap_ExpirationCleanup_Phase06;ASSERTION;maxzones_zone_count_never_exceeds_cap;PASS;;15;0;15
+2026.07.24 23:57:59;FTS_Test_FairValueGap_ExpirationCleanup_Phase06;ASSERTION;maxzones_zones_created_nonvacuous;PASS;;15;0;15
+2026.07.24 23:57:59;FTS_Test_FairValueGap_ExpirationCleanup_Phase06;ASSERTION;maxzones_eviction_confirmed_when_exceeded;PASS;;15;0;15
+2026.07.24 23:57:59;FTS_Test_FairValueGap_ExpirationCleanup_Phase06;SUMMARY;FTS_Test_FairValueGap_ExpirationCleanup_Phase06;PASS;pass=15 fail=0 total=15;15;0;15

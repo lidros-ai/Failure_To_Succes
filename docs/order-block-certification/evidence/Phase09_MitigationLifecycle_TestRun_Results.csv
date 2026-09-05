@@ -1,0 +1,27 @@
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;history_copied;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;atr_values_ready;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;breaks_built;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;detector_initialized;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;detect_succeeds;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;candidate_produced;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;confirm_engine_initialized;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;confirm_succeeds;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;confirm_accepted;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;active_block_state_is_active;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;default_mitigation_mode_is_body;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;default_partial_threshold_50;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;default_full_threshold_100;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;lifecycle_initialized;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;process_succeeds;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;exactly_one_partial_event;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;exactly_one_full_event;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;partial_event_fired_at_60_percent;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;full_event_fired_at_100_percent;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;final_state_fully_mitigated;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;final_mitigation_percent_100;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;final_fully_mitigated_flag;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;final_not_active;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;guard_lifecycle_initialized;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;guard_process_succeeds;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;ASSERTION;guard_mitigation_percent_stays_at_60_not_reduced_to_40;PASS;;26;0;26
+2026.07.24 01:56:59;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;SUMMARY;FTS_Test_OrderBlock_MitigationLifecycle_Phase09;PASS;pass=26 fail=0 total=26;26;0;26

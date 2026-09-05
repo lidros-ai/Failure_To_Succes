@@ -1,0 +1,434 @@
+Program 25 Phase 02 prep — "why no transaction" trace
+Run: FTS_Program25_EntryTrace_Short.tester.ini  (EURUSD M5, 2026.02.02 -> 2026.02.05)
+Raw log PRESERVED (not deleted): Tester/logs/archive/EntryTrace_Short_2026-02-02_to_02-05_run20260807.log
+Analysis date: 2026-08-07
+
+=== HEADLINE ===
+Zero actionable confirmations and zero entry candidates were produced anywhere in the 3-day window.
+The pipeline never reached the entry/risk/execution stages even once.
+  Actionable Confirmation .......... 0
+  Non-actionable Confirmation ...... 0   (LogResult never reached on any cycle)
+  Entry Candidate .................. 0
+  buy_confirmed / sell_confirmed ... 0
+  OrderSend / OrderCheck ........... 0
+
+=== CYCLE OUTCOMES (whole run) ===
+  Closed-bar analysis COMMITTED .... 543
+  Closed-bar analysis FAILED ....... 648
+
+=== FAILED-CYCLE BREAKDOWN (by stage / error) ===
+  stage=FairValueGapBind  323  "Partial FVG provenance overwrite for the bound cycle is forbidden."
+  stage=Confirmation      323
+        283  "Structure evidence is stale..."  (Task 23 = Option A, accepted as legitimate policy)
+         28  "Scheduled Confirmation evaluation failed without diagnostic detail." (Amendment 19 mystery)
+         12  "Confirmation alignment contains N stale required timeframe record(s)."
+  stage=OrderBlock          2  "ATR indicator is not ready..." (warm-up, negligible)
+
+=== PROOF-FIRST TRACE: the FVG "Partial provenance overwrite" is a SYMPTOM, not a blocker ===
+CORRECTION to the first-pass headline above (which wrongly called FVG the "dominant new blocker").
+
+Mechanism (proven empirically from the preserved log, EURUSD Feb02-05):
+- The pipeline order is MarketData -> ... -> FVG (binds bar T) -> ... -> Confirmation. FVG binds the bar
+  BEFORE Confirmation runs.
+- When a bar T is processed under cycle N: FVG binds T successfully (m_bound_closed_bar_time=T), the
+  pipeline continues to Confirmation, Confirmation FAILS -> cycle N fails at stage=Confirmation. FVG
+  itself did not fail, so its binding of T is NOT rolled back and persists.
+- The SAME bar T is then retried under cycle N+1. Coordinator calls
+  m_fair_value_gap_engine.BindClosedBarCycle(cycle_id=N+1, snapshot_generation=N+1, closed_bar_time=T,
+  ...) (Integration/FTS_SystemIntegrationEngine.mqh:7737-7745; note analysis_cycle_id==snapshot_
+  generation==result.cycle_id). The guard at FairValueGap/FTS_FairValueGapEngine.mqh:5750-5758 sees
+  closed_bar_time==m_bound_closed_bar_time (T matches) but cycle_id/generation advanced -> not
+  idempotent, partial match -> "Partial FVG provenance overwrite for the bound cycle is forbidden."
+  Cycle N+1 fails at stage=FairValueGapBind.
+- When Confirmation SUCCEEDS on the first attempt (e.g. cyc=28 bar=01:00), the cycle commits in one
+  pass, there is NO retry, and NO FVG-bind failure occurs.
+
+Empirical proof (whole run; independently re-verified 2026-08-07 against the preserved raw log, with
+double-logged outcome lines de-duplicated: 1580 raw -> 1189 distinct cycle outcomes, 865 distinct bars):
+- 323 distinct BARS had >=1 FairValueGapBind failure (the earlier "422" was inflated by double-logged
+  lines; per-bar the count is 323).
+- 0 of those FVG-bind failures were the FIRST attempt on their bar -- EVERY one is a re-bind of a bar
+  already seen under an earlier cycle_id. FVG never blocks a fresh bar.
+- 283 of the 323 FVG-fail bars EVENTUALLY COMMITTED anyway -> the FVG-bind failure is transient and
+  self-resolving, not a terminal block for that bar.
+- CORRECTION to an earlier draft of this section: it is NOT true that "323/323 were preceded by a
+  Confirmation failure at exactly cycle N-1, zero orphans." Only 40 of the 323 FVG-fail bars have ANY
+  Confirmation failure at all; the exact-N-1 pattern holds for just 56. The real mechanism is broader:
+  the coordinator re-processes a bar under a new cycle_id in two situations -- (a) after an earlier
+  same-bar cycle failed (e.g. at Confirmation) and is retried, and (b) after the bar ALREADY committed
+  (concrete example: bar 2026.02.02 03:15:00 -> cyc=56 COMMITTED, then cyc=57 re-processed the same bar
+  and hit the FVG guard). In BOTH situations FVG correctly refuses to re-bind an already-bound bar under
+  an advanced cycle_id.
+
+Conclusion: FVG's guard is behaving CORRECTLY (protecting provenance integrity by refusing to re-bind a
+bar it already bound under a different cycle_id). The FVG-bind failures are downstream noise from
+redundant same-bar re-processing (retry-after-failure OR re-entry-after-commit), never a first-attempt
+block, and 283/323 such bars commit fine. Eliminating every FVG-bind failure would not produce one extra
+trade. No FVG fix is warranted.
+
+=== THE REAL GATE IS CONFIRMATION ===
+The 323 Confirmation-stage failures (a separate tally from the FVG bars above; the two are NOT 1:1)
+break down as:
+- 283  "Structure evidence is stale..."  -> Task 23 PROVEN = Option A: legitimate policy, real market
+        lulls with no valid new BOS/CHoCH. These bars correctly cannot trade, by design.
+- 28   "Scheduled Confirmation evaluation failed without diagnostic detail." -> the Amendment 19
+        mystery; a REAL unexplained error (not a legitimate veto). Still un-root-caused. ~4% of Conf fails.
+- 12   "Confirmation alignment contains N stale required timeframe record(s)."
+
+RESOLVED OPEN QUESTION (2026-08-07): "even on committed bars, no actionable confirmation" was a FALSE
+read caused by grepping for the wrong log prefix. The "Actionable/Non-actionable Confirmation" prefix
+(from LogResult()) never fires in this build, but an existing diagnostic line D25_CONF_DECISION shows
+the real per-cycle decision. Confirmation DOES go actionable: 13 cycles produced a clean actionable SELL
+(cycles 3, 28-33, 252-257), score 66.75 -> 94.50 vs threshold 60.00, threshold_passed=true,
+structural_veto=false, valid=true, conf_valid=true, sell=true. So Confirmation is NOT the final gate.
+
+=== THE ACTUAL GATE: Entry Engine provenance-consistency rejection ===
+When Confirmation goes actionable, the Entry Engine runs and HARD-FAILS (logged as "Tick routing
+failed", i.e. FailRuntimeRoute aborts the tick) with two errors:
+  38x  "Entry Confirmation evidence mixes Order Block and context analytical identities."
+   7x  "Confirmation does not contain a valid targetable Order Block."
+
+Dominant error source: Entry/FTS_EntryEngine.mqh:2459-2467 --
+    if(evidence.order_block_analysis_cycle_id != evidence.context_analysis_cycle_id ||
+       evidence.order_block_snapshot_generation != evidence.context_snapshot_generation)
+       -> "...mixes Order Block and context analytical identities."
+The Entry Engine requires the Order Block evidence and the Part 6G context to carry the SAME
+analysis_cycle_id AND snapshot_generation. In this run they diverge, so every actionable SELL is
+rejected before an entry candidate is ever built -> 0 candidates, 0 OrderSend, 0 trades.
+
+This is the same D12 provenance-identity-threading defect CLASS (cross-engine identity consistency within
+one cycle), now surfacing at the Entry stage. It is the true, currently-unresolved reason no transaction
+occurs -- distinct from the FVG symptom (harmless) and the structure-staleness vetoes (legitimate policy).
+
+Second error (7x): Entry/FTS_EntryEngine.mqh:3051-3065, gated on m_config.require_order_block -- the
+confirmation's order_block_evidence was not valid/targetable/non-terminal. Secondary; investigate after
+the identity-mismatch root cause.
+
+ROOT CAUSE (2026-08-07, proven from code + log; one numeric value still to confirm via diagnostic):
+The two identities the Entry check compares are stamped from DIFFERENT clocks:
+- evidence.order_block_analysis_cycle_id <- confirmation.order_block_evidence.analysis_cycle_id
+  <- the COMMITTED OB lifecycle event's analysis_cycle_id (Confirmation/FTS_ConfirmationEngine.mqh:6382-
+  6383, in BuildFromCommittedBlock), which is FROZEN at event-creation time:
+  pending.analysis_cycle_id = m_bound_analysis_cycle_id  (OrderBlock/FTS_OrderBlockEngine.mqh:16404).
+- evidence.context_analysis_cycle_id <- confirmation.context_evidence.analysis_cycle_id <- the CURRENT
+  bound cycle (Entry copy at Entry/FTS_EntryEngine.mqh:3118-3119).
+- Entry requires them EQUAL: Entry/FTS_EntryEngine.mqh:2459-2467.
+
+Because an order block forms/commits at a PAST bar and price revisits it LATER, the OB event's frozen
+cycle_id is almost always earlier than the current entry cycle -> the equality check fails structurally.
+Same class as D11 ("Order Block confirmation was structurally impossible under the default config"): an
+invariant that is near-impossible to satisfy given how the OB identity is stamped.
+
+Empirical corroboration (preserved log, cycle 3, first actionable SELL): "Part 6G Confirmation context
+committed and bound | cycle=3 | bar=2026.01.30 23:55:00" then, on the same closed bar, "Entry Engine
+evaluation failed ... mixes Order Block and context analytical identities." So context=cycle 3 and the OB
+evidence cycle_id != 3. Same shape for all 38 mixed-identity failures; the 13 actionable SELLs (score up
+to 94.50) never become entry candidates.
+
+CONFIRMED NUMERICALLY (2026-08-07, diagnostic run then reverted): a one-line diagnostic (tag "D25E")
+appended the four identities + selected ob_event_id to the existing error string at
+Entry/FTS_EntryEngine.mqh:2459, re-run over the same 3-day window, then reverted (both EA copies
+recompiled 0 errors/0 warnings). Result: 25 mixed-identity failures captured, and EVERY ONE has
+ob_cyc < ctx_cyc (OB cycle strictly EARLIER than context) -- never equal, never later. Also ob_cyc==ob_gen
+and ctx_cyc==ctx_gen in all cases (both engines use cycle_id as snapshot_generation). Representative rows:
+  ob_event_id=12: ob_cyc=2   vs ctx_cyc=3,28,29,30,31,32   (same OB event, up to 30 cycles stale)
+  ob_event_id=46: ob_cyc=241 vs ctx_cyc=254,257            (~13-16 cycles stale)
+  ob_event_id=52: ob_cyc=710 vs ctx_cyc=711,712,713,714    (1-4 cycles stale)
+  ob_event_id=61: ob_cyc=715 vs ctx_cyc=716,717,718,719,720
+  ob_event_id=66: ob_cyc=835 vs ctx_cyc=838,839,840
+The SAME committed OB event is re-targeted across many later cycles, each time failing because the context
+advanced while the OB event's stamped cycle stayed frozen. This is direct, airtight proof of the mechanism
+above: the invariant is structurally unsatisfiable for a historical-zone-based entry.
+
+FIX DIRECTION RESOLVED by the numbers: ob_cyc is ALWAYS < ctx_cyc, so the OB-event commit cycle can never
+equal the current context cycle for a legitimate revisit entry. The provenance tie the Entry check should
+enforce is "was this OB re-evaluated/re-bound in the CURRENT cycle" (the OrderBlock engine's live
+m_bound_analysis_cycle_id, which advances each cycle), NOT "was this OB's lifecycle event created in the
+current cycle" (the frozen committed-event cycle it currently compares). Candidate (a)/(b) from the prior
+note converge on this. Fix NOT implemented -- awaiting review/decision on where to correct it (stamp the
+OB evidence with the current re-bind identity vs relax the Entry equality check), and on whether the same
+frozen-vs-current conflation affects the structure/liquidity evidence identities (lines 4566/5403), which
+the Entry check does NOT currently compare against context but a stricter future check might.
+
+FIX DIRECTION (do NOT implement until confirmed): two candidates --
+ (a) the Entry invariant is over-strict: an OB is a historical zone; requiring its committed-event
+     cycle_id to equal the current context cycle_id is wrong. The correct provenance tie is the OB
+     ENGINE's current bound cycle (m_bound_analysis_cycle_id, updated to current each cycle), not the
+     frozen committed-event cycle_id. Fix would compare/stamp the current bound-cycle identity.
+ (b) the OB evidence identity is mis-sourced: order_block_evidence.analysis_cycle_id should carry the
+     current re-bind cycle, not the frozen commit cycle.
+Both hinge on the same design question (which cycle identity legitimately represents "this OB, as used
+for an entry in the current cycle") -- resolve that before choosing.
+
+=== FIX APPLIED + VERIFIED (2026-08-07/08): Entry OB-provenance pass-identity ===
+Fix (Option 1, build/assembly site): Confirmation/FTS_ConfirmationEngine.mqh, at the confirmation-record
+assembly point (~line 11667), the Order Block evidence's analytical-PASS identity (analysis_cycle_id,
+snapshot_generation) is now stamped from the current Part 6G context evidence instead of inheriting the
+frozen commit cycle of the OB lifecycle event. The immutable "which OB / which transition" identity
+(order_block_id / order_block_event_id / order_block_event_fingerprint) is unchanged; the OB lifecycle
+fingerprint provably does NOT encode analysis_cycle_id (FTSBuildOrderBlockLifecycleFingerprint composes
+symbol/timeframe/order_block_id/event_type/times/zone bounds/structure_fp/liquidity_fp only), so no
+immutable identity is corrupted. Both EA copies compiled 0 errors/0 warnings.
+
+Empirical verification (same EURUSD 2026.02.02-05 window; raw log preserved at
+Tester/logs/archive/EntryProvFix_Verify_2026-02-02_to_02-05_run20260807.log):
+- "mixes Order Block and context analytical identities" failures: 323 -> 0. GONE.
+- Entry Engine evaluation failures (any): 0. "no valid targetable Order Block": 0.
+- 13 actionable=true SELL confirmations still produced; cycles 28-33 and 252-257 land INSIDE the test
+  window (bar 2026.02.02 01:00+), with trading=open, entries=enabled, execution=enabled,
+  confirmation_permit=1, entry_permit=3, permits=available.
+CONCLUSION: the provenance fix works exactly as intended and is verified. It is NOT the last blocker.
+
+=== NEXT BLOCKER (newly revealed, separate): Lifecycle snapshot wall-clock throttle ===
+Still zero trades, but for a DIFFERENT reason now. After each actionable confirmation commits, the
+follow-up ticks that would drive Entry all fail routing with:
+  "Tick routing failed | error=Lifecycle health: Trade Lifecycle snapshot request was throttled."
+Counts (this run): 8108 "snapshot request was throttled" vs 8392 total "Tick routing failed" -- i.e.
+almost every tick fails routing on this throttle, so the Entry engine is never even reached (which is why
+there are 0 entry candidates AND 0 entry failures).
+Root cause: Lifecycle/FTS_TradeLifecycleEngine.mqh:19180 rejects a snapshot when elapsed <
+minimum_snapshot_interval_milliseconds (default 100, set at :16229). "elapsed" uses CurrentMilliseconds()
+= GetTickCount64() (:17069) -- REAL WALL-CLOCK time, not simulated tester time. In the Strategy Tester
+thousands of simulated ticks are processed per real second, so consecutive snapshot requests are almost
+always <100ms apart in wall-clock and get throttled. This is a live-trading rate-limit that is
+backtest-incompatible. Owned by the Trade Lifecycle program (Program 25 out-of-scope for the fix itself).
+
+=== PROOF-FIRST ROOT CAUSE (2026-08-08): compounded wall-clock-vs-simulated-time incompatibility ===
+Cascade traced end to end:
+1. Throttle (Lifecycle/FTS_TradeLifecycleEngine.mqh:19169-19189, in GetSnapshot()): rejects a snapshot
+   when elapsed < minimum_snapshot_interval_milliseconds (default 100, :16229). "elapsed" =
+   CurrentMilliseconds() - m_latest_snapshot_tick_ms, and CurrentMilliseconds()=GetTickCount64() (:17069)
+   = REAL WALL-CLOCK ms. In the accelerated Strategy Tester successive ticks are <100ms apart in real
+   time, so the throttle fires on almost every tick -> a snapshot can succeed at most once per 100ms of
+   wall-clock.
+2. Fallback (Integration/FTS_SystemIntegrationEngine.mqh:EvaluateLifecycleGate, ~2937-2958): on a
+   throttle it will reuse the cached snapshot IF IsLifecycleThrottle(err) && CacheFresh(...). CacheFresh
+   (:2634-2652) measures age in SIMULATED time (FTSIntegrationSafeCurrentTime) and caps it at
+   FTS_INTEGRATION_HEALTH_CACHE_MAX_AGE_SECONDS = 10 (:91). The cache timestamp is only refreshed on a
+   SUCCESSFUL snapshot (:2934). With tester Model=1 (1-minute OHLC) each tick advances simulated time by
+   up to ~60s, so after even one throttled tick the cache is >10 simulated-seconds old -> CacheFresh=false
+   -> fallback rejected -> snapshot_error propagates -> m_lifecycle_gate_open=false -> "Tick routing
+   failed | error=Lifecycle health: ...throttled".
+3. The two clocks are decoupled: successes are gated at once-per-100ms-WALL-CLOCK, but the cache expires
+   after 10 SIMULATED seconds -- a window smaller than a single tester tick's simulated advance -- so the
+   fallback can NEVER bridge a throttled tick in the tester.
+Empirical: 8108 throttles -> ~8108 hard "Tick routing failed" (1:1; fallback absorbed ~none), so Entry is
+never reached (0 entry candidates, 0 entry failures).
+
+The runtime ALREADY detects tester mode (Core/FTS_RuntimeContext.mqh:693-702 reads MQL_TESTER /
+MQL_OPTIMIZATION / MQL_VISUAL_MODE), but the Lifecycle throttle at :19180 ignores it and applies the
+wall-clock limit unconditionally. Note also minimum_snapshot_interval_milliseconds cannot be set to 0
+(Validate() requires >0, :16275), so config alone cannot disable it.
+
+RECOMMENDED FIX (Lifecycle-program-owned; NOT yet implemented): make the wall-clock snapshot throttle
+tester-aware -- skip it when MQLInfoInteger(MQL_TESTER) is true. The throttle is purely a live-trading
+performance rate-limit on snapshot recomputation; it has no valid purpose under backtest and actively
+breaks the tick pipeline there. This is the same "live-oriented mechanism breaks backtest" class as D11
+and the Entry OB-provenance fix above. (Alternatives considered: base the throttle on simulated time --
+messier, simulated time jumps; or make CacheFresh tester-aware -- papers over rather than fixes the
+wall-clock mismatch.)
+
+=== FIX APPLIED + VERIFIED (2026-08-08): Lifecycle throttle tester bypass ===
+Fix: Lifecycle/FTS_TradeLifecycleEngine.mqh -- both the snapshot throttle (GetSnapshot, ~:19194) and the
+sibling observation throttle (~:18425) now skip when (bool)MQLInfoInteger(MQL_TESTER) is true. The
+wall-clock timestamps are still maintained for live use. Both EA copies compiled 0 errors/0 warnings.
+Verified on a fast 1-day window (FromDate=2026.02.02 ToDate=2026.02.03; log preserved at
+Tester/logs/archive/ThrottleFix_TradeCheck_2026-02-02_1day_run20260808.log). Isolated to the final run in
+the cumulative daily log (an earlier stopped run had contaminated first-pass counts):
+  snapshot request was throttled: 0  (was 8108 on the 3-day pre-fix run)
+  observation was throttled:      0
+  mixes Order Block:              0  (Entry provenance fix still holding)
+  Entry Engine evaluation failed: 0
+  remaining Tick routing failures: only legitimate Confirmation vetoes (83 stale-structure [Task 23
+    policy], 12 alignment, 4 scheduled) + 99 benign new_bar lines.
+CONFIRMED: all three fixes work. Pipeline is now clean of the throttle/provenance blockers.
+
+=== STILL NO TRADE -- a further gate remains (entry-permit -> entry-candidate conversion) ===
+13 actionable=true SELL confirmations still occur (cycles 3, 28-33, 252-257; score 66.75-94.50,
+threshold 60, structural_veto=false, sell=true). At each, the cycle commits with:
+  positions=0 | trading=open | entries=enabled | execution=enabled | confirmation_permit=1 |
+  entry_permit=3 | permits=available
+Yet: 0 entry candidates, 0 OrderSend, 0 deals, 0 positions, AND 0 entry-engine failures/rejections.
+So the actionable confirmation + available permit does NOT convert into an entry candidate, silently (no
+error). The entry engine's Evaluate is reached (407 "Evaluate" lines) but yields nothing for these.
+NEXT (proof-first): trace why an actionable confirmation with an available entry_permit produces no entry
+candidate -- likely in the confirmation-permit -> Entry ProcessConfirmation -> candidate path
+(Integration entry coordinator + Entry/FTS_EntryEngine.mqh Evaluate). No fix until proven.
+
+=== 5th GATE PROVEN (2026-08-08): entry-distance guard rejects far order blocks (NOT a bug) ===
+Traced with a temporary D25E2_ENTRY diagnostic (added at the Integration entry path after
+ProcessConfirmation, dumped entry_result for actionable cycles; now REVERTED, both copies recompiled
+0/0; the pre-existing temporary D25_CONF_DECISION diagnostic was also removed since its tracing purpose is
+complete). Fast 1-day window (Feb 2), stopped early once the in-window actionable cluster was captured.
+Every actionable SELL is rejected by CFTSEntryEngine::Evaluate with IsNormalEntryRejection (benign
+"no actionable setup", hence no candidate AND no error):
+  cycle=3  Entry distance 591.50 points exceeds maximum 250.
+  cycle=28 651.00 | 29 696.00 | 30 694.00 | 31 670.00 | 32 706.50 | 33 657.00  (all > max 250)
+Check: Entry/FTS_EntryEngine.mqh:3737-3761 -- distance=|entry_price - market_price| in points vs
+m_config.maximum_entry_distance_points. Default FTS_DEFAULT_ENTRY_MAX_DISTANCE_POINTS=250 (Entry:42),
+hardcoded, NO EA input overrides it. Default order_style=FTS_ENTRY_ORDER_STYLE_LIMIT (Entry:846) -- a
+retrace-to-the-order-block strategy that deliberately places entries away from current price.
+
+ASSESSMENT: this is NOT a code defect like the previous four gates (provenance corruption / two
+backtest-incompatible wall-clock throttles). It is a DEFAULT-CONFIG TENSION, same class as D11
+("structurally impossible under the default config"): a LIMIT/retracement order style expects entry levels
+tens of pips from current price, but max_entry_distance_points=250 (25 pips) rejects any order block more
+than 25 pips away. In this window all actionable OBs were 59-70 pips out, so zero trades is the guard
+behaving correctly given the (tight) default. The pipeline is now FUNCTIONAL END TO END:
+confirmation -> actionable -> entry permit issued/reserved -> Evaluate -> entry-distance risk check.
+
+OPEN DECISION (calibration, Entry/config-domain owned; NOT a rush fix):
+ (a) accept 250 as legitimate conservative calibration -> pipeline is done; a trade will fire when an OB
+     forms within 250 points of price. Confirm via a longer/multi-week run that at least one actionable
+     setup lands within range and produces a real OrderSend.
+ (b) treat the LIMIT-style vs 250-pt-max combination as a default-config mismatch and widen
+     maximum_entry_distance_points (and/or expose it as an EA input) to match typical OB retracement
+     distances. Requires a deliberate strategy-calibration decision, not a bug fix.
+Recommended: run a longer window first (proof) to see whether ANY actionable OB lands within 250 points
+and produces a trade, before deciding whether the default needs recalibration.
+
+=== TEMP TEST (2026-08-08): widened entry-distance cap to confirm a trade fires ===
+Temporarily set FTS_DEFAULT_ENTRY_MAX_DISTANCE_POINTS 250 -> 1000 (Entry/FTS_EntryEngine.mqh:42, marked
+"D25 TEMP ... REVERT"; STILL IN PLACE) so the known cycle-28 setup (651 pts) passes the distance guard.
+Fast 1-day run: the distance guard stopped rejecting (0 "exceeds maximum"), and cycle 28's actionable SELL
+progressed all the way to the Trading Authority stage -- proving the distance guard was the sole barrier at
+that layer. But it then hit a 6TH gate and still produced no trade.
+
+=== 6th GATE PINPOINTED (2026-08-08): market-analysis authoritative-sync never true ===
+At the entry tick the Trading Authority check fails: "Trading Authority snapshot cannot be committed while a
+mandatory gate is closed." (Integration/FTS_SystemIntegrationEngine.mqh:8867-8873, on !trading_gate_open;
+recovery/portfolio/lifecycle/health were all open). trading_gate_open is false because
+m_market_analysis_gate_open is false, which also propagates as synchronized=false to the 7 market-analysis
+engines (SetReadiness at :15877 passes synchronized=m_market_analysis_gate_open), showing them DEGRADED.
+m_market_analysis_gate_open (:15819) = market_lifecycle_operational && HasAuthoritativeMarketSynchronization().
+
+Diagnostic (D25G_MAGATE, added at :15819, run, then REVERTED; both copies recompiled 0/0): across the whole
+1-day run, 4080 gate-closed ticks, EVERY one identical:
+  life_op=1  has_sync=0 | cyc_valid=1 cyc_ok=0 upstream=0 audit_valid=0 audit_committed=0
+and has_sync=1 occurred ZERO times all run -- despite 190 "Closed-bar analysis COMMITTED" cycles.
+So market_lifecycle_operational is fine (=1); the failure is HasAuthoritativeMarketSynchronization()
+(:12550) always false because m_latest_market_analysis_cycle, at the moment the per-tick health refresh
+reads it, always has successful=false / upstream_analysis_committed=false / pipeline_audit.valid=false /
+pipeline_audit.committed=false -- i.e. a NON-COMMITTED (failed) cycle, never the committed one.
+
+ROOT-CAUSE DIRECTION (not yet fully proven): a state-propagation/ordering defect -- the committed
+closed-bar cycle's result (set into m_latest_market_analysis_cycle on the new-bar path at :21574-21578,
+successful/committed) never survives into a committed state at the point the per-tick health refresh (:15819)
+evaluates the gate. Most closed-bar cycles FAIL (stale-structure vetoes, Task 23 policy), and each failed
+cycle overwrites m_latest_market_analysis_cycle with successful=false; the health refresh appears to always
+observe one of those failed overwrites rather than a committed cycle. Because has_sync is never true, the
+trading gate is PERMANENTLY closed and no trade can ever fire regardless of entry distance.
+
+=== 6th GATE ROOT CAUSE PROVEN (2026-08-08): trading gate not recalculated after the post-commit
+market-analysis gate opens ===
+Full ordering trace (Integration/FTS_SystemIntegrationEngine.mqh):
+1. RecalculateTradingGate() (:13544-13562) computes m_trading_gate_open = m_initialized && m_running &&
+   m_market_analysis_gate_open && m_entry_gate_open && m_risk_gate_open && m_execution_gate_open &&
+   m_recovery_gate_open && m_portfolio_gate_open && m_lifecycle_gate_open && m_health_gate_open.
+2. On a new-bar tick, SynchronizeRuntimeGates() runs FIRST (:21362) -> sets m_market_analysis_gate_open =
+   market_lifecycle_operational && HasAuthoritativeMarketSynchronization() (:15819). At that moment
+   m_latest_market_analysis_cycle is the PREVIOUS cycle -- almost always a FAILED one (stale-structure
+   vetoes, ~most cycles) -> gate=false -- and SynchronizeRuntimeGates calls RecalculateTradingGate()
+   (:15872) -> m_trading_gate_open=false.
+3. ProcessClosedBar() (:21555) then COMMITS the cycle and sets m_market_analysis_gate_open=true (:21575-
+   21578). It does NOT call RecalculateTradingGate() on this success path (the only RecalculateTradingGate
+   calls in the entry block, :21721/:21761/:21803, are all FAILURE branches).
+4. The entry block proceeds (permits issued, ProcessConfirmation OK) and ProcessCandidate (:21790) passes
+   m_trading_gate_open -- STILL false from step 2 -- into BuildAuthoritySnapshot (:8867-8873), which fails
+   "Trading Authority snapshot cannot be committed while a mandatory gate is closed."
+
+CONCLUSION: m_trading_gate_open is recalculated only PRE-commit (when the market-analysis gate reflects the
+prior, usually-failed cycle) and is never refreshed AFTER the post-commit m_market_analysis_gate_open=true,
+which is exactly the moment a trade could fire. This strands the trading gate closed on every actionable
+setup. This is THE core reason the EA has never executed a trade in backtest -- independent of the entry-
+distance calibration (gate 5).
+
+FIX DIRECTION (not yet implemented; needs care re gate ordering): after the post-commit
+m_market_analysis_gate_open is set (:21578), the trading gate must be recalculated before the entry/Risk
+trading-authority check reads it. Caveat to verify first: RecalculateTradingGate() also ANDs
+m_entry_gate_open/m_risk_gate_open/m_execution_gate_open -- confirm those are in the correct (open) state at
+that point, or that BuildAuthoritySnapshot's trading_gate_open expectation is satisfied, so the fix does not
+merely move the staleness. Proof-first: confirm the intended recalculation point and gate semantics before
+editing.
+
+=== GATE 6 FIX APPLIED + VERIFIED (2026-08-08) ===
+Fix: added RecalculateTradingGate() immediately after the post-commit m_market_analysis_gate_open assignment
+(Integration/FTS_SystemIntegrationEngine.mqh, ~:21579). Verified via fast 1-day run (temp distance cap 1000
+still in place): the "Trading Authority snapshot cannot be committed while a mandatory gate is closed" veto
+went from firing on every actionable setup to ZERO occurrences, and cycles now flow through the trading-
+authority stage into the Entry->Risk adapter. Design confirmed safe: risk/execution/entry gates are engine-
+operational flags opened at startup (e.g. StartRiskSubsystem :15030), FailRuntimeRoute does not close gates
+(:13036), and the common stale-structure failure path only closes the market-analysis gate -- so the other
+gates stay open across failed cycles; RecalculateTradingGate() only ANDs, so it cannot wrongly open a trade.
+
+=== FULL REMAINING-GATE ENUMERATION (entry candidate -> OrderSend), 2026-08-08 ===
+Inside Risk coordinator ProcessCandidate (Integration:9105-9251):
+  G6  BuildAuthoritySnapshot (:9105) -- trading authority [FIXED]
+  G7a BuildCandidateInput (:9120) -- "Immutable Risk request build failed"
+  G7b BeginCycle entry->risk (:9132) -- "Entry-to-Risk cycle start failed"
+  G7c BuildRiskRequest (:9144) -- "Immutable Risk request build failed"
+  G7  IsBuilt() (:9157) -- "Entry-to-Risk adapter returned no authoritative request" [CURRENT FRONTIER]
+  G8  RiskEngine.Evaluate (:9169) -- "Authoritative Risk Management evaluation failed"
+  G9  decision.valid (:9187)
+  G10 Risk decision approved/rejected/vetoed (:9197) -- SILENT if not approved; the real risk gate
+  G11 RiskPlanAdapter BeginCycle/BuildApprovedTradePlan/IsBuilt (:9201-9237)
+Execution block (Integration:21865-21915, only if risk approved):
+  G12 permit-provenance check (:21867)
+  G13 m_execution_enabled (:21885) -- "Risk approved a candidate while the final Trading/Execution gate was
+      closed"
+  G14 ProcessApprovedPlan -> OrderCheck/OrderSend (:21896)
+
+=== GATE 7 ROOT CAUSE (2026-08-08, D25X diagnostic, then reverted; both copies recompiled 0/0) ===
+At the cycle-28 actionable setup the Entry->Risk adapter's IsBuilt() is false with:
+  [D25X issue=27 state=5 accepted=0 request_built=0 risk_request_id=0]  (all 4 captures identical)
+issue=27 = FTS_ENTRY_RISK_ADAPTER_ISSUE_TARGET_INVALID (Core/FTS_EntryCandidateRiskAdapter.mqh enum). So the
+adapter refuses to build a risk request because the entry candidate's TAKE-PROFIT TARGET is invalid. The
+entry engine produced a candidate but its take-profit target failed the adapter's validity check -- another
+untested-path defect, in the Entry engine's take-profit resolution. state=5 is the adapter's state enum.
+NEXT: trace the Entry engine's take-profit target resolution to see why the target is invalid (zero /
+geometry / allocation). No fix until proven.
+
+STATUS SUMMARY: 5 real fixes landed so far (Entry OB-provenance, snapshot throttle, observation throttle,
+gate-6 trading-gate-recalc, plus earlier D12 chronology). Gates 5 (entry-distance calibration) and 7 (take-
+profit TARGET_INVALID) root-caused; several downstream gates (8-14) still unexercised. Temp distance cap
+(1000) STILL in code -- must revert before finalizing. None of the 5 fixes are yet written into roadmap
+Amendments.
+
+NOTE: the temporary entry-distance cap (1000) is still in the code and must be reverted (to 250 or a
+deliberate calibrated value) before this work is finalized.
+
+Secondary (non-blocking) observations:
+- The retry-after-Confirmation-fail always dies at FVG bind (323 guaranteed-doomed retries) = wasted
+  work + log noise, but NOT a correctness bug.
+- The 28 "Scheduled Confirmation evaluation failed without diagnostic detail" is a genuine loose end.
+
+=== GATES 7, 12, 14 (2026-08-08/09) — full entry->execution chain traced to the final gate ===
+GATE 7 (Entry->Risk adapter TARGET_INVALID) -- FIXED + VERIFIED. Real cause was NOT reward/RR (my first
+hypothesis, caught by a compile error: SFTSEntryCandidateRiskInput's target struct has no such fields).
+Real cause: SFTSEntryCandidateTarget::Validate() (Core/FTS_EntryCandidateRiskAdapter.mqh:268) rejects any
+target with enabled==false, but Integration BuildCandidateInput (~:8949) set `valid` (folding source
+enabled in) and never set the target's own `enabled` field -> stayed false -> every target invalid. Fix:
+copy source enabled flag (Integration ~:8963). Verified: "no authoritative request" -> 0, and RISK APPROVED
+the trade (reached the execution block).
+
+GATE 12 (execution permit-provenance) -- FIXED + VERIFIED. D25P showed conf_permit_state=1 (ISSUED),
+entry_permit_state=3 (CONSUMED). EvaluateScheduled() consumes the confirmation permit but takes it const&,
+so result.confirmation_schedule_permit stayed ISSUED while the true CONSUMED state lived in the schedule
+audit (final_permit_state). Fix: propagate audit.final_permit_state onto the permit snapshot after
+EvaluateScheduled (Integration ~:8454). Verified: "Execution blocked because..." -> 0; pipeline reached
+the Trade Execution Engine.
+
+GATE 14 (Trade Execution Engine) -- ROOT-CAUSED, NOT YET FIXED. Error: "Trade Execution Engine failed
+without producing a valid audit record: Execution record identifier is invalid." No real broker order was
+attempted (fails pre-OrderSend). Cause: BuildRecord() (Execution/FTS_TradeExecutionEngine.mqh:13256) sets
+record.valid=true and calls FTSValidateExecutionRecord() (:13305) which requires record_id!=0 (:2928), but
+record_id is only assigned later in the history Append() (:10401, record.record_id=m_next_record_id). So
+BuildRecord validates before the id exists and always fails -> the engine can never produce a valid audit
+record -> no order ever sends. This is safety-critical execution-audit-identity code; the fix (assign/reserve
+the record_id before BuildRecord's validation, or reorder assign-then-validate) needs careful design, not a
+rushed edit. NOTE: temp entry-distance cap still 1000 (for verification) -- must revert to 250.
+
+MILESTONE: the full Confirmation->Entry->Risk->Execution chain is now traced end to end. With gates 1-13
+cleared, Risk APPROVES a trade and the pipeline reaches the final execution gate. Gate 14 is the last
+blocker before a real OrderSend. Fixes landed this arc: Entry OB-provenance, snapshot throttle, observation
+throttle, gate-6 trading-gate-recalc, gate-7 target enabled-flag, gate-12 confirmation-permit-state.

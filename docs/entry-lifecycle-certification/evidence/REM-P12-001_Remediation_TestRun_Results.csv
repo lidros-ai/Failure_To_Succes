@@ -1,0 +1,44 @@
+timestamp;test_name;record_type;assertion_name;result;detail;pass_count;fail_count;total_count
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;symbol_point_positive;PASS;;17;0;17
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;default_lookback_exceeds_expiration;PASS;;17;0;17
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;detector_initializes;PASS;;17;0;17
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_a_call_succeeds;PASS;;17;0;17
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_a_confirmation_id_match_is_duplicate;PASS;;17;0;17
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_a_duplicate_index_correct;PASS;;17;0;17
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_b_context_fingerprint_match_is_duplicate;PASS;;17;0;17
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_c_order_block_and_price_match_is_duplicate;PASS;;17;0;17
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_d_evidence_time_and_price_match_is_duplicate;PASS;;17;0;17
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_e_opposite_direction_not_duplicate;PASS;;17;0;17
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_f_near_expiry_still_caught_under_default;PASS;;17;0;17
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_g_misconfiguration_now_rejected_by_validate;PASS;;17;0;17
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_g_rejection_message_mentions_lookback;PASS;;17;0;17
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_g_detector_initialize_also_rejects_misconfiguration;PASS;;17;0;17
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_g2_equal_lookback_and_expiration_accepted;PASS;;17;0;17
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_h_beyond_lookback_not_duplicate;PASS;;17;0;17
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_i_archived_state_excluded;PASS;;17;0;17
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;SUMMARY;FTS_Test_Entry_DuplicateDetection_Phase05;PASS;pass=17 fail=0 total=17;17;0;17
+2026.07.24 23:57:59;FTS_Scenario_SetupExpiringBeforeRetracement;ASSERTION;symbol_point_positive;PASS;;24;0;24
+2026.07.24 23:57:59;FTS_Scenario_SetupExpiringBeforeRetracement;ASSERTION;default_order_style_is_limit;PASS;;24;0;24
+2026.07.24 23:57:59;FTS_Scenario_SetupExpiringBeforeRetracement;ASSERTION;default_price_method_is_order_block_midpoint;PASS;;24;0;24
+2026.07.24 23:57:59;FTS_Scenario_SetupExpiringBeforeRetracement;ASSERTION;default_stop_method_is_order_block_invalidation;PASS;;24;0;24
+2026.07.24 23:57:59;FTS_Scenario_SetupExpiringBeforeRetracement;ASSERTION;live_tick_available;PASS;;24;0;24
+2026.07.24 23:57:59;FTS_Scenario_SetupExpiringBeforeRetracement;ASSERTION;price_calculator_initializes;PASS;;24;0;24
+2026.07.24 23:57:59;FTS_Scenario_SetupExpiringBeforeRetracement;ASSERTION;price_calculate_succeeds;PASS;;24;0;24
+2026.07.24 23:57:59;FTS_Scenario_SetupExpiringBeforeRetracement;ASSERTION;entry_price_equals_zone_midpoint;PASS;;24;0;24
+2026.07.24 23:57:59;FTS_Scenario_SetupExpiringBeforeRetracement;ASSERTION;entry_price_differs_from_market;PASS;;24;0;24
+2026.07.24 23:57:59;FTS_Scenario_SetupExpiringBeforeRetracement;ASSERTION;entry_marked_pending_not_market;PASS;;24;0;24
+2026.07.24 23:57:59;FTS_Scenario_SetupExpiringBeforeRetracement;ASSERTION;stop_calculator_initializes;PASS;;24;0;24
+2026.07.24 23:57:59;FTS_Scenario_SetupExpiringBeforeRetracement;ASSERTION;stop_calculate_succeeds;PASS;;24;0;24
+2026.07.24 23:57:59;FTS_Scenario_SetupExpiringBeforeRetracement;ASSERTION;stop_structurally_anchored;PASS;;24;0;24
+2026.07.24 23:57:59;FTS_Scenario_SetupExpiringBeforeRetracement;ASSERTION;stop_at_or_below_zone_low;PASS;;24;0;24
+2026.07.24 23:57:59;FTS_Scenario_SetupExpiringBeforeRetracement;ASSERTION;stop_below_entry;PASS;;24;0;24
+2026.07.24 23:57:59;FTS_Scenario_SetupExpiringBeforeRetracement;ASSERTION;builder_initializes;PASS;;24;0;24
+2026.07.24 23:57:59;FTS_Scenario_SetupExpiringBeforeRetracement;ASSERTION;pre_refresh_still_pending_active;PASS;;24;0;24
+2026.07.24 23:57:59;FTS_Scenario_SetupExpiringBeforeRetracement;ASSERTION;refresh_succeeds;PASS;;24;0;24
+2026.07.24 23:57:59;FTS_Scenario_SetupExpiringBeforeRetracement;ASSERTION;setup_expires_never_having_filled;PASS;;24;0;24
+2026.07.24 23:57:59;FTS_Scenario_SetupExpiringBeforeRetracement;ASSERTION;expiration_reason_is_age_bars;PASS;;24;0;24
+2026.07.24 23:57:59;FTS_Scenario_SetupExpiringBeforeRetracement;ASSERTION;expired_candidate_never_became_market_entry;PASS;;24;0;24
+2026.07.24 23:57:59;FTS_Scenario_SetupExpiringBeforeRetracement;ASSERTION;market_style_with_zone_price_rejected;PASS;;24;0;24
+2026.07.24 23:57:59;FTS_Scenario_SetupExpiringBeforeRetracement;ASSERTION;rejection_message_mentions_market_order_style;PASS;;24;0;24
+2026.07.24 23:57:59;FTS_Scenario_SetupExpiringBeforeRetracement;ASSERTION;market_style_with_market_price_accepted;PASS;;24;0;24
+2026.07.24 23:57:59;FTS_Scenario_SetupExpiringBeforeRetracement;SUMMARY;FTS_Scenario_SetupExpiringBeforeRetracement;PASS;pass=24 fail=0 total=24;24;0;24

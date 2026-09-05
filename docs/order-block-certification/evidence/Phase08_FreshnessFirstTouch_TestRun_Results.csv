@@ -1,0 +1,25 @@
+2026.07.24 01:56:59;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;ASSERTION;history_copied;PASS;;24;0;24
+2026.07.24 01:56:59;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;ASSERTION;atr_values_ready;PASS;;24;0;24
+2026.07.24 01:56:59;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;ASSERTION;breaks_built;PASS;;24;0;24
+2026.07.24 01:56:59;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;ASSERTION;detector_initialized;PASS;;24;0;24
+2026.07.24 01:56:59;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;ASSERTION;detect_succeeds;PASS;;24;0;24
+2026.07.24 01:56:59;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;ASSERTION;candidate_produced;PASS;;24;0;24
+2026.07.24 01:56:59;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;ASSERTION;confirm_engine_initialized;PASS;;24;0;24
+2026.07.24 01:56:59;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;ASSERTION;confirm_succeeds;PASS;;24;0;24
+2026.07.24 01:56:59;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;ASSERTION;confirm_accepted;PASS;;24;0;24
+2026.07.24 01:56:59;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;ASSERTION;active_block_state_is_active;PASS;;24;0;24
+2026.07.24 01:56:59;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;ASSERTION;active_block_untouched;PASS;;24;0;24
+2026.07.24 01:56:59;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;ASSERTION;lifecycle_initialized;PASS;;24;0;24
+2026.07.24 01:56:59;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;ASSERTION;scenario1_process_succeeds;PASS;;24;0;24
+2026.07.24 01:56:59;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;ASSERTION;scenario1_exactly_one_touch_event;PASS;;24;0;24
+2026.07.24 01:56:59;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;ASSERTION;scenario1_touch_count_is_two;PASS;;24;0;24
+2026.07.24 01:56:59;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;ASSERTION;scenario1_first_touch_time_set_to_first_touching_bar;PASS;;24;0;24
+2026.07.24 01:56:59;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;ASSERTION;scenario1_events_array_has_exactly_one_touched;PASS;;24;0;24
+2026.07.24 01:56:59;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;ASSERTION;scenario2_carried_block_already_touched;PASS;;24;0;24
+2026.07.24 01:56:59;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;ASSERTION;scenario2_process_succeeds;PASS;;24;0;24
+2026.07.24 01:56:59;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;ASSERTION;scenario2_zero_additional_touch_events;PASS;;24;0;24
+2026.07.24 01:56:59;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;ASSERTION;scenario3_process_succeeds;PASS;;24;0;24
+2026.07.24 01:56:59;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;ASSERTION;scenario3_zero_touch_events;PASS;;24;0;24
+2026.07.24 01:56:59;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;ASSERTION;scenario3_first_touch_time_never_set;PASS;;24;0;24
+2026.07.24 01:56:59;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;ASSERTION;scenario3_invalidation_event_present;PASS;;24;0;24
+2026.07.24 01:56:59;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;SUMMARY;FTS_Test_OrderBlock_FreshnessFirstTouch_Phase08;PASS;pass=24 fail=0 total=24;24;0;24

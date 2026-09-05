@@ -1,0 +1,10 @@
+pair_index;symbol;timeframe;input_bar_count;input_structure_break_count;detected_candidate_count;bullish_candidate_count;bearish_candidate_count;rejected_origin_count;rejected_displacement_count;duplicate_rejection_count;status;error_message
+0;EURUSD;PERIOD_M15;300;18;11;5;6;7;0;0;OK;
+1;EURUSD;PERIOD_H1;300;18;8;3;5;9;1;0;OK;
+2;EURUSD;PERIOD_H4;300;18;9;3;6;6;3;0;OK;
+3;GBPUSD;PERIOD_M15;300;18;9;4;5;9;0;0;OK;
+4;GBPUSD;PERIOD_H1;300;18;11;4;7;7;0;0;OK;
+5;GBPUSD;PERIOD_H4;300;18;8;3;5;10;0;0;OK;
+6;USDJPY;PERIOD_M15;300;18;6;4;2;12;0;0;OK;
+7;USDJPY;PERIOD_H1;300;18;6;5;1;11;1;0;OK;
+8;USDJPY;PERIOD_H4;300;18;4;2;2;14;0;0;OK;

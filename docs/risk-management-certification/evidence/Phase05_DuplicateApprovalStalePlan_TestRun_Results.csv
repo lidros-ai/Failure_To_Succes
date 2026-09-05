@@ -1,0 +1,18 @@
+2026.07.24 21:01:24;FTS_Test_Risk_DuplicateApprovalStalePlan_Phase05;ASSERTION;active_approval_detected_as_duplicate;PASS;;17;0;17
+2026.07.24 21:01:24;FTS_Test_Risk_DuplicateApprovalStalePlan_Phase05;ASSERTION;active_approval_duplicate_index_correct;PASS;;17;0;17
+2026.07.24 21:01:24;FTS_Test_Risk_DuplicateApprovalStalePlan_Phase05;ASSERTION;consumed_approval_not_a_duplicate;PASS;;17;0;17
+2026.07.24 21:01:24;FTS_Test_Risk_DuplicateApprovalStalePlan_Phase05;ASSERTION;rejected_decision_not_a_duplicate;PASS;;17;0;17
+2026.07.24 21:01:24;FTS_Test_Risk_DuplicateApprovalStalePlan_Phase05;ASSERTION;vetoed_decision_not_a_duplicate;PASS;;17;0;17
+2026.07.24 21:01:24;FTS_Test_Risk_DuplicateApprovalStalePlan_Phase05;ASSERTION;mismatched_candidate_id_not_a_duplicate;PASS;;17;0;17
+2026.07.24 21:01:24;FTS_Test_Risk_DuplicateApprovalStalePlan_Phase05;ASSERTION;multi_entry_scan_finds_active_approval;PASS;;17;0;17
+2026.07.24 21:01:24;FTS_Test_Risk_DuplicateApprovalStalePlan_Phase05;ASSERTION;multi_entry_scan_finds_newest_matching_index;PASS;;17;0;17
+2026.07.24 21:01:24;FTS_Test_Risk_DuplicateApprovalStalePlan_Phase05;ASSERTION;zero_candidate_id_rejected;PASS;;17;0;17
+2026.07.24 21:01:24;FTS_Test_Risk_DuplicateApprovalStalePlan_Phase05;ASSERTION;zero_candidate_id_produces_error_message;PASS;;17;0;17
+2026.07.24 21:01:24;FTS_Test_Risk_DuplicateApprovalStalePlan_Phase05;ASSERTION;never_expires_decision_is_approved;PASS;;17;0;17
+2026.07.24 21:01:24;FTS_Test_Risk_DuplicateApprovalStalePlan_Phase05;ASSERTION;never_expires_decision_is_usable;PASS;;17;0;17
+2026.07.24 21:01:24;FTS_Test_Risk_DuplicateApprovalStalePlan_Phase05;ASSERTION;expired_decision_is_still_marked_approved;PASS;;17;0;17
+2026.07.24 21:01:24;FTS_Test_Risk_DuplicateApprovalStalePlan_Phase05;ASSERTION;stale_expired_decision_is_not_usable;PASS;;17;0;17
+2026.07.24 21:01:24;FTS_Test_Risk_DuplicateApprovalStalePlan_Phase05;ASSERTION;future_expiry_decision_is_usable;PASS;;17;0;17
+2026.07.24 21:01:24;FTS_Test_Risk_DuplicateApprovalStalePlan_Phase05;ASSERTION;not_approved_decision_never_usable;PASS;;17;0;17
+2026.07.24 21:01:24;FTS_Test_Risk_DuplicateApprovalStalePlan_Phase05;ASSERTION;invalid_reference_time_rejected;PASS;;17;0;17
+2026.07.24 21:01:24;FTS_Test_Risk_DuplicateApprovalStalePlan_Phase05;SUMMARY;FTS_Test_Risk_DuplicateApprovalStalePlan_Phase05;PASS;pass=17 fail=0 total=17;17;0;17

@@ -1,0 +1,10 @@
+1_ENTERED_ONSTART
+2_CONFIG_READY
+3_CONFIGURE_RESULT=TRUE error=
+3b_SYNC_WAIT attempts=3 synchronized=1
+4_INITIALIZE_RESULT=TRUE error=
+5_START_RESULT=TRUE error=
+5b_BIND_RESULT=TRUE closed_bar_time=2026.07.23 08:00 error=
+6_WARMUP_RESULT=TRUE error=
+7_ZONE_COUNT=328
+9_COMPLETE label=after zone_count=328 file=Program07_FVG_ZoneSnapshot_after.csv

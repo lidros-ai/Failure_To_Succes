@@ -1,0 +1,19 @@
+2026.07.31 23:57:59;FTS_Test_BindingCoordinators_Phase03;ASSERTION;persistence_repository_configures;PASS;;18;0;18
+2026.07.31 23:57:59;FTS_Test_BindingCoordinators_Phase03;ASSERTION;lifecycle_registry_initializes;PASS;;18;0;18
+2026.07.31 23:57:59;FTS_Test_BindingCoordinators_Phase03;ASSERTION;break_even_configure_rejects_null_dependencies;PASS;;18;0;18
+2026.07.31 23:57:59;FTS_Test_BindingCoordinators_Phase03;ASSERTION;break_even_configures_with_valid_dependencies;PASS;;18;0;18
+2026.07.31 23:57:59;FTS_Test_BindingCoordinators_Phase03;ASSERTION;break_even_bind_blocked_without_active_cycle;PASS;;18;0;18
+2026.07.31 23:57:59;FTS_Test_BindingCoordinators_Phase03;ASSERTION;break_even_begin_cycle_succeeds;PASS;;18;0;18
+2026.07.31 23:57:59;FTS_Test_BindingCoordinators_Phase03;ASSERTION;break_even_bind_rejects_invalid_action_intent;PASS;;18;0;18
+2026.07.31 23:57:59;FTS_Test_BindingCoordinators_Phase03;ASSERTION;break_even_bind_rejection_is_invalid_intent_classified;PASS;;18;0;18
+2026.07.31 23:57:59;FTS_Test_BindingCoordinators_Phase03;ASSERTION;trailing_stop_configures;PASS;;18;0;18
+2026.07.31 23:57:59;FTS_Test_BindingCoordinators_Phase03;ASSERTION;trailing_stop_bind_blocked_without_active_cycle;PASS;;18;0;18
+2026.07.31 23:57:59;FTS_Test_BindingCoordinators_Phase03;ASSERTION;trailing_stop_begin_cycle_succeeds;PASS;;18;0;18
+2026.07.31 23:57:59;FTS_Test_BindingCoordinators_Phase03;ASSERTION;partial_close_configures;PASS;;18;0;18
+2026.07.31 23:57:59;FTS_Test_BindingCoordinators_Phase03;ASSERTION;partial_close_bind_blocked_without_active_cycle;PASS;;18;0;18
+2026.07.31 23:57:59;FTS_Test_BindingCoordinators_Phase03;ASSERTION;partial_close_begin_cycle_succeeds;PASS;;18;0;18
+2026.07.31 23:57:59;FTS_Test_BindingCoordinators_Phase03;ASSERTION;tp_ladder_configures;PASS;;18;0;18
+2026.07.31 23:57:59;FTS_Test_BindingCoordinators_Phase03;ASSERTION;tp_ladder_bind_blocked_without_active_cycle;PASS;;18;0;18
+2026.07.31 23:57:59;FTS_Test_BindingCoordinators_Phase03;ASSERTION;tp_ladder_begin_cycle_succeeds;PASS;;18;0;18
+2026.07.31 23:57:59;FTS_Test_BindingCoordinators_Phase03;ASSERTION;tp_ladder_bind_rejects_invalid_position;PASS;;18;0;18
+2026.07.31 23:57:59;FTS_Test_BindingCoordinators_Phase03;SUMMARY;FTS_Test_BindingCoordinators_Phase03;PASS;pass=18 fail=0 total=18;18;0;18

@@ -1,0 +1,10 @@
+2026.07.23 02:53:02;FTS_Test_DisplacementMeasurement_StudyRegression;ASSERTION;history_copied;PASS;;9;0;9
+2026.07.23 02:53:02;FTS_Test_DisplacementMeasurement_StudyRegression;ASSERTION;target_bar_found;PASS;;9;0;9
+2026.07.23 02:53:02;FTS_Test_DisplacementMeasurement_StudyRegression;ASSERTION;atr_defined_at_target;PASS;;9;0;9
+2026.07.23 02:53:02;FTS_Test_DisplacementMeasurement_StudyRegression;ASSERTION;candle_measurement_succeeds;PASS;;9;0;9
+2026.07.23 02:53:02;FTS_Test_DisplacementMeasurement_StudyRegression;ASSERTION;reproduces_fvg_percent_of_open;PASS;;9;0;9
+2026.07.23 02:53:02;FTS_Test_DisplacementMeasurement_StudyRegression;ASSERTION;reproduces_fvg_automatic_threshold;PASS;;9;0;9
+2026.07.23 02:53:02;FTS_Test_DisplacementMeasurement_StudyRegression;ASSERTION;leg_measurement_succeeds;PASS;;9;0;9
+2026.07.23 02:53:02;FTS_Test_DisplacementMeasurement_StudyRegression;ASSERTION;reproduces_ob_points;PASS;;9;0;9
+2026.07.23 02:53:02;FTS_Test_DisplacementMeasurement_StudyRegression;ASSERTION;reproduces_ob_atr_ratio;PASS;;9;0;9
+2026.07.23 02:53:02;FTS_Test_DisplacementMeasurement_StudyRegression;SUMMARY;FTS_Test_DisplacementMeasurement_StudyRegression;PASS;pass=9 fail=0 total=9;9;0;9

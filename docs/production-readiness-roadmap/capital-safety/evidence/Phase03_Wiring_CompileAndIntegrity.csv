@@ -1,0 +1,15 @@
+subject,item,target,result,errors,warnings,elapsed_ms_ms,date,evidence_log
+FTS_COMPILE_TEST,root_ea_include_copy,Include/Failure_To_Success/Failure_To_Success.mq5,PASS,0,0,53730,2026-08-25,Failure_To_Success.log
+FTS_COMPILE_TEST,root_ea_experts_copy,Experts/Failure_To_Success/Failure_To_Success.mq5,PASS,0,0,51613,2026-08-25,Failure_To_Success.log
+FTS_COMPILE_TEST,phase03_unit_test,Tests/Unit/Reconciliation/FTS_Test_ReconResolution_Phase03.mq5,PASS,0,0,2045,2026-08-25,FTS_Test_ReconResolution_Phase03.log
+FILE_INTEGRITY,ea_copy_byte_identity,SHA256(Include)==SHA256(Experts),MATCH,,,,"D9D218939868EC16F76BD90B3DC0B5F59ED8209CD7FB2CAF9C3D68A3D9903763",2026-08-25
+PENDING_RUNTIME,unit_test_execution,operator_chart_attach_of_FTS_Test_ReconResolution_Phase03_expect_12_of_12,NOT_RUN,,,,2026-08-25,
+PENDING_RUNTIME,inout_halt_and_resolution_scenario,simulated_non-INOUT_record_resolves_via_journal_INOUT_refuses_per_phase_00_notes_section_3,NOT_RUN,,,,2026-08-25,
+RUNTIME_UNIT_RUN_1,operator_chart_attach_run1,GOLD#_H1_chart_attach,result=FAIL_pass10_fail2,,,,2026-08-25,terminal_journal_2026-08-25
+DEFECT_D1,journal_reader_field_misalignment,Core/FTS_ReconciliationResolutionJournal.mqh_Load,ROOT_CAUSED_fixed,,,,2026-08-25,Resolve_writes_schema_version_leading_field_Load_expected_sequence_first_every_row_dropped_on_login_check
+DEFECT_D1_FIX,schema_validating_reader,Load_reads_all_8_fields_schema_mismatch_rejects_whole_journal_fail_closed,PART_OF_RERUN,,,,2026-08-25,
+DEFECT_D2,test_sequence_assert_conflation,FTS_Test_ReconResolution_Phase03_sequence_advanced,RETARGETED,,,,2026-08-25,now_asserts_second.NextSequence()==2_true_cross_instance_sequence_persistence_via_new_accessor
+RERUN_PENDING,unit_test_execution_rerun,operator_reattach_expect_12_of_12_after_fixes,NOT_RUN,,,,2026-08-25,
+RERUN_DONE,unit_test_execution_rerun_automated,pass2_strategy_tester_D-Auto_wrapper_agent_journal,PASS,12,0,,2026-08-25,Agent-127.0.0.1-3000_logs_20260825.log
+SCENARIO_DONE,inout_halt_and_resolution_scenario_automated,Tests/Scenario/FTS_Scenario_ReconResolution_INOUT_Phase03_wrapper,PASS,16,0,,2026-08-25,Agent-127.0.0.1-3000_logs_20260825.log
+PH03_STATUS,certified_pending_optional_netting_demo,hedging_refusal_live_unit12of12_scenario16of16_wiring_compiled_0of0_both_copies,COMPLETE,,,,2026-08-25,

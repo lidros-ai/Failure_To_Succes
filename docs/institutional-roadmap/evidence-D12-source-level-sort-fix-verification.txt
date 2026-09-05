@@ -1,0 +1,5 @@
+﻿FINAL TALLY (both log files, 20260806.log + 20260807.log)
+FAILED=905 COMMITTED=654 CHRONO_LIQ_ERRORS=0 CHRONO_STRUCT_ERRORS=0 CAPACITY_ERRORS=216
+
+First capacity-limit occurrence:
+IS	0	03:01:43.893	Core 1	2026.02.05 15:35:00   [Failure_To_Success] Closed-bar analysis FAILED | cycle=1452 | bar=2026.02.05 15:30:00 | stage=Liquidity | error=Persistent liquidity event capacity has been reached. | market_data=PASS | timeframe=PASS | indicator=PASS | structure=PASS | liquidity=PENDING | order_block=PENDING | confirmation=PENDING | elapsed_us=6857

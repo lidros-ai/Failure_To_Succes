@@ -1,0 +1,25 @@
+2026.07.31 23:57:59;FTS_Test_ClosedBarCoordinator_Phase08;ASSERTION;coordinator_configures;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Test_ClosedBarCoordinator_Phase08;ASSERTION;observe_bar1_first_time_succeeds;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Test_ClosedBarCoordinator_Phase08;ASSERTION;observe_bar1_first_time_accepted;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Test_ClosedBarCoordinator_Phase08;ASSERTION;duplicate_pending_observation_suppressed;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Test_ClosedBarCoordinator_Phase08;ASSERTION;duplicate_pending_did_not_change_pending_bar;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Test_ClosedBarCoordinator_Phase08;ASSERTION;duplicate_pending_incremented_suppressed_counter;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Test_ClosedBarCoordinator_Phase08;ASSERTION;begin_attempt_bar1_succeeds;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Test_ClosedBarCoordinator_Phase08;ASSERTION;begin_attempt_returns_pending_bar;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Test_ClosedBarCoordinator_Phase08;ASSERTION;commit_success_bar1_succeeds;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Test_ClosedBarCoordinator_Phase08;ASSERTION;baseline_committed_bars_is_one;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Test_ClosedBarCoordinator_Phase08;ASSERTION;baseline_not_pending;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Test_ClosedBarCoordinator_Phase08;ASSERTION;duplicate_committed_observation_suppressed;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Test_ClosedBarCoordinator_Phase08;ASSERTION;regression_committed_bars_unchanged_after_duplicate_replay;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Test_ClosedBarCoordinator_Phase08;ASSERTION;regression_no_pending_bar_created_by_duplicate_replay;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Test_ClosedBarCoordinator_Phase08;ASSERTION;regression_duplicates_suppressed_incremented_by_replay;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Test_ClosedBarCoordinator_Phase08;ASSERTION;observe_bar2_accepted;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Test_ClosedBarCoordinator_Phase08;ASSERTION;commit_failure_bar2_processes_without_internal_error;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Test_ClosedBarCoordinator_Phase08;ASSERTION;committed_bars_unchanged_after_failure;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Test_ClosedBarCoordinator_Phase08;ASSERTION;retry_due_after_failure;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Test_ClosedBarCoordinator_Phase08;ASSERTION;pending_bar_still_bar2_after_failure;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Test_ClosedBarCoordinator_Phase08;ASSERTION;retry_attempt_returns_same_bar;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Test_ClosedBarCoordinator_Phase08;ASSERTION;commit_success_bar2_after_retry_succeeds;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Test_ClosedBarCoordinator_Phase08;ASSERTION;committed_bars_exactly_two_after_retry_success;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Test_ClosedBarCoordinator_Phase08;ASSERTION;retries_started_counted_exactly_once;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Test_ClosedBarCoordinator_Phase08;SUMMARY;FTS_Test_ClosedBarCoordinator_Phase08;PASS;pass=24 fail=0 total=24;24;0;24

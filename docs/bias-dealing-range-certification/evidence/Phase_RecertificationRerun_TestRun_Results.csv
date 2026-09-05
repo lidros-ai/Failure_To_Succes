@@ -1,0 +1,17 @@
+timestamp;test;kind;name;result;detail;pass_count;fail_count;total_count
+2026.08.03 01:40:31;FTS_Test_MarketContext_PremiumDiscount_Phase05;ASSERTION;engine_configures;PASS;;9;0;9
+2026.08.03 01:40:31;FTS_Test_MarketContext_PremiumDiscount_Phase05;ASSERTION;engine_initializes;PASS;;9;0;9
+2026.08.03 01:40:31;FTS_Test_MarketContext_PremiumDiscount_Phase05;ASSERTION;engine_starts;PASS;;9;0;9
+2026.08.03 01:40:31;FTS_Test_MarketContext_PremiumDiscount_Phase05;ASSERTION;bind_closed_bar_cycle_succeeds;PASS;;9;0;9
+2026.08.03 01:40:31;FTS_Test_MarketContext_PremiumDiscount_Phase05;ASSERTION;bind_dealing_range_succeeds;PASS;;9;0;9
+2026.08.03 01:40:31;FTS_Test_MarketContext_PremiumDiscount_Phase05;ASSERTION;get_active_range_succeeds;PASS;;9;0;9
+2026.08.03 01:40:31;FTS_Test_MarketContext_PremiumDiscount_Phase05;ASSERTION;equilibrium_is_midpoint;PASS;;9;0;9
+2026.08.03 01:40:31;FTS_Test_MarketContext_PremiumDiscount_Phase05;ASSERTION;discount_upper_is_equilibrium_minus_tolerance;PASS;;9;0;9
+2026.08.03 01:40:31;FTS_Test_MarketContext_PremiumDiscount_Phase05;ASSERTION;premium_lower_is_equilibrium_plus_tolerance;PASS;;9;0;9
+2026.08.03 01:40:31;FTS_Test_MarketContext_PremiumDiscount_Phase05;SUMMARY;FTS_Test_MarketContext_PremiumDiscount_Phase05;PASS;pass=9 fail=0 total=9;9;0;9
+2026.08.03 01:40:38;FTS_Test_MarketContext_DealingRangeSourceVerification_Phase06;ASSERTION;engine_configures;PASS;;5;0;5
+2026.08.03 01:40:38;FTS_Test_MarketContext_DealingRangeSourceVerification_Phase06;ASSERTION;engine_initializes;PASS;;5;0;5
+2026.08.03 01:40:38;FTS_Test_MarketContext_DealingRangeSourceVerification_Phase06;ASSERTION;engine_starts;PASS;;5;0;5
+2026.08.03 01:40:38;FTS_Test_MarketContext_DealingRangeSourceVerification_Phase06;ASSERTION;bind_closed_bar_cycle_succeeds;PASS;;5;0;5
+2026.08.03 01:40:38;FTS_Test_MarketContext_DealingRangeSourceVerification_Phase06;ASSERTION;scenarios_not_applicable_below_4_digit_symbol_precision;PASS;;5;0;5
+2026.08.03 01:40:38;FTS_Test_MarketContext_DealingRangeSourceVerification_Phase06;SUMMARY;FTS_Test_MarketContext_DealingRangeSourceVerification_Phase06;PASS;pass=5 fail=0 total=5;5;0;5

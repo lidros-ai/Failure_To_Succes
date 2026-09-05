@@ -1,0 +1,12 @@
+2026.07.31 23:57:59;FTS_Scenario_PortfolioDrawdownVeto_Phase04;ASSERTION;session_peak_established_at_100000;PASS;;11;0;11
+2026.07.31 23:57:59;FTS_Scenario_PortfolioDrawdownVeto_Phase04;ASSERTION;nine_percent_drawdown_not_vetoed;PASS;;11;0;11
+2026.07.31 23:57:59;FTS_Scenario_PortfolioDrawdownVeto_Phase04;ASSERTION;nine_percent_drawdown_no_capital_safety_veto;PASS;;11;0;11
+2026.07.31 23:57:59;FTS_Scenario_PortfolioDrawdownVeto_Phase04;ASSERTION;twelve_percent_drawdown_exact_value;PASS;;11;0;11
+2026.07.31 23:57:59;FTS_Scenario_PortfolioDrawdownVeto_Phase04;ASSERTION;twelve_percent_drawdown_vetoed;PASS;;11;0;11
+2026.07.31 23:57:59;FTS_Scenario_PortfolioDrawdownVeto_Phase04;ASSERTION;twelve_percent_drawdown_triggers_capital_safety_veto;PASS;;11;0;11
+2026.07.31 23:57:59;FTS_Scenario_PortfolioDrawdownVeto_Phase04;ASSERTION;coordinator_decision_is_veto_on_drawdown;PASS;;11;0;11
+2026.07.31 23:57:59;FTS_Scenario_PortfolioDrawdownVeto_Phase04;ASSERTION;coordinator_primary_reason_names_drawdown;PASS;;11;0;11
+2026.07.31 23:57:59;FTS_Scenario_PortfolioDrawdownVeto_Phase04;ASSERTION;post_restart_peak_equals_first_reading_not_true_historical_peak;PASS;;11;0;11
+2026.07.31 23:57:59;FTS_Scenario_PortfolioDrawdownVeto_Phase04;ASSERTION;post_restart_drawdown_is_zero_despite_true_12_percent_drawdown;PASS;;11;0;11
+2026.07.31 23:57:59;FTS_Scenario_PortfolioDrawdownVeto_Phase04;ASSERTION;post_restart_drawdown_veto_does_not_fire;PASS;;11;0;11
+2026.07.31 23:57:59;FTS_Scenario_PortfolioDrawdownVeto_Phase04;SUMMARY;FTS_Scenario_PortfolioDrawdownVeto_Phase04;PASS;pass=11 fail=0 total=11;11;0;11

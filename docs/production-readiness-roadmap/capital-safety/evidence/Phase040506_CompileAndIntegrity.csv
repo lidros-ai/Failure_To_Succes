@@ -1,0 +1,7 @@
+subject,item,target,result,errors,warnings,date,evidence_log
+PH040506_COMPILE,include_copy_root_ea,Failure_To_Success.mq5_Include,PASS,0,0,2026-08-25,Invoke-FTSCompileTest log (retained beside target)
+PH040506_COMPILE,experts_copy_root_ea,Failure_To_Success.mq5_Experts,PASS,0,0,2026-08-25,Invoke-FTSCompileTest log (retained beside target)
+PH040506_INTEGRITY,sha256_compare_both_copies,D9D218939868EC16F76BD90B3DC0B5F59ED8209CD7FB2CAF9C3D68A3D9903763,IDENTICAL,,2026-08-25,
+PH05_UNIT_COMPILE,new_suite,FTS_Test_Execution_RequestBuilderInterlocks_Phase05.mq5,PASS,0,0,2026-08-25,
+PH06_UNIT_COMPILE,new_suite,FTS_Test_CancelEscalation_Phase06.mq5,PASS,0,0,2026-08-25,
+PH04_UNIT_COMPILE,rerun_suite,FTS_Test_Position_UnderCloseAndChurn_Phase04.mq5,PASS,0,0,2026-08-25,

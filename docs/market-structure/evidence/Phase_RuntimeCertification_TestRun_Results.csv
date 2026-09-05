@@ -1,0 +1,10 @@
+timestamp;test;kind;name;result;detail;pass_count;fail_count;total_count
+2026.08.02 23:32:12;FTS_Test_MarketStructure_Validation;ASSERTION;default_config_validates_clean;PASS;;8;0;8
+2026.08.02 23:32:12;FTS_Test_MarketStructure_Validation;ASSERTION;use_close_confirmation_defaults_true;PASS;;8;0;8
+2026.08.02 23:32:12;FTS_Test_MarketStructure_Validation;ASSERTION;valid_swing_point_passes;PASS;;8;0;8
+2026.08.02 23:32:12;FTS_Test_MarketStructure_Validation;ASSERTION;swing_point_confirmed_before_pivot_time_rejected;PASS;;8;0;8
+2026.08.02 23:32:12;FTS_Test_MarketStructure_Validation;ASSERTION;valid_break_event_passes;PASS;;8;0;8
+2026.08.02 23:32:12;FTS_Test_MarketStructure_Validation;ASSERTION;bullish_break_against_swing_low_rejected;PASS;;8;0;8
+2026.08.02 23:32:12;FTS_Test_MarketStructure_Validation;ASSERTION;break_event_with_no_confirmation_mode_rejected;PASS;;8;0;8
+2026.08.02 23:32:12;FTS_Test_MarketStructure_Validation;ASSERTION;mismatched_ownership_rejected;PASS;;8;0;8
+2026.08.02 23:32:12;FTS_Test_MarketStructure_Validation;SUMMARY;FTS_Test_MarketStructure_Validation;PASS;pass=8 fail=0 total=8;8;0;8

@@ -1,0 +1,25 @@
+2026.07.31 23:57:59;FTS_Scenario_DuplicateClosedBarCallback;ASSERTION;coordinator_initializes;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Scenario_DuplicateClosedBarCallback;ASSERTION;position_registers;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Scenario_DuplicateClosedBarCallback;ASSERTION;registered_state_is_open;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Scenario_DuplicateClosedBarCallback;ASSERTION;first_sync_to_protected_applied;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Scenario_DuplicateClosedBarCallback;ASSERTION;first_sync_state_changed;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Scenario_DuplicateClosedBarCallback;ASSERTION;first_sync_reaches_protected;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Scenario_DuplicateClosedBarCallback;ASSERTION;duplicate_sync_does_not_error;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Scenario_DuplicateClosedBarCallback;ASSERTION;duplicate_sync_does_not_change_state;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Scenario_DuplicateClosedBarCallback;ASSERTION;duplicate_sync_classified_no_change;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Scenario_DuplicateClosedBarCallback;ASSERTION;duplicate_sync_lifecycle_still_protected;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Scenario_DuplicateClosedBarCallback;ASSERTION;exactly_one_applied_transition_after_duplicate_sync;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Scenario_DuplicateClosedBarCallback;ASSERTION;exactly_one_no_change_synchronization_recorded;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Scenario_DuplicateClosedBarCallback;ASSERTION;exactly_one_protection_transition_recorded;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Scenario_DuplicateClosedBarCallback;ASSERTION;first_explicit_close_applied;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Scenario_DuplicateClosedBarCallback;ASSERTION;first_explicit_close_reaches_closed;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Scenario_DuplicateClosedBarCallback;ASSERTION;replayed_explicit_close_is_rejected;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Scenario_DuplicateClosedBarCallback;ASSERTION;replayed_explicit_close_rejected_as_stale;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Scenario_DuplicateClosedBarCallback;ASSERTION;canonical_lifecycle_still_found_after_replay;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Scenario_DuplicateClosedBarCallback;ASSERTION;canonical_lifecycle_still_closed_not_double_transitioned;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Scenario_DuplicateClosedBarCallback;ASSERTION;transition_count_not_double_incremented_by_replay;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Scenario_DuplicateClosedBarCallback;ASSERTION;closed_to_open_rejected_by_state_graph;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Scenario_DuplicateClosedBarCallback;ASSERTION;second_position_registers;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Scenario_DuplicateClosedBarCallback;ASSERTION;exposure_increase_rejected;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Scenario_DuplicateClosedBarCallback;ASSERTION;exposure_increase_rejection_message_specific;PASS;;24;0;24
+2026.07.31 23:57:59;FTS_Scenario_DuplicateClosedBarCallback;SUMMARY;FTS_Scenario_DuplicateClosedBarCallback;PASS;pass=24 fail=0 total=24;24;0;24

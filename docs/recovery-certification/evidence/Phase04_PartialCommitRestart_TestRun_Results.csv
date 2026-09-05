@@ -1,0 +1,24 @@
+2026.07.31 23:57:59;FTS_Scenario_PartialCommitRestart_Phase04;ASSERTION;partial_commit_run_completes;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Scenario_PartialCommitRestart_Phase04;ASSERTION;partial_commit_run_marked_completed;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Scenario_PartialCommitRestart_Phase04;ASSERTION;partial_commit_one_expected_position;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Scenario_PartialCommitRestart_Phase04;ASSERTION;partial_commit_zero_broker_positions;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Scenario_PartialCommitRestart_Phase04;ASSERTION;partial_commit_one_recovery_item;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Scenario_PartialCommitRestart_Phase04;ASSERTION;partial_commit_one_decision;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Scenario_PartialCommitRestart_Phase04;ASSERTION;partial_commit_mapping_flags_reconciliation;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Scenario_PartialCommitRestart_Phase04;ASSERTION;partial_commit_mapping_missing_position_count;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Scenario_PartialCommitRestart_Phase04;ASSERTION;partial_commit_decision_reconciliation_count;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Scenario_PartialCommitRestart_Phase04;ASSERTION;partial_commit_decision_engine_veto;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Scenario_PartialCommitRestart_Phase04;ASSERTION;partial_commit_safety_missing_broker_position_count;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Scenario_PartialCommitRestart_Phase04;ASSERTION;partial_commit_safety_missing_state_detected;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Scenario_PartialCommitRestart_Phase04;ASSERTION;partial_commit_run_reconciliation_required;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Scenario_PartialCommitRestart_Phase04;ASSERTION;partial_commit_run_capital_safety_veto;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Scenario_PartialCommitRestart_Phase04;ASSERTION;partial_commit_run_not_operational;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Scenario_PartialCommitRestart_Phase04;ASSERTION;partial_commit_result_classification;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Scenario_PartialCommitRestart_Phase04;ASSERTION;partial_commit_not_falsely_synchronized;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Scenario_PartialCommitRestart_Phase04;ASSERTION;engine_capital_safety_veto_true_after_mismatch;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Scenario_PartialCommitRestart_Phase04;ASSERTION;engine_reconciliation_required_after_mismatch;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Scenario_PartialCommitRestart_Phase04;ASSERTION;engine_not_operational_after_mismatch;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Scenario_PartialCommitRestart_Phase04;ASSERTION;partial_commit_one_execution_record;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Scenario_PartialCommitRestart_Phase04;ASSERTION;partial_commit_no_broker_mutation_attempted;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Scenario_PartialCommitRestart_Phase04;ASSERTION;partial_commit_execution_result_blocked;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Scenario_PartialCommitRestart_Phase04;SUMMARY;FTS_Scenario_PartialCommitRestart_Phase04;PASS;pass=23 fail=0 total=23;23;0;23

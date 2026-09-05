@@ -1,0 +1,13 @@
+2026.07.23 20:38:36;FTS_Test_OrderBlock_CandidateDetection_EvidentiaryOrigin;ASSERTION;history_copied;PASS;;12;0;12
+2026.07.23 20:38:36;FTS_Test_OrderBlock_CandidateDetection_EvidentiaryOrigin;ASSERTION;atr_values_ready;PASS;;12;0;12
+2026.07.23 20:38:36;FTS_Test_OrderBlock_CandidateDetection_EvidentiaryOrigin;ASSERTION;breaks_built;PASS;;12;0;12
+2026.07.23 20:38:36;FTS_Test_OrderBlock_CandidateDetection_EvidentiaryOrigin;ASSERTION;detector_initialized;PASS;;12;0;12
+2026.07.23 20:38:36;FTS_Test_OrderBlock_CandidateDetection_EvidentiaryOrigin;ASSERTION;detect_succeeds;PASS;;12;0;12
+2026.07.23 20:38:36;FTS_Test_OrderBlock_CandidateDetection_EvidentiaryOrigin;ASSERTION;candidate_count_matches_reference;PASS;;12;0;12
+2026.07.23 20:38:36;FTS_Test_OrderBlock_CandidateDetection_EvidentiaryOrigin;ASSERTION;majority_candidates_searched_past_nearest_candle;PASS;;12;0;12
+2026.07.23 20:38:36;FTS_Test_OrderBlock_CandidateDetection_EvidentiaryOrigin;ASSERTION;at_least_one_candidate_nearest_candle_won_on_merit;PASS;;12;0;12
+2026.07.23 20:38:36;FTS_Test_OrderBlock_CandidateDetection_EvidentiaryOrigin;ASSERTION;bar_counts_match_archived_reference;PASS;;12;0;12
+2026.07.23 20:38:36;FTS_Test_OrderBlock_CandidateDetection_EvidentiaryOrigin;ASSERTION;every_candidate_has_valid_structure_reference;PASS;;12;0;12
+2026.07.23 20:38:36;FTS_Test_OrderBlock_CandidateDetection_EvidentiaryOrigin;ASSERTION;every_candidate_direction_matches_break_direction;PASS;;12;0;12
+2026.07.23 20:38:36;FTS_Test_OrderBlock_CandidateDetection_EvidentiaryOrigin;ASSERTION;every_candidate_displacement_impulsive;PASS;;12;0;12
+2026.07.23 20:38:36;FTS_Test_OrderBlock_CandidateDetection_EvidentiaryOrigin;SUMMARY;FTS_Test_OrderBlock_CandidateDetection_EvidentiaryOrigin;PASS;pass=12 fail=0 total=12;12;0;12

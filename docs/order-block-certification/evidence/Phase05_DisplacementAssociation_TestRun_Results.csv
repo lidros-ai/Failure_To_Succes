@@ -1,0 +1,23 @@
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementAssociation_Phase05;ASSERTION;history_copied;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementAssociation_Phase05;ASSERTION;atr_values_ready;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementAssociation_Phase05;ASSERTION;breaks_built;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementAssociation_Phase05;ASSERTION;main_detector_initialized;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementAssociation_Phase05;ASSERTION;main_detect_succeeds;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementAssociation_Phase05;ASSERTION;main_candidate_count_matches_reference;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementAssociation_Phase05;ASSERTION;main_all_14_points_match_archived_reference;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementAssociation_Phase05;ASSERTION;main_all_14_atr_ratio_match_archived_reference;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementAssociation_Phase05;ASSERTION;main_all_14_body_ratio_match_archived_reference;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementAssociation_Phase05;ASSERTION;main_all_14_displacement_impulsive;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementAssociation_Phase05;ASSERTION;no_atr_default_require_atr_confirmation_true;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementAssociation_Phase05;ASSERTION;no_atr_default_detector_initialized;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementAssociation_Phase05;ASSERTION;no_atr_default_detect_succeeds;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementAssociation_Phase05;ASSERTION;no_atr_default_zero_candidates;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementAssociation_Phase05;ASSERTION;no_atr_default_all_rejected_via_origin_search;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementAssociation_Phase05;ASSERTION;no_atr_relaxed_detector_initialized;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementAssociation_Phase05;ASSERTION;no_atr_relaxed_detect_succeeds;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementAssociation_Phase05;ASSERTION;no_atr_relaxed_candidates_produced;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementAssociation_Phase05;ASSERTION;high_threshold_detector_initialized;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementAssociation_Phase05;ASSERTION;high_threshold_detect_succeeds;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementAssociation_Phase05;ASSERTION;high_threshold_zero_candidates;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementAssociation_Phase05;ASSERTION;high_threshold_rejected_via_origin_search;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementAssociation_Phase05;SUMMARY;FTS_Test_OrderBlock_DisplacementAssociation_Phase05;PASS;pass=22 fail=0 total=22;22;0;22

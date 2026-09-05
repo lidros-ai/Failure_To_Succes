@@ -1,0 +1,27 @@
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;engine_a_initializes;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;refresh_from_broker_succeeds;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;get_account_state_succeeds;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;engine_balance_matches_broker_balance;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;engine_equity_matches_broker_equity;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;engine_margin_matches_broker_margin;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;engine_free_margin_matches_broker_free_margin;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;get_margin_state_succeeds;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;margin_usage_percent_matches_independent_formula;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;peak_balance_equals_current_on_first_refresh;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;peak_equity_equals_current_on_first_refresh;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;balance_drawdown_zero_on_first_refresh;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;equity_drawdown_zero_on_first_refresh;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;injected_refresh_b_succeeds;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;margin_usage_percent_exact_formula;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;free_margin_percent_exact_formula;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;peak_equity_c1_equals_initial;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;peak_equity_rises_with_new_high;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;drawdown_zero_at_new_high;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;peak_equity_does_not_fall;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;equity_drawdown_percent_exact_from_historical_peak;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;margin_usage_at_exact_boundary_not_breached;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;margin_usage_over_limit_breached;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;margin_breach_triggers_capital_safety_veto;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;free_margin_level_below_minimum_breached;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;ASSERTION;free_margin_level_not_evaluated_without_margin_in_use;PASS;;26;0;26
+2026.07.31 23:57:59;FTS_Test_Portfolio_AccountEngine_Phase02;SUMMARY;FTS_Test_Portfolio_AccountEngine_Phase02;PASS;pass=26 fail=0 total=26;26;0;26

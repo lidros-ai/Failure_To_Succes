@@ -1,0 +1,20 @@
+2026.07.31 23:57:59;FTS_Test_TradeLifecycle_PartialCommitRestartMismatch_Phase04;ASSERTION;engine_initializes;PASS;;19;0;19
+2026.07.31 23:57:59;FTS_Test_TradeLifecycle_PartialCommitRestartMismatch_Phase04;ASSERTION;engine_starts;PASS;;19;0;19
+2026.07.31 23:57:59;FTS_Test_TradeLifecycle_PartialCommitRestartMismatch_Phase04;ASSERTION;healthy_position_registers;PASS;;19;0;19
+2026.07.31 23:57:59;FTS_Test_TradeLifecycle_PartialCommitRestartMismatch_Phase04;ASSERTION;healthy_lifecycle_state_is_open;PASS;;19;0;19
+2026.07.31 23:57:59;FTS_Test_TradeLifecycle_PartialCommitRestartMismatch_Phase04;ASSERTION;engine_operational_before_mismatch;PASS;;19;0;19
+2026.07.31 23:57:59;FTS_Test_TradeLifecycle_PartialCommitRestartMismatch_Phase04;ASSERTION;health_query_succeeds_before_mismatch;PASS;;19;0;19
+2026.07.31 23:57:59;FTS_Test_TradeLifecycle_PartialCommitRestartMismatch_Phase04;ASSERTION;no_reconciliation_warning_before_mismatch;PASS;;19;0;19
+2026.07.31 23:57:59;FTS_Test_TradeLifecycle_PartialCommitRestartMismatch_Phase04;ASSERTION;no_capital_safety_warning_before_mismatch;PASS;;19;0;19
+2026.07.31 23:57:59;FTS_Test_TradeLifecycle_PartialCommitRestartMismatch_Phase04;ASSERTION;partial_commit_position_registers;PASS;;19;0;19
+2026.07.31 23:57:59;FTS_Test_TradeLifecycle_PartialCommitRestartMismatch_Phase04;ASSERTION;mismatched_lifecycle_born_into_reconciliation_required;PASS;;19;0;19
+2026.07.31 23:57:59;FTS_Test_TradeLifecycle_PartialCommitRestartMismatch_Phase04;ASSERTION;mismatched_lifecycle_reconciliation_flag_set;PASS;;19;0;19
+2026.07.31 23:57:59;FTS_Test_TradeLifecycle_PartialCommitRestartMismatch_Phase04;ASSERTION;engine_no_longer_operational_after_mismatch;PASS;;19;0;19
+2026.07.31 23:57:59;FTS_Test_TradeLifecycle_PartialCommitRestartMismatch_Phase04;ASSERTION;health_query_succeeds_after_mismatch;PASS;;19;0;19
+2026.07.31 23:57:59;FTS_Test_TradeLifecycle_PartialCommitRestartMismatch_Phase04;ASSERTION;reconciliation_warning_raised_after_mismatch;PASS;;19;0;19
+2026.07.31 23:57:59;FTS_Test_TradeLifecycle_PartialCommitRestartMismatch_Phase04;ASSERTION;capital_safety_warning_raised_after_mismatch;PASS;;19;0;19
+2026.07.31 23:57:59;FTS_Test_TradeLifecycle_PartialCommitRestartMismatch_Phase04;ASSERTION;engine_not_operational_per_health_snapshot;PASS;;19;0;19
+2026.07.31 23:57:59;FTS_Test_TradeLifecycle_PartialCommitRestartMismatch_Phase04;ASSERTION;health_classified_as_reconciliation_required;PASS;;19;0;19
+2026.07.31 23:57:59;FTS_Test_TradeLifecycle_PartialCommitRestartMismatch_Phase04;ASSERTION;healthy_lifecycle_still_queryable;PASS;;19;0;19
+2026.07.31 23:57:59;FTS_Test_TradeLifecycle_PartialCommitRestartMismatch_Phase04;ASSERTION;healthy_lifecycle_state_unaffected;PASS;;19;0;19
+2026.07.31 23:57:59;FTS_Test_TradeLifecycle_PartialCommitRestartMismatch_Phase04;SUMMARY;FTS_Test_TradeLifecycle_PartialCommitRestartMismatch_Phase04;PASS;pass=19 fail=0 total=19;19;0;19

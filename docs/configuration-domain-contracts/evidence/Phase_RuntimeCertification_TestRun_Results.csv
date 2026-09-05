@@ -1,0 +1,29 @@
+timestamp;test;kind;name;result;detail;pass_count;fail_count;total_count
+2026.08.02 23:20:10;FTS_Test_CFTSConfiguration_Validation;ASSERTION;defaults_validate_clean;PASS;;7;0;7
+2026.08.02 23:20:10;FTS_Test_CFTSConfiguration_Validation;ASSERTION;invalid_processing_mode_rejected;PASS;;7;0;7
+2026.08.02 23:20:10;FTS_Test_CFTSConfiguration_Validation;ASSERTION;period_current_primary_timeframe_rejected;PASS;;7;0;7
+2026.08.02 23:20:10;FTS_Test_CFTSConfiguration_Validation;ASSERTION;zero_confirmation_requirements_rejected;PASS;;7;0;7
+2026.08.02 23:20:10;FTS_Test_CFTSConfiguration_Validation;ASSERTION;invalid_execution_mode_rejected;PASS;;7;0;7
+2026.08.02 23:20:10;FTS_Test_CFTSConfiguration_Validation;ASSERTION;risk_per_trade_exceeding_maximum_rejected;PASS;;7;0;7
+2026.08.02 23:20:10;FTS_Test_CFTSConfiguration_Validation;ASSERTION;zero_allowed_trading_days_rejected;PASS;;7;0;7
+2026.08.02 23:20:10;FTS_Test_CFTSConfiguration_Validation;SUMMARY;FTS_Test_CFTSConfiguration_Validation;PASS;pass=7 fail=0 total=7;7;0;7
+2026.08.02 23:21:13;FTS_Test_Domain_Validation;ASSERTION;buy_levels_correctly_ordered_are_valid;PASS;;11;0;11
+2026.08.02 23:21:13;FTS_Test_Domain_Validation;ASSERTION;buy_reward_risk_ratio;PASS;;11;0;11
+2026.08.02 23:21:13;FTS_Test_Domain_Validation;ASSERTION;buy_levels_with_stop_above_entry_rejected;PASS;;11;0;11
+2026.08.02 23:21:13;FTS_Test_Domain_Validation;ASSERTION;sell_levels_correctly_ordered_are_valid;PASS;;11;0;11
+2026.08.02 23:21:13;FTS_Test_Domain_Validation;ASSERTION;approved_decision_with_volume_is_consistent;PASS;;11;0;11
+2026.08.02 23:21:13;FTS_Test_Domain_Validation;ASSERTION;approved_decision_reports_approved;PASS;;11;0;11
+2026.08.02 23:21:13;FTS_Test_Domain_Validation;ASSERTION;approved_decision_with_zero_volume_is_inconsistent;PASS;;11;0;11
+2026.08.02 23:21:13;FTS_Test_Domain_Validation;ASSERTION;rejected_decision_without_veto_reason_is_inconsistent;PASS;;11;0;11
+2026.08.02 23:21:13;FTS_Test_Domain_Validation;ASSERTION;confluence_calculation_succeeds;PASS;;11;0;11
+2026.08.02 23:21:13;FTS_Test_Domain_Validation;ASSERTION;confluence_final_score_is_average;PASS;;11;0;11
+2026.08.02 23:21:13;FTS_Test_Domain_Validation;ASSERTION;confluence_all_required_passed;PASS;;11;0;11
+2026.08.02 23:21:13;FTS_Test_Domain_Validation;SUMMARY;FTS_Test_Domain_Validation;PASS;pass=11 fail=0 total=11;11;0;11
+2026.08.02 23:21:13;FTS_Test_EffectivePolicy_FailClosed;ASSERTION;fully_compliant_policy_builds_successfully;PASS;;7;0;7
+2026.08.02 23:21:13;FTS_Test_EffectivePolicy_FailClosed;ASSERTION;successful_build_marks_snapshot_valid;PASS;;7;0;7
+2026.08.02 23:21:13;FTS_Test_EffectivePolicy_FailClosed;ASSERTION;disabling_recovery_before_entries_is_rejected;PASS;;7;0;7
+2026.08.02 23:21:13;FTS_Test_EffectivePolicy_FailClosed;ASSERTION;rejected_snapshot_is_not_marked_valid;PASS;;7;0;7
+2026.08.02 23:21:13;FTS_Test_EffectivePolicy_FailClosed;ASSERTION;disabling_critical_health_gate_is_rejected;PASS;;7;0;7
+2026.08.02 23:21:13;FTS_Test_EffectivePolicy_FailClosed;ASSERTION;disabling_trade_transaction_routing_is_rejected;PASS;;7;0;7
+2026.08.02 23:21:13;FTS_Test_EffectivePolicy_FailClosed;ASSERTION;enabling_ai_runtime_is_rejected;PASS;;7;0;7
+2026.08.02 23:21:13;FTS_Test_EffectivePolicy_FailClosed;SUMMARY;FTS_Test_EffectivePolicy_FailClosed;PASS;pass=7 fail=0 total=7;7;0;7

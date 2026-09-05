@@ -1,0 +1,22 @@
+2026.07.24 23:57:59;FTS_Test_FairValueGap_InvalidationPolicy_Phase04;ASSERTION;copy_rates_succeeds;PASS;;21;0;21
+2026.07.24 23:57:59;FTS_Test_FairValueGap_InvalidationPolicy_Phase04;ASSERTION;closed_bar_time_valid;PASS;;21;0;21
+2026.07.24 23:57:59;FTS_Test_FairValueGap_InvalidationPolicy_Phase04;ASSERTION;invalidate_true_configures;PASS;;21;0;21
+2026.07.24 23:57:59;FTS_Test_FairValueGap_InvalidationPolicy_Phase04;ASSERTION;invalidate_true_bind_succeeds;PASS;;21;0;21
+2026.07.24 23:57:59;FTS_Test_FairValueGap_InvalidationPolicy_Phase04;ASSERTION;invalidate_true_warmup_succeeds;PASS;;21;0;21
+2026.07.24 23:57:59;FTS_Test_FairValueGap_InvalidationPolicy_Phase04;ASSERTION;invalidate_true_zones_created_nonvacuous;PASS;;21;0;21
+2026.07.24 23:57:59;FTS_Test_FairValueGap_InvalidationPolicy_Phase04;ASSERTION;invalidate_true_snapshot_available;PASS;;21;0;21
+2026.07.24 23:57:59;FTS_Test_FairValueGap_InvalidationPolicy_Phase04;ASSERTION;invalidate_true_snapshot_active_count_matches;PASS;;21;0;21
+2026.07.24 23:57:59;FTS_Test_FairValueGap_InvalidationPolicy_Phase04;ASSERTION;invalidate_false_configures;PASS;;21;0;21
+2026.07.24 23:57:59;FTS_Test_FairValueGap_InvalidationPolicy_Phase04;ASSERTION;invalidate_false_bind_succeeds;PASS;;21;0;21
+2026.07.24 23:57:59;FTS_Test_FairValueGap_InvalidationPolicy_Phase04;ASSERTION;invalidate_false_warmup_succeeds;PASS;;21;0;21
+2026.07.24 23:57:59;FTS_Test_FairValueGap_InvalidationPolicy_Phase04;ASSERTION;invalidate_false_zones_created_nonvacuous;PASS;;21;0;21
+2026.07.24 23:57:59;FTS_Test_FairValueGap_InvalidationPolicy_Phase04;ASSERTION;invalidate_false_snapshot_available;PASS;;21;0;21
+2026.07.24 23:57:59;FTS_Test_FairValueGap_InvalidationPolicy_Phase04;ASSERTION;invalidate_false_snapshot_active_count_matches;PASS;;21;0;21
+2026.07.24 23:57:59;FTS_Test_FairValueGap_InvalidationPolicy_Phase04;ASSERTION;zone_count_identical;PASS;;21;0;21
+2026.07.24 23:57:59;FTS_Test_FairValueGap_InvalidationPolicy_Phase04;ASSERTION;active_count_identical;PASS;;21;0;21
+2026.07.24 23:57:59;FTS_Test_FairValueGap_InvalidationPolicy_Phase04;ASSERTION;fully_filled_count_identical;PASS;;21;0;21
+2026.07.24 23:57:59;FTS_Test_FairValueGap_InvalidationPolicy_Phase04;ASSERTION;fill_percent_checksum_identical;PASS;;21;0;21
+2026.07.24 23:57:59;FTS_Test_FairValueGap_InvalidationPolicy_Phase04;ASSERTION;fully_filled_zones_exist_nonvacuous;PASS;;21;0;21
+2026.07.24 23:57:59;FTS_Test_FairValueGap_InvalidationPolicy_Phase04;ASSERTION;invalidated_matches_fully_filled_when_policy_on;PASS;;21;0;21
+2026.07.24 23:57:59;FTS_Test_FairValueGap_InvalidationPolicy_Phase04;ASSERTION;invalidated_zero_when_policy_off;PASS;;21;0;21
+2026.07.24 23:57:59;FTS_Test_FairValueGap_InvalidationPolicy_Phase04;SUMMARY;FTS_Test_FairValueGap_InvalidationPolicy_Phase04;PASS;pass=21 fail=0 total=21;21;0;21

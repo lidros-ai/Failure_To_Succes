@@ -1,0 +1,14 @@
+﻿2026.07.24 23:57:59;FTS_Scenario_WeakCHOCHWithoutDisplacement;ASSERTION;engine_initializes;PASS;;13;0;13
+2026.07.24 23:57:59;FTS_Scenario_WeakCHOCHWithoutDisplacement;ASSERTION;without_displacement_evaluate_succeeds;PASS;;13;0;13
+2026.07.24 23:57:59;FTS_Scenario_WeakCHOCHWithoutDisplacement;ASSERTION;without_displacement_score_is_59;PASS;;13;0;13
+2026.07.24 23:57:59;FTS_Scenario_WeakCHOCHWithoutDisplacement;ASSERTION;without_displacement_rejected;PASS;;13;0;13
+2026.07.24 23:57:59;FTS_Scenario_WeakCHOCHWithoutDisplacement;ASSERTION;without_displacement_not_confirmed;PASS;;13;0;13
+2026.07.24 23:57:59;FTS_Scenario_WeakCHOCHWithoutDisplacement;ASSERTION;without_displacement_score_below_threshold_reason;PASS;;13;0;13
+2026.07.24 23:57:59;FTS_Scenario_WeakCHOCHWithoutDisplacement;ASSERTION;without_displacement_no_hard_veto;PASS;;13;0;13
+2026.07.24 23:57:59;FTS_Scenario_WeakCHOCHWithoutDisplacement;ASSERTION;with_displacement_evaluate_succeeds;PASS;;13;0;13
+2026.07.24 23:57:59;FTS_Scenario_WeakCHOCHWithoutDisplacement;ASSERTION;with_displacement_score_is_60_25;PASS;;13;0;13
+2026.07.24 23:57:59;FTS_Scenario_WeakCHOCHWithoutDisplacement;ASSERTION;with_displacement_not_rejected;PASS;;13;0;13
+2026.07.24 23:57:59;FTS_Scenario_WeakCHOCHWithoutDisplacement;ASSERTION;with_displacement_confirmed;PASS;;13;0;13
+2026.07.24 23:57:59;FTS_Scenario_WeakCHOCHWithoutDisplacement;ASSERTION;with_displacement_buy_confirmed;PASS;;13;0;13
+2026.07.24 23:57:59;FTS_Scenario_WeakCHOCHWithoutDisplacement;ASSERTION;displacement_bonus_delta_is_1_25;PASS;;13;0;13
+2026.07.24 23:57:59;FTS_Scenario_WeakCHOCHWithoutDisplacement;SUMMARY;FTS_Scenario_WeakCHOCHWithoutDisplacement;PASS;pass=13 fail=0 total=13;13;0;13

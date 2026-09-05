@@ -1,0 +1,18 @@
+timestamp;test_name;record_type;assertion_name;result;detail;pass_count;fail_count;total_count
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;symbol_point_positive;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;default_lookback_exceeds_expiration;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;detector_initializes;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_a_call_succeeds;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_a_confirmation_id_match_is_duplicate;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_a_duplicate_index_correct;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_b_context_fingerprint_match_is_duplicate;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_c_order_block_and_price_match_is_duplicate;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_d_evidence_time_and_price_match_is_duplicate;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_e_opposite_direction_not_duplicate;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_f_near_expiry_still_caught_under_default;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_g_misconfiguration_not_rejected_by_validate;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_g_detector_initializes;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_g_still_active_duplicate_goes_undetected;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_h_beyond_lookback_not_duplicate;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;ASSERTION;scenario_i_archived_state_excluded;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_DuplicateDetection_Phase05;SUMMARY;FTS_Test_Entry_DuplicateDetection_Phase05;PASS;pass=16 fail=0 total=16;16;0;16

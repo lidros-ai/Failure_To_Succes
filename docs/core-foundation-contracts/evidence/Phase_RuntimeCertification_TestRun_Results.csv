@@ -1,0 +1,24 @@
+timestamp;test;kind;name;result;detail;pass_count;fail_count;total_count
+2026.08.02 23:31:09;FTS_Test_PublishCommittedContextEvent_Idempotency;ASSERTION;event_bus_initializes;PASS;;5;0;5
+2026.08.02 23:31:09;FTS_Test_PublishCommittedContextEvent_Idempotency;ASSERTION;first_publish_of_fingerprint_succeeds;PASS;;5;0;5
+2026.08.02 23:31:09;FTS_Test_PublishCommittedContextEvent_Idempotency;ASSERTION;first_publish_of_fingerprint_not_a_duplicate;PASS;;5;0;5
+2026.08.02 23:31:09;FTS_Test_PublishCommittedContextEvent_Idempotency;ASSERTION;second_publish_of_same_fingerprint_same_type_still_returns_true;PASS;;5;0;5
+2026.08.02 23:31:09;FTS_Test_PublishCommittedContextEvent_Idempotency;ASSERTION;second_publish_of_same_fingerprint_same_type_correctly_flagged_duplicate;PASS;;5;0;5
+2026.08.02 23:31:09;FTS_Test_PublishCommittedContextEvent_Idempotency;SUMMARY;FTS_Test_PublishCommittedContextEvent_Idempotency;PASS;pass=5 fail=0 total=5;5;0;5
+2026.08.02 23:31:09;FTS_Test_FVG_CommitThenPublish_Sequencing;ASSERTION;event_bus_initializes;PASS;;10;0;10
+2026.08.02 23:31:09;FTS_Test_FVG_CommitThenPublish_Sequencing;ASSERTION;subscriber_registers;PASS;;10;0;10
+2026.08.02 23:31:09;FTS_Test_FVG_CommitThenPublish_Sequencing;ASSERTION;fvg_configures_with_real_event_bus;PASS;;10;0;10
+2026.08.02 23:31:09;FTS_Test_FVG_CommitThenPublish_Sequencing;ASSERTION;fvg_initializes;PASS;;10;0;10
+2026.08.02 23:31:09;FTS_Test_FVG_CommitThenPublish_Sequencing;ASSERTION;fvg_starts;PASS;;10;0;10
+2026.08.02 23:31:09;FTS_Test_FVG_CommitThenPublish_Sequencing;ASSERTION;cycle_provenance_binds;PASS;;10;0;10
+2026.08.02 23:31:09;FTS_Test_FVG_CommitThenPublish_Sequencing;ASSERTION;fvg_refresh_completes_as_a_single_atomic_operation;PASS;;10;0;10
+2026.08.02 23:31:09;FTS_Test_FVG_CommitThenPublish_Sequencing;ASSERTION;subscriber_statistics_readable;PASS;;10;0;10
+2026.08.02 23:31:09;FTS_Test_FVG_CommitThenPublish_Sequencing;ASSERTION;subscriber_received_count_matches_engine_internal_delivery_bookkeeping;PASS;;10;0;10
+2026.08.02 23:31:09;FTS_Test_FVG_CommitThenPublish_Sequencing;ASSERTION;no_events_delivered_before_a_completed_refresh_cycle;PASS;;10;0;10
+2026.08.02 23:31:09;FTS_Test_FVG_CommitThenPublish_Sequencing;SUMMARY;FTS_Test_FVG_CommitThenPublish_Sequencing;PASS;pass=10 fail=0 total=10;10;0;10
+2026.08.02 23:18:16;FTS_Test_MarketContext_ConfigureInitializeStart;ASSERTION;event_bus_initializes;PASS;;5;0;5
+2026.08.02 23:18:16;FTS_Test_MarketContext_ConfigureInitializeStart;ASSERTION;market_context_configures_with_real_event_bus;PASS;;5;0;5
+2026.08.02 23:18:16;FTS_Test_MarketContext_ConfigureInitializeStart;ASSERTION;market_context_initializes;PASS;;5;0;5
+2026.08.02 23:18:16;FTS_Test_MarketContext_ConfigureInitializeStart;ASSERTION;market_context_starts;PASS;;5;0;5
+2026.08.02 23:18:16;FTS_Test_MarketContext_ConfigureInitializeStart;ASSERTION;no_snapshot_available_before_any_bind_call;PASS;;5;0;5
+2026.08.02 23:18:16;FTS_Test_MarketContext_ConfigureInitializeStart;SUMMARY;FTS_Test_MarketContext_ConfigureInitializeStart;PASS;pass=5 fail=0 total=5;5;0;5

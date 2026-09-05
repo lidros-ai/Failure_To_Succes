@@ -1,0 +1,9 @@
+timestamp;test;kind;name;result;detail;pass_count;fail_count;total_count
+2026.08.02 23:32:19;FTS_Test_Liquidity_Validation;ASSERTION;default_config_validates_clean;PASS;;7;0;7
+2026.08.02 23:32:19;FTS_Test_Liquidity_Validation;ASSERTION;confirmation_mode_defaults_to_close_and_structure;PASS;;7;0;7
+2026.08.02 23:32:19;FTS_Test_Liquidity_Validation;ASSERTION;wick_only_sweeps_disallowed_by_default;PASS;;7;0;7
+2026.08.02 23:32:19;FTS_Test_Liquidity_Validation;ASSERTION;valid_pool_passes;PASS;;7;0;7
+2026.08.02 23:32:19;FTS_Test_Liquidity_Validation;ASSERTION;pool_level_outside_zone_rejected;PASS;;7;0;7
+2026.08.02 23:32:19;FTS_Test_Liquidity_Validation;ASSERTION;inverted_zone_rejected;PASS;;7;0;7
+2026.08.02 23:32:19;FTS_Test_Liquidity_Validation;ASSERTION;valid_sweep_passes;PASS;;7;0;7
+2026.08.02 23:32:19;FTS_Test_Liquidity_Validation;SUMMARY;FTS_Test_Liquidity_Validation;PASS;pass=7 fail=0 total=7;7;0;7

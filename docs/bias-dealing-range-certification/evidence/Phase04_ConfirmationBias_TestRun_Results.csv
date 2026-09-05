@@ -1,0 +1,13 @@
+﻿2026.07.24 23:57:59;FTS_Test_ConfirmationBias_Phase04;ASSERTION;bias_engine_initializes;PASS;;12;0;12
+2026.07.24 23:57:59;FTS_Test_ConfirmationBias_Phase04;ASSERTION;1_all_bullish_build_succeeds;PASS;;12;0;12
+2026.07.24 23:57:59;FTS_Test_ConfirmationBias_Phase04;ASSERTION;1_all_bullish_dominant_direction;PASS;;12;0;12
+2026.07.24 23:57:59;FTS_Test_ConfirmationBias_Phase04;ASSERTION;1_all_bullish_alignment_full;PASS;;12;0;12
+2026.07.24 23:57:59;FTS_Test_ConfirmationBias_Phase04;ASSERTION;1_all_bullish_score_is_1;PASS;;12;0;12
+2026.07.24 23:57:59;FTS_Test_ConfirmationBias_Phase04;ASSERTION;2_h4_dominant_build_succeeds;PASS;;12;0;12
+2026.07.24 23:57:59;FTS_Test_ConfirmationBias_Phase04;ASSERTION;2_h4_dominant_direction_is_bearish;PASS;;12;0;12
+2026.07.24 23:57:59;FTS_Test_ConfirmationBias_Phase04;ASSERTION;2_h4_dominant_not_contradictory;PASS;;12;0;12
+2026.07.24 23:57:59;FTS_Test_ConfirmationBias_Phase04;ASSERTION;3_missing_required_h4_build_fails;PASS;;12;0;12
+2026.07.24 23:57:59;FTS_Test_ConfirmationBias_Phase04;ASSERTION;3_missing_required_h4_error_message_non_empty;PASS;;12;0;12
+2026.07.24 23:57:59;FTS_Test_ConfirmationBias_Phase04;ASSERTION;4_stale_required_h4_build_fails;PASS;;12;0;12
+2026.07.24 23:57:59;FTS_Test_ConfirmationBias_Phase04;ASSERTION;4_stale_required_h4_error_message_non_empty;PASS;;12;0;12
+2026.07.24 23:57:59;FTS_Test_ConfirmationBias_Phase04;SUMMARY;FTS_Test_ConfirmationBias_Phase04;PASS;pass=12 fail=0 total=12;12;0;12

@@ -1,0 +1,17 @@
+2026.07.24 23:57:59;FTS_Test_Risk_REM_P13_002_DrawdownPeak;ASSERTION;scenario_a_initialize_succeeds;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Risk_REM_P13_002_DrawdownPeak;ASSERTION;scenario_a_capture_succeeds;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Risk_REM_P13_002_DrawdownPeak;ASSERTION;scenario_a_peak_equity_equals_current_equity_on_bootstrap;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Risk_REM_P13_002_DrawdownPeak;ASSERTION;scenario_a_drawdown_zero_at_bootstrap;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Risk_REM_P13_002_DrawdownPeak;ASSERTION;scenario_b_initialize_succeeds;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Risk_REM_P13_002_DrawdownPeak;ASSERTION;scenario_b_baseline_capture_succeeds;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Risk_REM_P13_002_DrawdownPeak;ASSERTION;scenario_b_set_peak_state_succeeds;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Risk_REM_P13_002_DrawdownPeak;ASSERTION;scenario_b_set_daily_baselines_succeeds;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Risk_REM_P13_002_DrawdownPeak;ASSERTION;scenario_b_rollover_capture_succeeds;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Risk_REM_P13_002_DrawdownPeak;ASSERTION;scenario_b_trading_day_rolled_over_away_from_past_day;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Risk_REM_P13_002_DrawdownPeak;ASSERTION;scenario_b_peak_equity_survives_day_rollover;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Risk_REM_P13_002_DrawdownPeak;ASSERTION;scenario_b_peak_balance_survives_day_rollover;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Risk_REM_P13_002_DrawdownPeak;ASSERTION;scenario_b_drawdown_percent_reflects_surviving_peak;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Risk_REM_P13_002_DrawdownPeak;ASSERTION;scenario_b_drawdown_is_meaningfully_nonzero;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Risk_REM_P13_002_DrawdownPeak;ASSERTION;scenario_c_set_daily_baselines_ratchet_succeeds;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Risk_REM_P13_002_DrawdownPeak;ASSERTION;scenario_c_peak_ratcheted_up_by_daily_baseline_restore;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Risk_REM_P13_002_DrawdownPeak;SUMMARY;FTS_Test_Risk_REM_P13_002_DrawdownPeak;PASS;pass=16 fail=0 total=16;16;0;16

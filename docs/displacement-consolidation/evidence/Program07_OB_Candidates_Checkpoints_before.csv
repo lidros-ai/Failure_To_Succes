@@ -1,0 +1,74 @@
+1_ENTERED_ONSTART
+2_PAIR_0_START symbol=EURUSD timeframe=PERIOD_M15
+3_PAIR_0_SYNC attempts=3 synchronized=1
+4_PAIR_0_COPYRATES copied=300
+5_PAIR_0_ATR_READY
+6_PAIR_0_BREAKS_BUILT count=18
+7_PAIR_0_DETECTOR_INIT=TRUE error=
+8_PAIR_0_DETECT=TRUE error= candidates=11
+9_PAIR_0_COMPLETE candidates_written=11
+2_PAIR_1_START symbol=EURUSD timeframe=PERIOD_H1
+3_PAIR_1_SYNC attempts=0 synchronized=1
+4_PAIR_1_COPYRATES copied=300
+5_PAIR_1_ATR_READY
+6_PAIR_1_BREAKS_BUILT count=18
+7_PAIR_1_DETECTOR_INIT=TRUE error=
+8_PAIR_1_DETECT=TRUE error= candidates=8
+9_PAIR_1_COMPLETE candidates_written=8
+2_PAIR_2_START symbol=EURUSD timeframe=PERIOD_H4
+3_PAIR_2_SYNC attempts=0 synchronized=1
+4_PAIR_2_COPYRATES copied=300
+5_PAIR_2_ATR_READY
+6_PAIR_2_BREAKS_BUILT count=18
+7_PAIR_2_DETECTOR_INIT=TRUE error=
+8_PAIR_2_DETECT=TRUE error= candidates=9
+9_PAIR_2_COMPLETE candidates_written=9
+2_PAIR_3_START symbol=GBPUSD timeframe=PERIOD_M15
+3_PAIR_3_SYNC attempts=1 synchronized=1
+4_PAIR_3_COPYRATES copied=300
+5_PAIR_3_ATR_READY
+6_PAIR_3_BREAKS_BUILT count=18
+7_PAIR_3_DETECTOR_INIT=TRUE error=
+8_PAIR_3_DETECT=TRUE error= candidates=9
+9_PAIR_3_COMPLETE candidates_written=9
+2_PAIR_4_START symbol=GBPUSD timeframe=PERIOD_H1
+3_PAIR_4_SYNC attempts=0 synchronized=1
+4_PAIR_4_COPYRATES copied=300
+5_PAIR_4_ATR_READY
+6_PAIR_4_BREAKS_BUILT count=18
+7_PAIR_4_DETECTOR_INIT=TRUE error=
+8_PAIR_4_DETECT=TRUE error= candidates=11
+9_PAIR_4_COMPLETE candidates_written=11
+2_PAIR_5_START symbol=GBPUSD timeframe=PERIOD_H4
+3_PAIR_5_SYNC attempts=0 synchronized=1
+4_PAIR_5_COPYRATES copied=300
+5_PAIR_5_ATR_READY
+6_PAIR_5_BREAKS_BUILT count=18
+7_PAIR_5_DETECTOR_INIT=TRUE error=
+8_PAIR_5_DETECT=TRUE error= candidates=8
+9_PAIR_5_COMPLETE candidates_written=8
+2_PAIR_6_START symbol=USDJPY timeframe=PERIOD_M15
+3_PAIR_6_SYNC attempts=1 synchronized=1
+4_PAIR_6_COPYRATES copied=300
+5_PAIR_6_ATR_READY
+6_PAIR_6_BREAKS_BUILT count=18
+7_PAIR_6_DETECTOR_INIT=TRUE error=
+8_PAIR_6_DETECT=TRUE error= candidates=6
+9_PAIR_6_COMPLETE candidates_written=6
+2_PAIR_7_START symbol=USDJPY timeframe=PERIOD_H1
+3_PAIR_7_SYNC attempts=0 synchronized=1
+4_PAIR_7_COPYRATES copied=300
+5_PAIR_7_ATR_READY
+6_PAIR_7_BREAKS_BUILT count=18
+7_PAIR_7_DETECTOR_INIT=TRUE error=
+8_PAIR_7_DETECT=TRUE error= candidates=6
+9_PAIR_7_COMPLETE candidates_written=6
+2_PAIR_8_START symbol=USDJPY timeframe=PERIOD_H4
+3_PAIR_8_SYNC attempts=0 synchronized=1
+4_PAIR_8_COPYRATES copied=300
+5_PAIR_8_ATR_READY
+6_PAIR_8_BREAKS_BUILT count=18
+7_PAIR_8_DETECTOR_INIT=TRUE error=
+8_PAIR_8_DETECT=TRUE error= candidates=4
+9_PAIR_8_COMPLETE candidates_written=4
+10_ALL_PAIRS_COMPLETE label=before

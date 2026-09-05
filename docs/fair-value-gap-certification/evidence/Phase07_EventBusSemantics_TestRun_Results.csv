@@ -1,0 +1,19 @@
+2026.07.24 23:57:59;FTS_Test_FairValueGap_EventBusSemantics_Phase07;ASSERTION;event_bus_initializes;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_EventBusSemantics_Phase07;ASSERTION;subscriber_registers;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_EventBusSemantics_Phase07;ASSERTION;subscribes_to_committed;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_EventBusSemantics_Phase07;ASSERTION;subscribes_to_filled;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_EventBusSemantics_Phase07;ASSERTION;subscribes_to_invalidated;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_EventBusSemantics_Phase07;ASSERTION;copy_rates_succeeds;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_EventBusSemantics_Phase07;ASSERTION;closed_bar_time_valid;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_EventBusSemantics_Phase07;ASSERTION;fvg_engine_configures_with_real_event_bus;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_EventBusSemantics_Phase07;ASSERTION;bind_succeeds;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_EventBusSemantics_Phase07;ASSERTION;warmup_succeeds;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_EventBusSemantics_Phase07;ASSERTION;zones_created_nonvacuous;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_EventBusSemantics_Phase07;ASSERTION;subscriber_statistics_readable;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_EventBusSemantics_Phase07;ASSERTION;committed_published_matches_final_bar_rule;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_EventBusSemantics_Phase07;ASSERTION;filled_published_matches_final_bar_rule;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_EventBusSemantics_Phase07;ASSERTION;invalidated_published_matches_final_bar_rule;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_EventBusSemantics_Phase07;ASSERTION;committed_suppression_nonvacuous;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_EventBusSemantics_Phase07;ASSERTION;filled_suppression_nonvacuous;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_EventBusSemantics_Phase07;ASSERTION;fill_invalidation_timestamps_co_fire_consistent;PASS;;18;0;18
+2026.07.24 23:57:59;FTS_Test_FairValueGap_EventBusSemantics_Phase07;SUMMARY;FTS_Test_FairValueGap_EventBusSemantics_Phase07;PASS;pass=18 fail=0 total=18;18;0;18

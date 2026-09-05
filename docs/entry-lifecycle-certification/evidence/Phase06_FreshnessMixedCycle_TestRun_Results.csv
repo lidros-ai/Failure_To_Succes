@@ -1,0 +1,18 @@
+timestamp;test_name;record_type;assertion_name;result;detail;pass_count;fail_count;total_count
+2026.07.24 23:57:59;FTS_Test_Entry_FreshnessMixedCycle_Phase06;ASSERTION;scenario_a_baseline_passes;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_FreshnessMixedCycle_Phase06;ASSERTION;scenario_b_terminal_order_block_rejected;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_FreshnessMixedCycle_Phase06;ASSERTION;scenario_c_consumed_order_block_rejected;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_FreshnessMixedCycle_Phase06;ASSERTION;scenario_d_uncommitted_order_block_rejected;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_FreshnessMixedCycle_Phase06;ASSERTION;scenario_e_stale_context_rejected;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_FreshnessMixedCycle_Phase06;ASSERTION;scenario_f_uncommitted_context_rejected;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_FreshnessMixedCycle_Phase06;ASSERTION;scenario_g_stale_fvg_snapshot_rejected;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_FreshnessMixedCycle_Phase06;ASSERTION;scenario_h_invalid_fvg_snapshot_rejected;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_FreshnessMixedCycle_Phase06;ASSERTION;scenario_i_uncommitted_fvg_snapshot_rejected;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_FreshnessMixedCycle_Phase06;ASSERTION;scenario_j_terminal_selected_fvg_rejected;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_FreshnessMixedCycle_Phase06;ASSERTION;scenario_k_invalidated_selected_fvg_rejected;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_FreshnessMixedCycle_Phase06;ASSERTION;scenario_l_inactive_selected_fvg_rejected;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_FreshnessMixedCycle_Phase06;ASSERTION;scenario_m1_buy_with_bearish_fvg_rejected;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_FreshnessMixedCycle_Phase06;ASSERTION;scenario_m2_sell_with_bullish_fvg_rejected;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_FreshnessMixedCycle_Phase06;ASSERTION;scenario_n_fvg_context_cycle_mismatch_not_caught_by_validator;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_FreshnessMixedCycle_Phase06;ASSERTION;scenario_o_ob_context_mismatch_still_rejected;PASS;;16;0;16
+2026.07.24 23:57:59;FTS_Test_Entry_FreshnessMixedCycle_Phase06;SUMMARY;FTS_Test_Entry_FreshnessMixedCycle_Phase06;PASS;pass=16 fail=0 total=16;16;0;16

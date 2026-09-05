@@ -1,0 +1,24 @@
+2026.07.31 23:57:59;FTS_Test_Portfolio_ExposureConcentration_Phase03;ASSERTION;gross_exposure_percent_at_boundary;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Test_Portfolio_ExposureConcentration_Phase03;ASSERTION;gross_exposure_not_breached_at_boundary;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Test_Portfolio_ExposureConcentration_Phase03;ASSERTION;gross_exposure_breached_over_limit;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Test_Portfolio_ExposureConcentration_Phase03;ASSERTION;net_exposure_percent_at_boundary;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Test_Portfolio_ExposureConcentration_Phase03;ASSERTION;net_exposure_not_breached_at_boundary;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Test_Portfolio_ExposureConcentration_Phase03;ASSERTION;net_exposure_breached_over_limit;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Test_Portfolio_ExposureConcentration_Phase03;ASSERTION;symbol_exposure_percent_at_boundary;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Test_Portfolio_ExposureConcentration_Phase03;ASSERTION;symbol_exposure_not_breached_at_boundary;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Test_Portfolio_ExposureConcentration_Phase03;ASSERTION;symbol_exposure_breached_over_limit;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Test_Portfolio_ExposureConcentration_Phase03;ASSERTION;direction_exposure_percent_at_boundary;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Test_Portfolio_ExposureConcentration_Phase03;ASSERTION;direction_exposure_not_breached_at_boundary;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Test_Portfolio_ExposureConcentration_Phase03;ASSERTION;direction_exposure_breached_over_limit;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Test_Portfolio_ExposureConcentration_Phase03;ASSERTION;concentration_a_percent_at_25;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Test_Portfolio_ExposureConcentration_Phase03;ASSERTION;concentration_a_not_breached_below_limit;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Test_Portfolio_ExposureConcentration_Phase03;ASSERTION;concentration_b_percent_at_75;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Test_Portfolio_ExposureConcentration_Phase03;ASSERTION;concentration_b_breached_over_limit;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Test_Portfolio_ExposureConcentration_Phase03;ASSERTION;max_symbol_positions_evaluation_succeeds;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Test_Portfolio_ExposureConcentration_Phase03;ASSERTION;max_symbol_positions_breached_at_3_over_limit_2;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Test_Portfolio_ExposureConcentration_Phase03;ASSERTION;max_symbol_positions_observed_value_is_3;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Test_Portfolio_ExposureConcentration_Phase03;ASSERTION;max_symbol_positions_evaluation_found;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Test_Portfolio_ExposureConcentration_Phase03;ASSERTION;max_symbol_positions_decision_is_veto;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Test_Portfolio_ExposureConcentration_Phase03;ASSERTION;dominant_breach_is_veto;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Test_Portfolio_ExposureConcentration_Phase03;ASSERTION;primary_reason_identifies_gross_exposure_limit;PASS;;23;0;23
+2026.07.31 23:57:59;FTS_Test_Portfolio_ExposureConcentration_Phase03;SUMMARY;FTS_Test_Portfolio_ExposureConcentration_Phase03;PASS;pass=23 fail=0 total=23;23;0;23

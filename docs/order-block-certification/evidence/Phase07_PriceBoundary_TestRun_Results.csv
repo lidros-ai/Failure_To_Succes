@@ -1,0 +1,19 @@
+2026.07.24 03:13:23;FTS_Test_OrderBlock_PriceBoundary_Phase07;ASSERTION;history_copied;PASS;;18;0;18
+2026.07.24 03:13:23;FTS_Test_OrderBlock_PriceBoundary_Phase07;ASSERTION;atr_values_ready;PASS;;18;0;18
+2026.07.24 03:13:23;FTS_Test_OrderBlock_PriceBoundary_Phase07;ASSERTION;breaks_built;PASS;;18;0;18
+2026.07.24 03:13:23;FTS_Test_OrderBlock_PriceBoundary_Phase07;ASSERTION;main_default_boundary_mode_full_candle;PASS;;18;0;18
+2026.07.24 03:13:23;FTS_Test_OrderBlock_PriceBoundary_Phase07;ASSERTION;main_detector_initialized;PASS;;18;0;18
+2026.07.24 03:13:23;FTS_Test_OrderBlock_PriceBoundary_Phase07;ASSERTION;main_detect_succeeds;PASS;;18;0;18
+2026.07.24 03:13:23;FTS_Test_OrderBlock_PriceBoundary_Phase07;ASSERTION;main_candidate_count_matches_reference_REM002_population_check;PASS;;18;0;18
+2026.07.24 03:13:23;FTS_Test_OrderBlock_PriceBoundary_Phase07;ASSERTION;main_zone_low_matches_recomputation;PASS;;18;0;18
+2026.07.24 03:13:23;FTS_Test_OrderBlock_PriceBoundary_Phase07;ASSERTION;main_zone_high_matches_recomputation;PASS;;18;0;18
+2026.07.24 03:13:23;FTS_Test_OrderBlock_PriceBoundary_Phase07;ASSERTION;main_midpoint_matches_recomputation;PASS;;18;0;18
+2026.07.24 03:13:23;FTS_Test_OrderBlock_PriceBoundary_Phase07;ASSERTION;main_proximal_distal_matches_recomputation;PASS;;18;0;18
+2026.07.24 03:13:23;FTS_Test_OrderBlock_PriceBoundary_Phase07;ASSERTION;main_invalidation_matches_recomputation;PASS;;18;0;18
+2026.07.24 03:13:23;FTS_Test_OrderBlock_PriceBoundary_Phase07;ASSERTION;main_sign_convention_correct_both_directions;PASS;;18;0;18
+2026.07.24 03:13:23;FTS_Test_OrderBlock_PriceBoundary_Phase07;ASSERTION;inertness_break_built;PASS;;18;0;18
+2026.07.24 03:13:23;FTS_Test_OrderBlock_PriceBoundary_Phase07;ASSERTION;inertness_all_three_modes_produced_a_candidate;PASS;;18;0;18
+2026.07.24 03:13:23;FTS_Test_OrderBlock_PriceBoundary_Phase07;ASSERTION;inertness_confirmed_base_reconstructed;PASS;;18;0;18
+2026.07.24 03:13:23;FTS_Test_OrderBlock_PriceBoundary_Phase07;ASSERTION;inertness_zone_identical_full_candle_vs_body_only;PASS;;18;0;18
+2026.07.24 03:13:23;FTS_Test_OrderBlock_PriceBoundary_Phase07;ASSERTION;inertness_zone_identical_full_candle_vs_hybrid;PASS;;18;0;18
+2026.07.24 03:13:23;FTS_Test_OrderBlock_PriceBoundary_Phase07;SUMMARY;FTS_Test_OrderBlock_PriceBoundary_Phase07;PASS;pass=18 fail=0 total=18;18;0;18

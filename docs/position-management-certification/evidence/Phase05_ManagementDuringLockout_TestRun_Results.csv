@@ -1,0 +1,13 @@
+2026.07.31 23:57:59;FTS_Scenario_ManagementDuringLockout;ASSERTION;engine_configures_and_initializes;PASS;;12;0;12
+2026.07.31 23:57:59;FTS_Scenario_ManagementDuringLockout;ASSERTION;engine_starts;PASS;;12;0;12
+2026.07.31 23:57:59;FTS_Scenario_ManagementDuringLockout;ASSERTION;select_pending_action_reaches_ordinary_not_found_outcome;PASS;;12;0;12
+2026.07.31 23:57:59;FTS_Scenario_ManagementDuringLockout;ASSERTION;cycle_result_left_at_reset_default_for_earliest_check;PASS;;12;0;12
+2026.07.31 23:57:59;FTS_Scenario_ManagementDuringLockout;ASSERTION;cycle_result_not_a_safety_veto;PASS;;12;0;12
+2026.07.31 23:57:59;FTS_Scenario_ManagementDuringLockout;ASSERTION;cycle_result_not_a_reconciliation_requirement;PASS;;12;0;12
+2026.07.31 23:57:59;FTS_Scenario_ManagementDuringLockout;ASSERTION;select_error_message_reports_ticket_not_found;PASS;;12;0;12
+2026.07.31 23:57:59;FTS_Scenario_ManagementDuringLockout;ASSERTION;engine_still_running_after_request;PASS;;12;0;12
+2026.07.31 23:57:59;FTS_Scenario_ManagementDuringLockout;ASSERTION;engine_no_safety_veto_after_request;PASS;;12;0;12
+2026.07.31 23:57:59;FTS_Scenario_ManagementDuringLockout;ASSERTION;engine_not_stuck_managing;PASS;;12;0;12
+2026.07.31 23:57:59;FTS_Scenario_ManagementDuringLockout;ASSERTION;second_request_also_reaches_ordinary_not_found_outcome;PASS;;12;0;12
+2026.07.31 23:57:59;FTS_Scenario_ManagementDuringLockout;ASSERTION;second_request_error_message_reports_ticket_not_found;PASS;;12;0;12
+2026.07.31 23:57:59;FTS_Scenario_ManagementDuringLockout;SUMMARY;FTS_Scenario_ManagementDuringLockout;PASS;pass=12 fail=0 total=12;12;0;12

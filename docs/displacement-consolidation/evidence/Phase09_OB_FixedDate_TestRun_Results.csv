@@ -1,0 +1,23 @@
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementMigration_FixedDate;ASSERTION;history_copied;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementMigration_FixedDate;ASSERTION;atr_values_ready;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementMigration_FixedDate;ASSERTION;breaks_built;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementMigration_FixedDate;ASSERTION;detector_initialized;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementMigration_FixedDate;ASSERTION;detect_succeeds;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementMigration_FixedDate;ASSERTION;candidate_count_matches_reference;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementMigration_FixedDate;ASSERTION;candidate0_direction_bullish;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementMigration_FixedDate;ASSERTION;candidate0_start_shift;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementMigration_FixedDate;ASSERTION;candidate0_end_shift;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementMigration_FixedDate;ASSERTION;candidate0_bar_count;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementMigration_FixedDate;ASSERTION;candidate0_points;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementMigration_FixedDate;ASSERTION;candidate0_atr_ratio;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementMigration_FixedDate;ASSERTION;candidate0_body_ratio;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementMigration_FixedDate;ASSERTION;candidate0_impulsive;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementMigration_FixedDate;ASSERTION;candidate4_direction_bearish;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementMigration_FixedDate;ASSERTION;candidate4_start_shift;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementMigration_FixedDate;ASSERTION;candidate4_end_shift;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementMigration_FixedDate;ASSERTION;candidate4_bar_count;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementMigration_FixedDate;ASSERTION;candidate4_points;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementMigration_FixedDate;ASSERTION;candidate4_atr_ratio;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementMigration_FixedDate;ASSERTION;candidate4_body_ratio;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementMigration_FixedDate;ASSERTION;candidate4_impulsive;PASS;;22;0;22
+2026.07.23 20:38:36;FTS_Test_OrderBlock_DisplacementMigration_FixedDate;SUMMARY;FTS_Test_OrderBlock_DisplacementMigration_FixedDate;PASS;pass=22 fail=0 total=22;22;0;22

@@ -1,0 +1,284 @@
+FTS Displacement Comparative Study -- Program 7, Discovery Item D1
+Generated: 2026.07.23 04:58:25 (terminal time)
+Date range: 2023.01.01 to 2024.01.01
+Symbols: EURUSD, GBPUSD, USDJPY. Timeframes: M15, H1, H4.
+
+--- METHODOLOGY ---
+Read-only historical study. Both displacement formulas are independent
+re-implementations transcribed from the real source (FairValueGap/FTS_FairValueGapEngine.mqh,
+OrderBlock/FTS_OrderBlockEngine.mqh), verified field-by-field. Production files were not
+read from at runtime, modified, or instantiated by this script.
+ATR computed independently (Wilder, 14-period) directly from each bar series for full
+determinism -- not read from an indicator handle.
+Primary comparison unit: single closed candle (apples-to-apples). Order Block's own
+'natural multi-bar leg' detection count (its real production usage pattern) is reported
+separately, not mixed into the per-bar matched-pairs matrix.
+
+--- EXACT FORMULAS USED ---
+FVG: displacement_percent = |close-open|/open*100
+     middle_body_ratio = clamp(|close-open|/(high-low), 0, 1)
+     automatic_threshold = mean(displacement_percent) over the next lookback_bars=100 bars
+     fvg_verdict = (middle_body_ratio>=0.0) AND (displacement_percent>=0.0) AND
+                   (displacement_percent >= automatic_threshold)
+     [minimum_middle_body_ratio and minimum_displacement_percent are both 0.0 by shipped
+      default, so FVG's real default behavior reduces entirely to the automatic-threshold test]
+OB:  displacement_distance = max(high[break],high[origin])-close[origin]  (bullish)
+                          or close[origin]-min(low[break],low[origin])    (bearish)
+     displacement_points = displacement_distance / symbol_point_size
+     atr_ratio = displacement_distance / ATR(14)
+     body_ratio = |close[break]-open[break]| / (high[break]-low[break])  [single-bar leg]
+     ob_verdict = (points>=5) AND (atr_ratio>=1.0) AND (body_ratio>=0.50)
+
+--- PER-SYMBOL/TIMEFRAME RESULTS ---
+
+[EURUSD M15]
+  bars_evaluated=24814
+  both=4470 (18.01%) fvg_only=4402 (17.74%) ob_only=388 (1.56%) neither=15554 (62.68%)
+  disagreement_rate=19.30% (fvg_only+ob_only)/total
+  ob_natural_multibar_leg_detections=14040
+  avg_body: both=0.000852 fvg_only=0.000502 ob_only=0.000265
+  avg_range: both=0.001136 fvg_only=0.000882 ob_only=0.000434
+  avg_atr_ratio: both=1.5456 fvg_only=0.9169 ob_only=1.2623
+  avg_points: both=109.39 fvg_only=73.41 ob_only=61.79
+  session breakdown (Asian/London/NY/Overlap) [both,fvg_only,ob_only,neither]:
+    Asian: [828,530,199,5667]
+    London: [1718,849,139,3489]
+    NewYork: [648,1385,10,2101]
+    Overlap: [1276,1638,40,4297]
+  volatility regime (Low/Med/High) [both,fvg_only,ob_only,neither]:
+    Low: [1261,543,272,6196]
+    Medium: [1511,1421,90,5248]
+    High: [1698,2438,26,4110]
+  trend regime (Ranging/Up/Down) [both,fvg_only,ob_only,neither]:
+    Ranging: [4383,4318,387,15401]
+    TrendingUp: [41,42,0,90]
+    TrendingDown: [46,42,1,63]
+  example BOTH: EURUSD bar=2023.12.29 22:00 body=0.000850 range=0.001090 fvg_pct=0.0770 fvg_thr=0.0307 ob_pts=90.00 ob_atr=1.0249
+  example FVG_ONLY (largest margin): EURUSD bar=2023.09.14 15:15 fvg_pct=0.2582 fvg_thr=0.0261 ob_pts=385.00 ob_atr=4.6120 ob_body=0.4955
+  example OB_ONLY (largest margin): EURUSD bar=2023.03.15 04:15 fvg_pct=0.0390 fvg_thr=0.0415 ob_pts=201.00 ob_atr=3.1537 ob_body=0.6885
+
+[EURUSD H1]
+  bars_evaluated=6193
+  both=1111 (17.94%) fvg_only=1104 (17.83%) ob_only=47 (0.76%) neither=3931 (63.47%)
+  disagreement_rate=18.59% (fvg_only+ob_only)/total
+  ob_natural_multibar_leg_detections=3271
+  avg_body: both=0.001825 fvg_only=0.000945 ob_only=0.000541
+  avg_range: both=0.002480 fvg_only=0.001678 ob_only=0.000891
+  avg_atr_ratio: both=1.6135 fvg_only=0.9474 ob_only=1.2673
+  avg_points: both=236.26 fvg_only=137.26 ob_only=157.66
+  session breakdown (Asian/London/NY/Overlap) [both,fvg_only,ob_only,neither]:
+    Asian: [90,238,14,1464]
+    London: [397,238,15,898]
+    NewYork: [254,256,8,514]
+    Overlap: [370,372,10,1055]
+  volatility regime (Low/Med/High) [both,fvg_only,ob_only,neither]:
+    Low: [300,284,25,1456]
+    Medium: [376,359,11,1317]
+    High: [435,461,11,1158]
+  trend regime (Ranging/Up/Down) [both,fvg_only,ob_only,neither]:
+    Ranging: [1083,1081,47,3859]
+    TrendingUp: [17,13,0,48]
+    TrendingDown: [11,10,0,24]
+  example BOTH: EURUSD bar=2023.12.29 18:00 body=0.001370 range=0.001820 fvg_pct=0.1240 fvg_thr=0.0580 ob_pts=312.00 ob_atr=1.8756
+  example FVG_ONLY (largest margin): EURUSD bar=2023.08.25 17:00 fvg_pct=0.3340 fvg_thr=0.0627 ob_pts=420.00 ob_atr=2.4111 ob_body=0.4744
+  example OB_ONLY (largest margin): EURUSD bar=2023.05.12 11:00 fvg_pct=0.0550 fvg_thr=0.0645 ob_pts=279.00 ob_atr=2.3562 ob_body=0.6383
+
+[EURUSD H4]
+  bars_evaluated=1541
+  both=286 (18.56%) fvg_only=254 (16.48%) ob_only=29 (1.88%) neither=972 (63.08%)
+  disagreement_rate=18.36% (fvg_only+ob_only)/total
+  ob_natural_multibar_leg_detections=854
+  avg_body: both=0.003807 fvg_only=0.001935 ob_only=0.001150
+  avg_range: both=0.005117 fvg_only=0.003386 ob_only=0.001866
+  avg_atr_ratio: both=1.5585 fvg_only=0.9143 ob_only=1.3617
+  avg_points: both=471.17 fvg_only=269.27 ob_only=411.52
+  session breakdown (Asian/London/NY/Overlap) [both,fvg_only,ob_only,neither]:
+    Asian: [15,63,7,427]
+    London: [145,109,1,258]
+    NewYork: [30,30,20,179]
+    Overlap: [96,52,1,108]
+  volatility regime (Low/Med/High) [both,fvg_only,ob_only,neither]:
+    Low: [76,61,5,372]
+    Medium: [91,98,9,315]
+    High: [119,95,15,285]
+  trend regime (Ranging/Up/Down) [both,fvg_only,ob_only,neither]:
+    Ranging: [280,250,29,955]
+    TrendingUp: [5,4,0,16]
+    TrendingDown: [1,0,0,1]
+  example BOTH: EURUSD bar=2023.12.28 12:00 body=0.005610 range=0.005990 fvg_pct=0.5041 fvg_thr=0.1207 ob_pts=567.00 ob_atr=2.1800
+  example FVG_ONLY (largest margin): EURUSD bar=2023.01.16 00:00 fvg_pct=0.3611 fvg_thr=0.1697 ob_pts=403.00 ob_atr=0.9837 ob_body=0.7519
+  example OB_ONLY (largest margin): EURUSD bar=2023.07.07 20:00 fvg_pct=0.0501 fvg_thr=0.1245 ob_pts=764.00 ob_atr=2.5476 ob_body=0.5392
+
+[GBPUSD M15]
+  bars_evaluated=24814
+  both=4638 (18.69%) fvg_only=4292 (17.30%) ob_only=406 (1.64%) neither=15478 (62.38%)
+  disagreement_rate=18.93% (fvg_only+ob_only)/total
+  ob_natural_multibar_leg_detections=14333
+  avg_body: both=0.001110 fvg_only=0.000674 ob_only=0.000357
+  avg_range: both=0.001473 fvg_only=0.001186 ob_only=0.000584
+  avg_atr_ratio: both=1.5194 fvg_only=0.9145 ob_only=1.2348
+  avg_points: both=141.42 fvg_only=97.85 ob_only=80.37
+  session breakdown (Asian/London/NY/Overlap) [both,fvg_only,ob_only,neither]:
+    Asian: [871,500,223,5630]
+    London: [1827,806,140,3422]
+    NewYork: [626,1377,10,2131]
+    Overlap: [1314,1609,33,4295]
+  volatility regime (Low/Med/High) [both,fvg_only,ob_only,neither]:
+    Low: [1278,495,276,6223]
+    Medium: [1620,1401,96,5153]
+    High: [1740,2396,34,4102]
+  trend regime (Ranging/Up/Down) [both,fvg_only,ob_only,neither]:
+    Ranging: [4573,4223,404,15341]
+    TrendingUp: [30,34,0,92]
+    TrendingDown: [35,35,2,45]
+  example BOTH: GBPUSD bar=2023.12.29 21:00 body=0.001080 range=0.001540 fvg_pct=0.0847 fvg_thr=0.0425 ob_pts=144.00 ob_atr=1.0562
+  example FVG_ONLY (largest margin): GBPUSD bar=2023.01.12 15:30 fvg_pct=0.3068 fvg_thr=0.0485 ob_pts=927.00 ob_atr=3.7167 ob_body=0.2768
+  example OB_ONLY (largest margin): GBPUSD bar=2023.05.31 04:00 fvg_pct=0.0250 fvg_thr=0.0341 ob_pts=152.00 ob_atr=2.6022 ob_body=0.5167
+
+[GBPUSD H1]
+  bars_evaluated=6193
+  both=1106 (17.86%) fvg_only=1098 (17.73%) ob_only=34 (0.55%) neither=3955 (63.86%)
+  disagreement_rate=18.28% (fvg_only+ob_only)/total
+  ob_natural_multibar_leg_detections=3243
+  avg_body: both=0.002382 fvg_only=0.001255 ob_only=0.000698
+  avg_range: both=0.003244 fvg_only=0.002289 ob_only=0.001164
+  avg_atr_ratio: both=1.6038 fvg_only=0.9603 ob_only=1.2788
+  avg_points: both=306.83 fvg_only=185.43 ob_only=218.03
+  session breakdown (Asian/London/NY/Overlap) [both,fvg_only,ob_only,neither]:
+    Asian: [82,231,4,1489]
+    London: [402,266,7,873]
+    NewYork: [241,260,4,527]
+    Overlap: [381,341,19,1066]
+  volatility regime (Low/Med/High) [both,fvg_only,ob_only,neither]:
+    Low: [303,272,16,1474]
+    Medium: [372,338,11,1342]
+    High: [431,488,7,1139]
+  trend regime (Ranging/Up/Down) [both,fvg_only,ob_only,neither]:
+    Ranging: [1086,1061,33,3880]
+    TrendingUp: [12,17,1,45]
+    TrendingDown: [8,20,0,30]
+  example BOTH: GBPUSD bar=2023.12.29 19:00 body=0.002210 range=0.002690 fvg_pct=0.1735 fvg_thr=0.0617 ob_pts=262.00 ob_atr=1.1357
+  example FVG_ONLY (largest margin): GBPUSD bar=2023.02.02 14:00 fvg_pct=0.3236 fvg_thr=0.0748 ob_pts=671.00 ob_atr=2.1779 ob_body=0.3152
+  example OB_ONLY (largest margin): GBPUSD bar=2023.02.22 22:00 fvg_pct=0.0565 fvg_thr=0.0827 ob_pts=453.00 ob_atr=1.8295 ob_body=0.5354
+
+[GBPUSD H4]
+  bars_evaluated=1541
+  both=295 (19.14%) fvg_only=238 (15.44%) ob_only=27 (1.75%) neither=981 (63.66%)
+  disagreement_rate=17.20% (fvg_only+ob_only)/total
+  ob_natural_multibar_leg_detections=853
+  avg_body: both=0.004722 fvg_only=0.002649 ob_only=0.001422
+  avg_range: both=0.006365 fvg_only=0.004648 ob_only=0.002230
+  avg_atr_ratio: both=1.5021 fvg_only=0.9326 ob_only=1.5407
+  avg_points: both=586.57 fvg_only=359.85 ob_only=593.59
+  session breakdown (Asian/London/NY/Overlap) [both,fvg_only,ob_only,neither]:
+    Asian: [10,56,2,444]
+    London: [171,100,1,241]
+    NewYork: [24,31,22,182]
+    Overlap: [90,51,2,114]
+  volatility regime (Low/Med/High) [both,fvg_only,ob_only,neither]:
+    Low: [68,62,8,376]
+    Medium: [104,92,7,310]
+    High: [123,84,12,295]
+  trend regime (Ranging/Up/Down) [both,fvg_only,ob_only,neither]:
+    Ranging: [295,233,27,975]
+    TrendingUp: [0,4,0,6]
+    TrendingDown: [0,1,0,0]
+  example BOTH: GBPUSD bar=2023.12.29 16:00 body=0.004200 range=0.006580 fvg_pct=0.3302 fvg_thr=0.1435 ob_pts=463.00 ob_atr=1.1976
+  example FVG_ONLY (largest margin): GBPUSD bar=2023.02.21 08:00 fvg_pct=0.5088 fvg_thr=0.1943 ob_pts=835.00 ob_atr=1.9215 ob_body=0.4800
+  example OB_ONLY (largest margin): GBPUSD bar=2023.07.07 20:00 fvg_pct=0.0918 fvg_thr=0.1296 ob_pts=953.00 ob_atr=2.5543 ob_body=0.6114
+
+[USDJPY M15]
+  bars_evaluated=24814
+  both=4447 (17.92%) fvg_only=4813 (19.40%) ob_only=319 (1.29%) neither=15235 (61.40%)
+  disagreement_rate=20.68% (fvg_only+ob_only)/total
+  ob_natural_multibar_leg_detections=13378
+  avg_body: both=0.139089 fvg_only=0.079358 ob_only=0.045903
+  avg_range: both=0.187375 fvg_only=0.138819 ob_only=0.076489
+  avg_atr_ratio: both=1.5157 fvg_only=0.9377 ob_only=1.2856
+  avg_points: both=178.81 fvg_only=116.96 ob_only=121.77
+  session breakdown (Asian/London/NY/Overlap) [both,fvg_only,ob_only,neither]:
+    Asian: [1359,962,162,4741]
+    London: [1403,1121,93,3578]
+    NewYork: [555,1247,14,2328]
+    Overlap: [1130,1483,50,4588]
+  volatility regime (Low/Med/High) [both,fvg_only,ob_only,neither]:
+    Low: [1315,1122,154,5681]
+    Medium: [1509,1568,103,5090]
+    High: [1623,2123,62,4464]
+  trend regime (Ranging/Up/Down) [both,fvg_only,ob_only,neither]:
+    Ranging: [4330,4732,319,15091]
+    TrendingUp: [54,41,0,96]
+    TrendingDown: [63,40,0,48]
+  example BOTH: USDJPY bar=2023.12.29 18:45 body=0.079000 range=0.134000 fvg_pct=0.0561 fvg_thr=0.0446 ob_pts=184.00 ob_atr=1.0354
+  example FVG_ONLY (largest margin): USDJPY bar=2023.10.03 17:00 fvg_pct=0.6432 fvg_thr=0.0201 ob_pts=2604.00 ob_atr=10.1615 ob_body=0.3353
+  example OB_ONLY (largest margin): USDJPY bar=2023.03.12 23:00 fvg_pct=0.0803 fvg_thr=0.0814 ob_pts=716.00 ob_atr=3.3325 ob_body=0.6034
+
+[USDJPY H1]
+  bars_evaluated=6193
+  both=1086 (17.54%) fvg_only=1126 (18.18%) ob_only=34 (0.55%) neither=3947 (63.73%)
+  disagreement_rate=18.73% (fvg_only+ob_only)/total
+  ob_natural_multibar_leg_detections=2913
+  avg_body: both=0.300431 fvg_only=0.156461 ob_only=0.100353
+  avg_range: both=0.407500 fvg_only=0.289210 ob_only=0.170353
+  avg_atr_ratio: both=1.5651 fvg_only=0.9760 ob_only=1.2447
+  avg_points: both=389.34 fvg_only=237.53 ob_only=275.12
+  session breakdown (Asian/London/NY/Overlap) [both,fvg_only,ob_only,neither]:
+    Asian: [266,311,17,1212]
+    London: [305,273,6,964]
+    NewYork: [188,222,4,618]
+    Overlap: [327,320,7,1153]
+  volatility regime (Low/Med/High) [both,fvg_only,ob_only,neither]:
+    Low: [306,345,11,1403]
+    Medium: [357,376,12,1318]
+    High: [423,405,11,1226]
+  trend regime (Ranging/Up/Down) [both,fvg_only,ob_only,neither]:
+    Ranging: [1062,1093,34,3905]
+    TrendingUp: [8,18,0,33]
+    TrendingDown: [16,15,0,9]
+  example BOTH: USDJPY bar=2023.12.29 17:00 body=0.500000 range=0.601000 fvg_pct=0.3534 fvg_thr=0.0759 ob_pts=602.00 ob_atr=2.1287
+  example FVG_ONLY (largest margin): USDJPY bar=2023.10.03 17:00 fvg_pct=0.5611 fvg_thr=0.0459 ob_pts=2604.00 ob_atr=8.6508 ob_body=0.2925
+  example OB_ONLY (largest margin): USDJPY bar=2023.02.21 05:00 fvg_pct=0.0402 fvg_thr=0.0729 ob_pts=316.00 ob_atr=1.8942 ob_body=0.5745
+
+[USDJPY H4]
+  bars_evaluated=1541
+  both=278 (18.04%) fvg_only=259 (16.81%) ob_only=11 (0.71%) neither=993 (64.44%)
+  disagreement_rate=17.52% (fvg_only+ob_only)/total
+  ob_natural_multibar_leg_detections=692
+  avg_body: both=0.628978 fvg_only=0.345583 ob_only=0.154000
+  avg_range: both=0.845335 fvg_only=0.622521 ob_only=0.253909
+  avg_atr_ratio: both=1.5303 fvg_only=0.9677 ob_only=1.2935
+  avg_points: both=807.53 fvg_only=513.37 ob_only=562.55
+  session breakdown (Asian/London/NY/Overlap) [both,fvg_only,ob_only,neither]:
+    Asian: [49,98,2,363]
+    London: [120,99,1,293]
+    NewYork: [25,20,8,206]
+    Overlap: [84,42,0,131]
+  volatility regime (Low/Med/High) [both,fvg_only,ob_only,neither]:
+    Low: [71,71,4,368]
+    Medium: [94,87,4,328]
+    High: [113,101,3,297]
+  trend regime (Ranging/Up/Down) [both,fvg_only,ob_only,neither]:
+    Ranging: [275,254,11,985]
+    TrendingUp: [0,1,0,4]
+    TrendingDown: [3,4,0,4]
+  example BOTH: USDJPY bar=2023.12.29 16:00 body=0.995000 range=1.037000 fvg_pct=0.7016 fvg_thr=0.2287 ob_pts=1037.00 ob_atr=1.8825
+  example FVG_ONLY (largest margin): USDJPY bar=2023.12.07 16:00 fvg_pct=1.0834 fvg_thr=0.1812 ob_pts=3251.00 ob_atr=4.2409 ob_body=0.4654
+  example OB_ONLY (largest margin): USDJPY bar=2023.06.23 20:00 fvg_pct=0.1258 fvg_thr=0.1683 ob_pts=1194.00 ob_atr=2.5691 ob_body=0.9945
+
+--- AGGREGATE ACROSS ALL SYMBOLS/TIMEFRAMES ---
+total_bars_evaluated=97644
+both=17717 (18.14%) fvg_only=17586 (18.01%) ob_only=1295 (1.33%) neither=61046 (62.52%)
+overall_disagreement_rate=19.34%
+ob_natural_multibar_leg_detections_total=53577 (independent count, not part of the matrix above)
+
+--- PARAMETER SENSITIVITY NOTE ---
+This run uses each engine's shipped default thresholds (see EXACT FORMULAS above).
+A parameter-sensitivity sweep (varying FvgMinDisplacementPercent and ObMinAtrRatio) is a
+separate, deferred pass -- see docs/displacement-consolidation/progress.md for the plan.
+
+--- STATISTICAL CAVEATS ---
+All figures above are descriptive statistics (counts, rates, means) computed directly from
+this run; no formal significance test (e.g. chi-square p-value) was computed, since this
+MQL5 script has no statistics library available and hand-deriving one was judged out of
+proportion to this bounded study. Subgroup breakdowns (session/regime) with small bar counts
+should be read as directional signal, not confirmed effects.
