@@ -6,3 +6,6 @@
 # MetaTrader generated files
 *.opt
 *.ini
+
+# Device-specific login number, generated configurations, reports and run evidence
+/.local/

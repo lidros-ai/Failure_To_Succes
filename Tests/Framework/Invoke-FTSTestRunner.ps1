@@ -31,7 +31,9 @@ param(
    [ValidateSet("Unit", "Integration", "Scenario", "Regression", "All")]
    [string]$Category = "All",
 
-   [string]$EvidenceDir = ""
+   [string]$EvidenceDir = "",
+
+   [string]$MetaEditorPath = ""
 )
 
 $ErrorActionPreference = "Stop"
@@ -64,11 +66,15 @@ foreach ($target in $targets) {
    $expectFail = $target.BaseName -like "*_ExpectFail"
 
    $args = @{ TargetPath = $target.FullName }
+   if ($MetaEditorPath) { $args['MetaEditorPath'] = $MetaEditorPath }
    if ($EvidenceDir -ne "") { $args["EvidenceDir"] = $EvidenceDir }
-   & $compileHarness @args
+   $compileOutput = @(& $compileHarness @args)
    $actualPass = ($LASTEXITCODE -eq 0)
+   $compileOutput | Write-Output
 
-   $expectedOutcomeMet = if ($expectFail) { -not $actualPass } else { $actualPass }
+   # Missing compiler/logs must never satisfy an expected syntax-error fixture.
+   $confirmedError = @($compileOutput | Where-Object { $_ -match 'FTS_COMPILE_TEST .* result=FAIL errors=[1-9]\d* ' -and $_ -match ' complete=True$' }).Count -gt 0
+   $expectedOutcomeMet = if ($expectFail) { -not $actualPass -and $confirmedError } else { $actualPass }
 
    if ($expectFail) {
       Write-Output "FTS_COMPILE_TEST_EXPECTATION target=$($target.Name) expect=FAIL actual=$(if($actualPass){'PASS'}else{'FAIL'}) expectation_met=$expectedOutcomeMet"

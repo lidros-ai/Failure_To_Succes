@@ -2344,6 +2344,17 @@ void OnTimer()
           diagnostics,
           diagnostics_error))
       {
+       // Keep every timer/qualification observation; throttle only routine output.
+       static datetime last_diagnostics_time=0;
+       static ulong last_diagnostics_issues=0;
+       const datetime diagnostics_time=TimeCurrent();
+       const ulong diagnostics_issues=diagnostics.scheduling_failures+
+                                      diagnostics.downstream_failures+
+                                      diagnostics.capital_safety_vetoes;
+       if(last_diagnostics_time<=0 || diagnostics_time<last_diagnostics_time ||
+          diagnostics_time-last_diagnostics_time>=InpHealthCheckIntervalSeconds ||
+          diagnostics_issues!=last_diagnostics_issues)
+         {
        PrintFormat(
           "[Failure_To_Success] Diagnostics | ticks=%I64u | bars=%I64u | "
           "timers=%I64u | transactions=%I64u | avg_tick_us=%.2f | "
@@ -2359,6 +2370,9 @@ void OnTimer()
           diagnostics.capital_safety_vetoes,
           diagnostics.scheduling_failures,
           diagnostics.downstream_failures);
+          last_diagnostics_time=diagnostics_time;
+          last_diagnostics_issues=diagnostics_issues;
+         }
       }
 
    FTSRootReportHealth(false);

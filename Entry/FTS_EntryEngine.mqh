@@ -1,4 +1,4 @@
-//+------------------------------------------------------------------+
+﻿//+------------------------------------------------------------------+
 //| Project: Failure_To_Success                                      |
 //| File:    FTS_EntryEngine.mqh                                     |
 //+------------------------------------------------------------------+
@@ -4607,6 +4607,19 @@ private:
    int                   m_digits;
 
    bool                  m_initialized;
+   double NormalizeTarget(const double price,const ENUM_FTS_ENTRY_DIRECTION direction,
+                          const bool structurally_anchored)
+     {
+      if(!m_config.normalize_prices) return(price);
+      if(structurally_anchored) return(NormalizeDouble(price,m_digits));
+      const double tick_size=SymbolInfoDouble(m_symbol,SYMBOL_TRADE_TICK_SIZE);
+      if(!MathIsValidNumber(tick_size) || tick_size<=0.0) return(0.0);
+      // An RR-generated target must round away from Entry, never below its
+      // configured reward. Eight step decimals remove binary grid noise.
+      const double steps=NormalizeDouble(price/tick_size,8);
+      const double grid=(direction==FTS_ENTRY_BUY ? MathCeil(steps) : MathFloor(steps));
+      return(NormalizeDouble(grid*tick_size,m_digits));
+     }
 
    //+------------------------------------------------------------------+
    //| Validate calculator state.                                      |
@@ -5277,11 +5290,7 @@ public:
            }
 
          const double normalized_target =
-            m_config.normalize_prices ?
-            NormalizeDouble(
-               raw_target,
-               m_digits) :
-            raw_target;
+            NormalizeTarget(raw_target,direction,structurally_anchored);
 
          if(!MathIsValidNumber(
                normalized_target) ||
@@ -5322,11 +5331,7 @@ public:
            }
 
          const double final_target =
-            m_config.normalize_prices ?
-            NormalizeDouble(
-               raw_target,
-               m_digits) :
-            raw_target;
+            NormalizeTarget(raw_target,direction,structurally_anchored);
 
          if(!IsDirectionalTargetValid(
                direction,
@@ -5373,11 +5378,7 @@ public:
            }
 
          const double ordered_target =
-            m_config.normalize_prices ?
-            NormalizeDouble(
-               raw_target,
-               m_digits) :
-            raw_target;
+            NormalizeTarget(raw_target,direction,structurally_anchored);
 
          const double reward_distance =
             MathAbs(

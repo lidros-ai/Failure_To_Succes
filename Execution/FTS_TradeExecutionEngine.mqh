@@ -1,4 +1,4 @@
-//+------------------------------------------------------------------+
+﻿//+------------------------------------------------------------------+
 //| Project: Failure_To_Success                                      |
 //| File:    FTS_TradeExecutionEngine.mqh                            |
 //+------------------------------------------------------------------+
@@ -6785,8 +6785,13 @@ bool FTSExecutionRetcodeAccepted(
   }
 
 //+------------------------------------------------------------------+
-//| Return whether retcode represents a completed full fill.         |
+//| Accept a successful preflight without weakening OrderSend.      |
 //+------------------------------------------------------------------+
+bool FTSExecutionOrderCheckAccepted(const bool checked,const uint retcode)
+  {
+   return(checked && (retcode==0 || FTSExecutionRetcodeAccepted(retcode)));
+  }
+
 bool FTSExecutionRetcodeIsFullFill(
    const uint retcode)
   {
@@ -7433,10 +7438,7 @@ public:
       // (that path still uses FTSExecutionRetcodeAccepted directly), so a genuinely failed send is still
       // rejected.
       check_result.accepted =
-         checked &&
-         (broker_check.retcode == 0 ||
-          FTSExecutionRetcodeAccepted(
-             broker_check.retcode));
+         FTSExecutionOrderCheckAccepted(checked,broker_check.retcode);
 
       check_result.valid =
          true;
@@ -12693,9 +12695,7 @@ public:
             checked;
 
          check_result.accepted =
-            checked &&
-            FTSExecutionRetcodeAccepted(
-               broker_check.retcode);
+            FTSExecutionOrderCheckAccepted(checked,broker_check.retcode);
 
          check_result.comment =
             broker_check.comment;
@@ -14036,8 +14036,31 @@ public:
      }
 
    //+------------------------------------------------------------------+
-   //| Retired mutable Candidate/Risk execution compatibility route.  |
+   //| Read-only discovery for the single standing pending contract. |
    //+------------------------------------------------------------------+
+   bool FindStandingPendingOrder(const string symbol,const ENUM_TIMEFRAMES timeframe,
+                                 ulong &ticket,string &error_message)
+     {
+      ticket=0; error_message="";
+      if(!m_initialized) { error_message="Execution is not initialized for pending-order discovery."; return(false); }
+      if(symbol!=m_symbol || timeframe!=m_timeframe)
+        { error_message="Pending admission context does not match Execution."; return(false); }
+      for(int i=OrdersTotal()-1;i>=0;i--)
+        {
+         const ulong selected=OrderGetTicket(i);
+         if(selected==0) { error_message="Pending-order inventory changed during admission; retry after reconciliation."; return(false); }
+         if(OrderGetString(ORDER_SYMBOL)!=m_symbol ||
+            (ulong)OrderGetInteger(ORDER_MAGIC)!=m_config.magic_number) continue;
+         const ENUM_ORDER_TYPE kind=(ENUM_ORDER_TYPE)OrderGetInteger(ORDER_TYPE);
+         if(kind==ORDER_TYPE_BUY_LIMIT || kind==ORDER_TYPE_SELL_LIMIT ||
+            kind==ORDER_TYPE_BUY_STOP || kind==ORDER_TYPE_SELL_STOP ||
+            kind==ORDER_TYPE_BUY_STOP_LIMIT || kind==ORDER_TYPE_SELL_STOP_LIMIT)
+           { ticket=selected; return(true); }
+        }
+      return(true);
+     }
+
+   // Retired mutable Candidate/Risk execution compatibility route.
    bool ExecuteCandidate(
       SFTSEntryCandidate  &candidate,
       SFTSRiskEngineDecision    &risk_decision,

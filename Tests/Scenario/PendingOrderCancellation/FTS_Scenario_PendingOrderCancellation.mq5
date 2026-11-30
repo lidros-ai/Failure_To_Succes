@@ -1,7 +1,9 @@
 #property strict
+#ifndef FTS_PENDING_TEST_EA
 #property script_show_confirm false
+#endif
 
-// Amendment 40 verification -- CFTSTradeExecutionEngine::CancelPendingOrder().
+// Tester-only Amendment 40 verification -- simulated pending-order cancellation.
 //
 // ENTRY-ORDER-LIFECYCLE-GAP.md §1-2/§3.5 found no code path anywhere that sends a
 // TRADE_ACTION_REMOVE request to cancel a stale pending order -- Amendment 40 built one
@@ -31,8 +33,8 @@
 //+------------------------------------------------------------------+
 string OpenFirstTradeablePendingOrder(CTrade &trade,ulong &out_order_ticket,string &detail)
   {
-   string candidates[]={"BTCUSD","BTCUSD.","BTCUSDm","BTCUSD#","ETHUSD","ETHUSD.","ETHUSDm",
-                        "LTCUSD","XRPUSD","BCHUSD","EURUSD"};
+   if(!MQLInfoInteger(MQL_TESTER)) return("");
+   string candidates[]={_Symbol};
 
    for(int i=0;i<ArraySize(candidates);i++)
      {
@@ -80,6 +82,13 @@ string OpenFirstTradeablePendingOrder(CTrade &trade,ulong &out_order_ticket,stri
 
 void OnStart()
   {
+   // This regression is permitted to mutate simulated tester orders only.
+   // Refuse chart/script execution even on a demo trading account.
+   if(!MQLInfoInteger(MQL_TESTER))
+     {
+      Print("FTS pending-cancellation regression requires Strategy Tester.");
+      return;
+     }
    for(int wait_attempt=0;wait_attempt<50 && !(bool)TerminalInfoInteger(TERMINAL_CONNECTED);wait_attempt++)
       Sleep(200);
 

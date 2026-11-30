@@ -9502,7 +9502,8 @@ public:
          result.decision=plan_result.approved_plan.risk_decision_id==decision.decision_id ? result.decision : decision;
          if(!result.approved_plan_built)
            {
-            error_message="Risk-to-Plan adapter returned no immutable Approved Trade Plan.";
+            error_message=StringFormat("Risk-to-Plan adapter returned no immutable Approved Trade Plan. issue=%d message=%s",
+                                       (int)plan_result.issue,plan_result.message);
             result.error_message=error_message;
             result.elapsed_microseconds=Elapsed(started);
             m_last_error=error_message;
@@ -9788,6 +9789,29 @@ public:
          m_last_risk_decision_id=approved_plan.risk_decision_id;
          m_latest_result=result;
          return(true);
+        }
+
+      // Production tracks one standing pending candidate. Consult broker state
+      // before ownership binding, including after a coordinator restart.
+      if(approved_plan.order_style!=FTS_APPROVED_ORDER_STYLE_MARKET)
+        {
+         ulong standing_ticket=0; string admission_error="";
+         CFTSApprovedTradePlanValidator admission_validator;
+         if(!admission_validator.VerifyFingerprint(approved_plan,admission_error))
+           { error_message=admission_error; result.error_message=error_message; return(false); }
+         if(!m_execution_engine.FindStandingPendingOrder(approved_plan.symbol,approved_plan.timeframe,standing_ticket,admission_error))
+           { error_message=admission_error; result.error_message=error_message; return(false); }
+         if(standing_ticket>0)
+           {
+            result.no_execution_required=true; result.successful=true; result.valid=true;
+            result.processed_time=operation_time; result.elapsed_microseconds=Elapsed(started);
+            result.message=StringFormat("Approved pending plan deferred while standing order %I64u remains active.",standing_ticket);
+            PrintFormat("[Failure_To_Success] Execution deferred | reason=STANDING_PENDING_ORDER ticket=%I64u candidate=%I64u risk_decision=%I64u ownership_bound=false",
+                        standing_ticket,approved_plan.candidate_id,approved_plan.risk_decision_id);
+            m_last_error="";
+            m_latest_result=result;
+            return(true);
+           }
         }
 
       const ulong cycle_id=(approved_plan.analysis_cycle_id>0 ?

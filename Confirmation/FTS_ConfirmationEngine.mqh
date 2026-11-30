@@ -1,4 +1,4 @@
-//+------------------------------------------------------------------+
+﻿//+------------------------------------------------------------------+
 //| Project: Failure_To_Success                                      |
 //| File:    FTS_ConfirmationEngine.mqh                              |
 //+------------------------------------------------------------------+
@@ -124,7 +124,8 @@ enum ENUM_FTS_CONFIRMATION_REJECTION_REASON
    FTS_CONFIRMATION_REJECTION_SCORE_BELOW_THRESHOLD,
    FTS_CONFIRMATION_REJECTION_STALE_EVIDENCE,
    FTS_CONFIRMATION_REJECTION_UPSTREAM_INVALID,
-   FTS_CONFIRMATION_REJECTION_INTERNAL_ERROR
+   FTS_CONFIRMATION_REJECTION_INTERNAL_ERROR,
+   FTS_CONFIRMATION_REJECTION_CONTEXT_CONTRADICTION
   };
 
 //+------------------------------------------------------------------+
@@ -275,6 +276,7 @@ struct SFTSConfirmationComponentScore
 //+------------------------------------------------------------------+
 struct SFTSConfirmationStructureEvidence
   {
+   ENUM_FTS_CONFIRMATION_REJECTION_REASON collection_rejection;
    string                                      symbol;
    ENUM_TIMEFRAMES                             timeframe;
 
@@ -323,6 +325,7 @@ struct SFTSConfirmationStructureEvidence
    //+------------------------------------------------------------------+
    void Reset()
      {
+      collection_rejection=FTS_CONFIRMATION_REJECTION_NONE;
       symbol =
          "";
 
@@ -2484,6 +2487,8 @@ string FTSConfirmationRejectionReasonToString(
 
       case FTS_CONFIRMATION_REJECTION_INTERNAL_ERROR:
          return("INTERNAL_ERROR");
+      case FTS_CONFIRMATION_REJECTION_CONTEXT_CONTRADICTION:
+         return("CONTEXT_CONTRADICTION");
      }
 
    return("UNKNOWN");
@@ -4630,6 +4635,15 @@ public:
             evidence.evidence_age_bars,
             m_config))
         {
+         // A policy rejection is only safe after the complete evidence contract
+         // has passed validation. Invalid provenance remains an operational fault.
+         if(!FTSValidateConfirmationStructureEvidence(evidence,error_message))
+           {
+            evidence.valid=false;
+            evidence.error_message=error_message;
+            return(false);
+           }
+         evidence.collection_rejection=FTS_CONFIRMATION_REJECTION_STALE_EVIDENCE;
          error_message=
             StringFormat(
                "Structure evidence is stale. source_contract=%s event_id=%I64u cycle=%I64u generation=%I64u confirmation_bar_time=%s reference_time=%s Age=%d maximum=%d.",
@@ -7576,6 +7590,7 @@ struct SFTSConfirmationTimeframeInput
 //+------------------------------------------------------------------+
 struct SFTSConfirmationTimeframeAlignmentResult
   {
+   ENUM_FTS_CONFIRMATION_REJECTION_REASON collection_rejection;
    SFTSConfirmationTimeframeAlignment alignment;
 
    string                             symbol;
@@ -7605,6 +7620,7 @@ struct SFTSConfirmationTimeframeAlignmentResult
    //+------------------------------------------------------------------+
    void Reset()
      {
+      collection_rejection=FTS_CONFIRMATION_REJECTION_NONE;
       alignment.Reset();
 
       symbol =
@@ -8946,6 +8962,7 @@ public:
 
       if(result.missing_required_count > 0)
         {
+         result.collection_rejection=FTS_CONFIRMATION_REJECTION_TIMEFRAME_MISALIGNMENT;
          error_message =
             StringFormat(
                "Confirmation alignment is missing %d required timeframe record(s).",
@@ -8959,6 +8976,7 @@ public:
 
       if(result.stale_required_count > 0)
         {
+         result.collection_rejection=FTS_CONFIRMATION_REJECTION_STALE_EVIDENCE;
          error_message =
             StringFormat(
                "Confirmation alignment contains %d stale required timeframe record(s).",
@@ -9330,8 +9348,18 @@ public:
   //+------------------------------------------------------------------+
 //| Complete input contract for one confirmation-scoring operation.  |
 //+------------------------------------------------------------------+
+bool FTSConfirmationIsPolicyRejection(const ENUM_FTS_CONFIRMATION_REJECTION_REASON reason)
+  {
+   return(reason==FTS_CONFIRMATION_REJECTION_STALE_EVIDENCE ||
+          reason==FTS_CONFIRMATION_REJECTION_STRUCTURE_MISSING ||
+          reason==FTS_CONFIRMATION_REJECTION_LIQUIDITY_MISSING ||
+          reason==FTS_CONFIRMATION_REJECTION_TIMEFRAME_MISALIGNMENT);
+  }
+
 struct SFTSConfirmationScoringInput
   {
+   ENUM_FTS_CONFIRMATION_REJECTION_REASON policy_rejection;
+   string policy_message;
    SFTSConfirmationStructureEvidence   structure;
    SFTSConfirmationLiquidityEvidence   liquidity;
    SFTSConfirmationLiquidityContextEvidence
@@ -9361,6 +9389,8 @@ struct SFTSConfirmationScoringInput
    //+------------------------------------------------------------------+
    void Reset()
      {
+      policy_rejection=FTS_CONFIRMATION_REJECTION_NONE;
+      policy_message="";
       structure.Reset();
       liquidity.Reset();
       order_block.Reset();
@@ -9507,6 +9537,14 @@ bool FTSValidateConfirmationScoringInput(
       error_message =
          "Confirmation scoring reference time is invalid.";
 
+      return(false);
+     }
+
+   if(record_input.policy_rejection!=FTS_CONFIRMATION_REJECTION_NONE &&
+      (!FTSConfirmationIsPolicyRejection(record_input.policy_rejection) ||
+       StringLen(record_input.policy_message)==0))
+     {
+      error_message="Confirmation policy rejection is invalid or has no diagnostic reason.";
       return(false);
      }
 
@@ -11749,6 +11787,19 @@ public:
          return(false);
         }
 
+      // A rejected collection is a completed NO TRADE decision, never permission
+      // to score stale/absent evidence or revive an earlier actionable result.
+      if(record_input.policy_rejection!=FTS_CONFIRMATION_REJECTION_NONE)
+        {
+         if(!AppendRejection(operation_result.confirmation,
+               record_input.policy_rejection,FTS_CONFIRMATION_COMPONENT_FINAL,
+               record_input.policy_message,0.0,true,error_message))
+           {
+            operation_result.error_message=error_message;
+            return(false);
+           }
+        }
+
       FinalizeBreakdown(
          operation_result.confirmation);
 
@@ -11760,6 +11811,23 @@ public:
             error_message;
 
          return(false);
+        }
+
+      // Valid market context can oppose the scored direction. This is a
+      // completed rejection; malformed context was already rejected above.
+      if(!operation_result.confirmation.context_evidence.DirectionallyCompatible(
+            operation_result.confirmation.direction))
+        {
+         if(!AppendRejection(operation_result.confirmation,
+               FTS_CONFIRMATION_REJECTION_CONTEXT_CONTRADICTION,
+               FTS_CONFIRMATION_COMPONENT_FINAL,
+               "Scored direction conflicts with the selected active FVG direction.",
+               0.0,true,error_message) ||
+            !ResolveFinalDecision(operation_result.confirmation,error_message))
+           {
+            operation_result.error_message=error_message;
+            return(false);
+           }
         }
 
       operation_result.confirmation.summary =
@@ -11784,6 +11852,8 @@ public:
 
          operation_result.error_message =
             validation_error;
+
+         error_message=validation_error;
 
          return(false);
         }
@@ -11953,6 +12023,7 @@ enum ENUM_FTS_CONFIRMATION_ORDER_BLOCK_SELECTION
 //+------------------------------------------------------------------+
 struct SFTSConfirmationEvidenceCollectionResult
   {
+   ENUM_FTS_CONFIRMATION_REJECTION_REASON policy_rejection;
    SFTSConfirmationScoringInput             scoring_input;
    SFTSConfirmationTimeframeAlignmentResult alignment_result;
    SFTSConfirmationLiquidityContextEvidence liquidity_context_evidence;
@@ -12012,6 +12083,7 @@ struct SFTSConfirmationEvidenceCollectionResult
    //+------------------------------------------------------------------+
    void Reset()
      {
+      policy_rejection=FTS_CONFIRMATION_REJECTION_NONE;
       scoring_input.Reset();
       alignment_result.Reset();
       liquidity_context_evidence.Reset();
@@ -13029,6 +13101,7 @@ private:
         {
          message=
             "No committed Market Structure event is available.";
+         evidence.collection_rejection=FTS_CONFIRMATION_REJECTION_STRUCTURE_MISSING;
 
          if(m_config.require_structure)
            {
@@ -14052,6 +14125,7 @@ public:
             result.structure_message,
             error_message))
         {
+         result.policy_rejection=structure_evidence.collection_rejection;
          ArrayFree(committed_order_block_events);
          ArrayFree(
             order_blocks);
@@ -14100,6 +14174,8 @@ public:
             result.liquidity_message,
             error_message))
         {
+         if(!committed_liquidity_available)
+            result.policy_rejection=FTS_CONFIRMATION_REJECTION_LIQUIDITY_MISSING;
          ArrayFree(committed_order_block_events);
          ArrayFree(
             order_blocks);
@@ -14197,6 +14273,7 @@ public:
             result.timeframe_message,
             error_message))
         {
+         result.policy_rejection=result.alignment_result.collection_rejection;
          result.missing_required_component_count++;
 
          result.error_message =
@@ -15387,6 +15464,23 @@ private:
    void LogResult(
       SFTSConfirmationResult &result)
      {
+      if((result.rejected || result.neutral) && m_config.log_rejections)
+        {
+         int primary_policy=-1;
+         for(int i=0;i<result.rejection_count;i++)
+            if(result.rejections[i].hard_veto &&
+               result.rejections[i].component==FTS_CONFIRMATION_COMPONENT_FINAL &&
+               FTSConfirmationIsPolicyRejection(result.rejections[i].reason)) primary_policy=i;
+         for(int i=0;i<result.rejection_count;i++)
+           {
+            if(primary_policy>=0 && i!=primary_policy) continue;
+            PrintFormat("[Failure_To_Success] Confirmation rejection | id=%I64u cycle=%I64u generation=%I64u symbol=%s timeframe=%s score=%.2f actionable=false reason=%s hard_veto=%s | %s",
+                        result.confirmation_id,result.context_evidence.analysis_cycle_id,
+                        result.context_evidence.snapshot_generation,result.symbol,EnumToString(result.timeframe),
+                        result.score,FTSConfirmationRejectionReasonToString(result.rejections[i].reason),
+                        result.rejections[i].hard_veto ? "true" : "false",result.rejections[i].message);
+           }
+        }
       if(m_logger == NULL)
          return;
 
@@ -16281,12 +16375,16 @@ public:
             collection_result,
             error_message);
 
+      const bool policy_rejected=
+         !collected &&
+         FTSConfirmationIsPolicyRejection(collection_result.policy_rejection);
+
       RecordPerformance(
          "ConfirmationEngine.Collect",
          collection_started,
-         collected);
+         collected || policy_rejected);
 
-      if(!collected)
+      if(!collected && !policy_rejected)
         {
          m_statistics.failed_evaluations++;
 
@@ -16299,6 +16397,20 @@ public:
             RecordFailure(
                "Evaluate.Collect",
                error_message));
+        }
+
+      if(policy_rejected)
+        {
+         // Reset every supplied flag and value, retaining only this collection's
+         // identity and typed rejection. Scoring still validates bound context.
+         collection_result.scoring_input.Reset();
+         collection_result.scoring_input.symbol=collection_result.symbol;
+         collection_result.scoring_input.timeframe=collection_result.timeframe;
+         collection_result.scoring_input.reference_time=collection_result.reference_time;
+         collection_result.scoring_input.policy_rejection=collection_result.policy_rejection;
+         collection_result.scoring_input.policy_message=collection_result.error_message;
+         collection_result.scoring_input.valid=true;
+         error_message="";
         }
 
       // Part 6G ownership: the scoring engine validates the complete

@@ -22,6 +22,11 @@
 void OnStart()
   {
    CFTSTestAssert assert("FTS_Test_Execution_PositionActionRetryAndValidation");
+   assert.IsTrue("successful_zero_code_preflight",FTSExecutionOrderCheckAccepted(true,0));
+   assert.IsFalse("false_zero_code_preflight_rejected",FTSExecutionOrderCheckAccepted(false,0));
+   assert.IsFalse("failed_preflight_rejected",FTSExecutionOrderCheckAccepted(true,TRADE_RETCODE_INVALID_STOPS));
+   assert.IsFalse("failed_boolean_with_send_code_rejected",FTSExecutionOrderCheckAccepted(false,TRADE_RETCODE_DONE));
+   assert.IsFalse("zero_code_order_send_not_accepted",FTSExecutionRetcodeAccepted(0));
 
    //--- FTSExecutionClassifyRetcode(): hand-verified against the function's own source mapping.
    assert.AreEqualInt("classify_requote",
